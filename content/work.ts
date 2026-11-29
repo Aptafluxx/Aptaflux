@@ -52,7 +52,7 @@ export const workPageContent = {
     "Websites and mobile apps we've designed and built, from restaurant reservations to Bluetooth wearables.",
   cta: {
     eyebrow: "LET'S BUILD SOMETHING",
-    title: "Have a project in mind?",
+    title: "Ready to make your business work smarter?",
     text: "Let's talk about what you want to build.",
     buttonLabel: "Start a conversation",
     href: "/contact",
@@ -98,7 +98,7 @@ export const workPageContent = {
   },
   closing: {
     eyebrow: "Let's build something",
-    title: "Have a project in mind?",
+    title: "Ready to make your business work smarter?",
     text: "Tell us what you want to build and we'll show you the best way to get there.",
     primaryLabel: "Start a conversation",
     secondaryLabel: "Explore services",

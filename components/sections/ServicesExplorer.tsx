@@ -110,7 +110,7 @@ export function ServicesExplorer() {
 
   return (
     <>
-      <div className="-mx-5 mb-6 overflow-x-auto snap-x snap-mandatory px-5 sm:mx-0 sm:flex sm:justify-center sm:overflow-visible sm:px-0">
+      <div className="-mx-5 mb-6 overflow-x-auto snap-x snap-mandatory px-5 sm:mx-0 sm:flex sm:justify-start sm:overflow-visible sm:px-0">
         <div
           aria-label={servicesPage.solutionsIntro.title}
           aria-orientation="horizontal"
@@ -124,7 +124,7 @@ export function ServicesExplorer() {
               className={`shrink-0 snap-center whitespace-nowrap rounded-full px-4 py-2.5 text-small font-semibold transition-colors motion-reduce:transition-none ${
                 activeIndex === index
                   ? "bg-brand text-brand-fg"
-                  : "text-muted hover:bg-bg hover:text-fg"
+                  : "text-fg hover:bg-bg"
               }`}
               id={`services-tab-${solutionHashes[index]}`}
               key={solution.number}
@@ -165,7 +165,7 @@ export function ServicesExplorer() {
                 <p className="text-small font-semibold text-brand">
                   {solution.number} / {solution.name}
                 </p>
-                <h2 className="mt-3 font-body text-h2 font-bold tracking-[-0.02em] lg:line-clamp-2 lg:text-h1">
+                <h2 className="mt-3 font-body text-[clamp(1.75rem,2.6vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.02em]">
                   {solution.headline}
                 </h2>
                 <p className="mt-4 text-body font-medium leading-relaxed text-fg">
@@ -191,6 +191,21 @@ export function ServicesExplorer() {
                   </ul>
                 </div>
 
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="text-body font-semibold">Best for</p>
+                    <p className="mt-1 text-body leading-relaxed text-fg">
+                      {solution.bestFor}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-body font-semibold">Good first step</p>
+                    <p className="mt-1 text-body leading-relaxed text-fg">
+                      {solution.firstStep}
+                    </p>
+                  </div>
+                </div>
+
                 <div className="mt-7">
                   <ArrowButton href={`/services/${solution.slug}`}>
                     Explore {solution.name}
@@ -202,20 +217,6 @@ export function ServicesExplorer() {
                 <div className="flex min-h-44 flex-1 items-center justify-center overflow-hidden rounded-lg border border-line bg-bg-alt p-5 sm:min-h-52 lg:min-h-[360px]">
                   <Illustration className="!h-36 w-full scale-125 sm:!h-44 lg:!h-56" />
                 </div>
-
-                <div>
-                  <p className="text-small font-semibold">Best for</p>
-                  <p className="mt-1 text-body leading-relaxed text-fg">
-                    {solution.bestFor}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-small font-semibold">Good first step</p>
-                  <p className="mt-1 text-body leading-relaxed text-fg">
-                    {solution.firstStep}
-                  </p>
-                </div>
-
                 {solution.proofProjects.length > 0 ? (
                   <div>
                     <p className="text-small font-semibold">

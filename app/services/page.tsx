@@ -72,12 +72,12 @@ export default function ServicesPage() {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="absolute bottom-5 left-5 top-5 w-px bg-line"
+              className="absolute inset-y-0 left-5 w-px bg-line"
             />
             <ol>
               {servicesPage.process.steps.map((step) => (
                 <li
-                  className="relative border-b border-line py-7 first:pt-0 last:border-b-0 last:pb-0"
+                  className="relative border-b border-line py-9 first:pt-0 last:border-b-0 last:pb-0"
                   key={step.number}
                 >
                   <div className="flex items-start gap-5">
@@ -148,7 +148,7 @@ export default function ServicesPage() {
                   key={item.title}
                 >
                   <IconBadge
-                    className="!border-band-fg/30 !bg-transparent !text-band-fg"
+                    className="!h-11 !w-11 !border-band-fg/30 !bg-transparent !text-accent"
                     icon={Icon}
                     size="large"
                   />

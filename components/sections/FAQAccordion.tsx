@@ -4,16 +4,20 @@ import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 
+export type FAQItem = {
+  question: string;
+  answer: string;
+};
+
 type FAQAccordionProps = {
   className?: string;
-  items: readonly {
-    question: string;
-    answer: string;
-  }[];
+  cardClassName?: string;
+  items: readonly FAQItem[];
 };
 
 export function FAQAccordion({
   className = "",
+  cardClassName = "",
   items,
 }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -22,11 +26,14 @@ export function FAQAccordion({
     <div className={className}>
       {items.map((item, index) => {
         const isOpen = openIndex === index;
-        const buttonId = `home-faq-button-${index}`;
-        const panelId = `home-faq-panel-${index}`;
+        const buttonId = `faq-button-${index}`;
+        const panelId = `faq-panel-${index}`;
 
         return (
-          <Card className="p-5 sm:p-6" key={`${item.question}-${index}`}>
+          <Card
+            className={`p-5 sm:p-6 ${cardClassName}`}
+            key={`${item.question}-${index}`}
+          >
             <h3>
               <button
                 aria-controls={panelId}
@@ -43,7 +50,7 @@ export function FAQAccordion({
             <div
               aria-hidden={!isOpen}
               aria-labelledby={buttonId}
-              className="home-faq-panel"
+              className="faq-panel"
               data-open={isOpen}
               id={panelId}
               role="region"

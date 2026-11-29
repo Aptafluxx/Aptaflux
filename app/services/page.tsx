@@ -16,13 +16,12 @@ import { ServiceAutomation } from "@/components/art/ServiceAutomation";
 import { ServiceConversion } from "@/components/art/ServiceConversion";
 import { ServicePlatform } from "@/components/art/ServicePlatform";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { FAQAccordion } from "@/components/sections/FAQAccordion";
+import { FAQSection } from "@/components/sections/FAQSection";
 import { ArrowCircle } from "@/components/ui/ArrowCircle";
 import { Card } from "@/components/ui/Card";
 import { CenteredPageHeader } from "@/components/ui/CenteredPageHeader";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { LazyMarquee } from "@/components/ui/LazyMarquee";
-import { PillEyebrow } from "@/components/ui/PillEyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { homeContent } from "@/content/home";
@@ -292,21 +291,9 @@ export default function ServicesPage() {
         <LazyMarquee static />
       </Section>
 
-      <Section aria-label={homeContent.faq.eyebrow} tone="base">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
-            <div className="mb-4">
-              <PillEyebrow>{homeContent.faq.eyebrow}</PillEyebrow>
-            </div>
-            <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
-              {homeContent.faq.title}
-            </h2>
-          </div>
-          <div className="space-y-4 lg:col-span-8">
-            <FAQAccordion className="grid gap-3" items={homeContent.faq.items} />
-          </div>
-        </div>
-      </Section>
+      <div className="home-page-panels">
+        <FAQSection items={homeContent.faq.items} />
+      </div>
       <div className="home-page-panels">
         <CtaBand
           title={servicesContent.cta.title}

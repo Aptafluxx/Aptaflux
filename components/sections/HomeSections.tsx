@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { ServiceAutomation } from "@/components/art/ServiceAutomation";
 import { ServiceConversion } from "@/components/art/ServiceConversion";
 import { ServicePlatform } from "@/components/art/ServicePlatform";
-import { FAQAccordion } from "@/components/sections/FAQAccordion";
+import { FAQSection } from "@/components/sections/FAQSection";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
@@ -89,21 +89,7 @@ export function HomeSections() {
         <ProcessSteps steps={process.steps} />
       </Section>
 
-      <Section aria-label={faq.eyebrow} tone="alt">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
-            <p className="mb-4 text-eyebrow font-semibold uppercase tracking-wide text-brand">
-              {faq.eyebrow}
-            </p>
-            <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
-              {faq.title}
-            </h2>
-          </div>
-          <div className="space-y-4 lg:col-span-8">
-            <FAQAccordion items={faq.items} />
-          </div>
-        </div>
-      </Section>
+      <FAQSection items={faq.items} />
     </>
   );
 }

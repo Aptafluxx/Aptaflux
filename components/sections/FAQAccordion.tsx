@@ -5,17 +5,21 @@ import { Minus, Plus } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 
 type FAQAccordionProps = {
+  className?: string;
   items: readonly {
     question: string;
     answer: string;
   }[];
 };
 
-export function FAQAccordion({ items }: FAQAccordionProps) {
+export function FAQAccordion({
+  className = "",
+  items,
+}: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div>
+    <div className={className}>
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const buttonId = `home-faq-button-${index}`;

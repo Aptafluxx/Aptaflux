@@ -43,14 +43,6 @@ const serviceArt = {
 
 const capabilityIcons = [Globe, Smartphone, FileText, Bot, Server, Workflow];
 const processIcons = [Search, Compass, Code2, Rocket];
-const capabilitySpans = [
-  "lg:col-span-7",
-  "lg:col-span-5",
-  "lg:col-span-4",
-  "lg:col-span-4",
-  "lg:col-span-4",
-  "lg:col-span-12",
-];
 
 export default function ServicesPage() {
   const { services, capabilities } = homeContent;
@@ -80,8 +72,8 @@ export default function ServicesPage() {
                   href={`/services/${solution.slug}`}
                 >
                   <Card className="flex h-full flex-col p-5 sm:p-6">
-                    <div className="mb-6 flex h-44 items-center justify-center overflow-hidden rounded-md bg-bg px-4">
-                      <Illustration className="!h-full max-h-44 w-full" />
+                    <div className="mb-6 flex h-44 items-center justify-center overflow-hidden rounded-md border border-line bg-bg p-4">
+                      <Illustration className="!h-full max-h-full w-full" />
                     </div>
                     <p className="text-small font-semibold text-brand">
                       {solution.number}
@@ -102,8 +94,8 @@ export default function ServicesPage() {
                       <p className="mt-2 min-h-[4.8rem] text-body leading-relaxed">
                         {solution.bestFor}
                       </p>
-                      <span className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 py-2 text-small font-semibold text-brand transition-colors group-hover:border-brand group-hover:text-fg">
-                        Explore {solution.name}
+                      <span className="mt-6 inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-line px-4 py-2 text-small font-semibold text-brand transition-colors group-hover:border-brand group-hover:text-fg">
+                        Explore solution
                         <ArrowCircle className="!bg-brand/10 !text-brand" />
                       </span>
                     </div>
@@ -118,82 +110,84 @@ export default function ServicesPage() {
       <Section
         aria-label={servicesContent.comparison.title}
         title={servicesContent.comparison.title}
-        tone="raised"
+        tone="base"
       >
-        <div className="hidden lg:block">
-          <table className="w-full table-fixed border-collapse text-left">
-            <thead>
-              <tr>
-                <th className="w-[16%] border-b border-line p-4 text-small font-semibold" />
-                {servicesContent.services.map((service) => (
-                  <th
-                    className="border-b border-line p-4 font-body text-h3 font-bold tracking-[-0.02em]"
-                    key={service.slug}
-                    scope="col"
-                  >
-                    {service.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                {
-                  label: servicesContent.comparison.rowLabels[0],
-                  values: servicesContent.services.map((service) => service.bestFor),
-                },
-                {
-                  label: servicesContent.comparison.rowLabels[1],
-                  values: servicesContent.services.map((service) =>
-                    service.deliverables.join(", "),
-                  ),
-                },
-                {
-                  label: servicesContent.comparison.rowLabels[2],
-                  values: servicesContent.services.map((service) => service.goodFirstStep),
-                },
-              ].map((row) => (
-                <tr key={row.label}>
-                  <th className="border-b border-line p-4 text-small font-semibold" scope="row">
-                    {row.label}
-                  </th>
-                  {row.values.map((value, index) => (
-                    <td
-                      className="border-b border-line p-4 align-top text-body leading-relaxed text-muted"
-                      key={servicesContent.services[index].slug}
+        <div className="hidden md:block">
+          <Card className="services-comparison-surface overflow-x-auto !p-0">
+            <table className="w-full min-w-[640px] table-fixed border-collapse text-left">
+              <thead>
+                <tr>
+                  <th className="w-[20%] border-b border-line p-6 text-small font-semibold" />
+                  {servicesContent.services.map((service) => (
+                    <th
+                      className="border-b border-line p-5 font-body text-h3 font-bold tracking-[-0.02em]"
+                      key={service.slug}
+                      scope="col"
                     >
-                      {value}
+                      {service.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  {
+                    label: servicesContent.comparison.rowLabels[1],
+                    values: servicesContent.services.map((service) =>
+                      service.deliverables.join(", "),
+                    ),
+                  },
+                  {
+                    label: servicesContent.comparison.rowLabels[2],
+                    values: servicesContent.services.map(
+                      (service) => service.goodFirstStep,
+                    ),
+                  },
+                ].map((row) => (
+                  <tr key={row.label}>
+                    <th
+                      className="border-b border-line p-6 text-small font-semibold"
+                      scope="row"
+                    >
+                      {row.label}
+                    </th>
+                    {row.values.map((value, index) => (
+                      <td
+                        className="border-b border-line p-5 align-top text-body leading-relaxed text-muted"
+                        key={servicesContent.services[index].slug}
+                      >
+                        {value}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+                <tr>
+                  <th className="p-6" scope="row" />
+                  {servicesContent.services.map((service) => (
+                    <td className="p-5" key={service.slug}>
+                      <Link
+                        className="font-semibold text-brand underline-offset-4 hover:underline"
+                        href={`/services/${service.slug}`}
+                      >
+                        {servicesContent.comparison.linkLabel} →
+                      </Link>
                     </td>
                   ))}
                 </tr>
-              ))}
-              <tr>
-                <th className="p-4" scope="row" />
-                {servicesContent.services.map((service) => (
-                  <td className="p-4" key={service.slug}>
-                    <Link
-                      className="font-semibold text-brand underline-offset-4 hover:underline"
-                      href={`/services/${service.slug}`}
-                    >
-                      {servicesContent.comparison.linkLabel} →
-                    </Link>
-                  </td>
-                ))}
-              </tr>
-            </tbody>
-          </table>
+              </tbody>
+            </table>
+          </Card>
         </div>
-        <div className="grid gap-4 lg:hidden">
+        <div className="grid gap-4 md:hidden">
           {servicesContent.services.map((service) => (
-            <Card className="p-5 sm:p-6" key={service.slug}>
+            <Card
+              className="services-comparison-surface p-5 sm:p-6"
+              key={service.slug}
+            >
               <h3 className="font-body text-h3 font-bold tracking-[-0.02em]">
                 {service.name}
               </h3>
               {[
-                {
-                  label: servicesContent.comparison.rowLabels[0],
-                  value: service.bestFor,
-                },
                 {
                   label: servicesContent.comparison.rowLabels[1],
                   value: service.deliverables.join(", "),
@@ -226,18 +220,18 @@ export default function ServicesPage() {
         eyebrow={capabilities.eyebrow}
         eyebrowPill
         title={capabilities.title}
-        tone="raised"
+        tone="alt"
       >
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3">
           {capabilities.rows.map((capability, index) => {
             const Icon = capabilityIcons[index];
             return (
               <Reveal
-                className={`h-full ${capabilitySpans[index]}`}
+                className="h-full"
                 delay={index * 0.04}
                 key={capability.name}
               >
-                <Card className="h-full p-5 sm:p-6">
+                <Card className="h-full p-6 sm:p-7">
                   <IconBadge icon={Icon} />
                   <h3 className="mt-4 font-body text-h3 font-bold tracking-[-0.02em]">
                     {capability.name}
@@ -257,46 +251,48 @@ export default function ServicesPage() {
         eyebrow={homeContent.process.eyebrow}
         eyebrowPill
         title={homeContent.process.title}
-        tone="raised"
+        tone="base"
       >
-        <div className="relative grid gap-8 before:absolute before:left-5 before:top-5 before:h-[calc(100%-2.5rem)] before:w-px before:bg-line sm:grid-cols-2 sm:before:hidden lg:grid-cols-4">
+        <div className="relative grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {homeContent.process.steps.map((step, index) => {
             const Icon = processIcons[index];
             return (
-              <Reveal className="relative z-10" delay={index * 0.06} key={step.number}>
-                <p className="font-body text-small font-bold text-brand">
-                  {step.number}
-                </p>
-                <div className="mt-3 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg-raised text-brand">
-                  <Icon aria-hidden="true" size={20} />
+              <Reveal
+                className="relative z-10 flex items-start gap-4 before:absolute before:bottom-[-3.75rem] before:left-7 before:top-14 before:w-px before:bg-line last:before:hidden md:flex-col md:items-start md:gap-0 md:before:hidden lg:after:absolute lg:after:left-7 lg:after:right-[-3.75rem] lg:after:top-7 lg:after:z-0 lg:after:h-px lg:after:bg-line lg:last:after:hidden"
+                delay={index * 0.06}
+                key={step.number}
+              >
+                <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line bg-bg text-brand">
+                  <Icon aria-hidden="true" size={24} />
                 </div>
-                <h3 className="mt-4 font-body text-h3 font-bold tracking-[-0.02em]">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-body leading-relaxed text-muted">
-                  {step.text}
-                </p>
+                <div className="min-w-0 pt-1 md:w-full md:pt-4">
+                  <p className="font-body text-small font-bold text-brand">
+                    {step.number}
+                  </p>
+                  <h3 className="mt-1 font-body text-h3 font-bold tracking-[-0.02em]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-body leading-relaxed text-muted">
+                    {step.text}
+                  </p>
+                </div>
               </Reveal>
             );
           })}
-          <div
-            aria-hidden="true"
-            className="absolute left-[8%] right-[8%] top-[3.625rem] z-0 hidden h-px bg-line lg:block"
-          />
         </div>
       </Section>
 
       <Section
         aria-label={homeContent.technologies.title}
-        className="overflow-hidden"
+        className="overflow-hidden !py-8 md:!py-12 lg:!py-14"
         fullBleedContent
         title={homeContent.technologies.title}
-        tone="base"
+        tone="alt"
       >
-        <LazyMarquee />
+        <LazyMarquee static />
       </Section>
 
-      <Section aria-label={homeContent.faq.eyebrow} tone="alt">
+      <Section aria-label={homeContent.faq.eyebrow} tone="base">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <div className="mb-4">
@@ -307,7 +303,7 @@ export default function ServicesPage() {
             </h2>
           </div>
           <div className="space-y-4 lg:col-span-8">
-            <FAQAccordion items={homeContent.faq.items} />
+            <FAQAccordion className="grid gap-3" items={homeContent.faq.items} />
           </div>
         </div>
       </Section>

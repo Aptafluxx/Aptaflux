@@ -648,6 +648,10 @@ section[data-tone="brand"] {
   background-color: rgb(var(--card));
 }
 
+.services-comparison-surface {
+  background-color: rgb(var(--bg-raised));
+}
+
 .contact-field {
   display: block;
   height: 52px;
@@ -797,16 +801,26 @@ section[data-tone="raised"] .ui-icon-badge {
 }
 
 .tech-marquee-static {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.tech-marquee-static .tech-marquee-track {
+  animation: none;
+}
+
+.tech-marquee-reduced {
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.tech-marquee-static::-webkit-scrollbar {
+.tech-marquee-reduced::-webkit-scrollbar {
   display: none;
 }
 
-.tech-marquee-static .tech-marquee-track {
+.tech-marquee-reduced .tech-marquee-track {
   animation: none;
 }
 

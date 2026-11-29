@@ -19,6 +19,8 @@ export const servicesPage = {
       number: "01",
       name: "Conversion Engine",
       headline: "Turn your online presence into a customer acquisition channel.",
+      problem:
+        "Your website looks fine, but visitors leave without sending an inquiry or booking.",
       includes: [
         "A website or landing pages built around one goal: inquiries or bookings",
         "Search-ready foundations: page structure, metadata and fast loading",
@@ -33,6 +35,8 @@ export const servicesPage = {
       number: "02",
       name: "Business Automation System",
       headline: "Spend less time on repetitive tasks and more time growing your business.",
+      problem:
+        "Your team repeats the same manual steps: copying data between tools, chasing updates, building reports by hand.",
       includes: [
         "A workflow review to find the tasks worth automating",
         "Integrations between the tools you already use, through their APIs",
@@ -47,6 +51,8 @@ export const servicesPage = {
       number: "03",
       name: "Digital Operations Platform",
       headline: "Bring your business operations into one connected digital ecosystem.",
+      problem:
+        "Orders, bookings, customers and staff live in different places, and you want one app or portal to run it all.",
       includes: [
         "A mobile app (Flutter, for iOS and Android) and/or a web portal",
         "An admin dashboard so your team can manage everything",

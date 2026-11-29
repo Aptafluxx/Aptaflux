@@ -1,0 +1,246 @@
+"use client";
+
+import { useRef, useSyncExternalStore } from "react";
+import type { ComponentType, KeyboardEvent } from "react";
+import { Check } from "lucide-react";
+import { ServiceAutomation } from "@/components/art/ServiceAutomation";
+import { ServiceConversion } from "@/components/art/ServiceConversion";
+import { ServicePlatform } from "@/components/art/ServicePlatform";
+import { ArrowButton } from "@/components/ui/ArrowButton";
+import { Button } from "@/components/ui/Button";
+import { servicesContent, servicesPage } from "@/content/services";
+import { work } from "@/content/work";
+
+const serviceArt: Record<string, ComponentType<{ className?: string }>> = {
+  "Conversion Engine": ServiceConversion,
+  "Business Automation System": ServiceAutomation,
+  "Digital Operations Platform": ServicePlatform,
+};
+
+const solutionHashes = [
+  "conversion-engine",
+  "business-automation",
+  "digital-operations",
+] as const;
+
+const hashListeners = new Set<() => void>();
+
+function subscribeToHash(listener: () => void) {
+  hashListeners.add(listener);
+  window.addEventListener("hashchange", listener);
+  window.addEventListener("popstate", listener);
+
+  return () => {
+    hashListeners.delete(listener);
+    window.removeEventListener("hashchange", listener);
+    window.removeEventListener("popstate", listener);
+  };
+}
+
+function getActiveIndexFromHash() {
+  const hashIndex = solutionHashes.findIndex(
+    (hash) => hash === window.location.hash.slice(1),
+  );
+  return hashIndex >= 0 ? hashIndex : 0;
+}
+
+function getServerActiveIndex() {
+  return 0;
+}
+
+function notifyHashListeners() {
+  hashListeners.forEach((listener) => listener());
+}
+
+const solutions = servicesPage.solutions.map((solution) => {
+  const service = servicesContent.services.find(
+    (item) => item.name === solution.name,
+  );
+
+  if (!service) {
+    throw new Error(`Missing service page route for "${solution.name}".`);
+  }
+
+  return {
+    ...solution,
+    slug: service.slug,
+    proofProjects: solution.proofTitles.flatMap((title) => {
+      const project = work.find((item) => item.name === title);
+      return project ? [{ title, slug: project.slug }] : [];
+    }),
+  };
+});
+
+export function ServicesExplorer() {
+  const activeIndex = useSyncExternalStore(
+    subscribeToHash,
+    getActiveIndexFromHash,
+    getServerActiveIndex,
+  );
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const activateTab = (index: number) => {
+    const hash = `#${solutionHashes[index]}`;
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${window.location.search}${hash}`,
+    );
+    notifyHashListeners();
+  };
+
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex = index;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % solutions.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + solutions.length) % solutions.length;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    tabRefs.current[nextIndex]?.focus();
+    activateTab(nextIndex);
+  };
+
+  return (
+    <>
+      <div className="-mx-5 mb-6 overflow-x-auto snap-x snap-mandatory px-5 sm:mx-0 sm:flex sm:justify-center sm:overflow-visible sm:px-0">
+        <div
+          aria-label={servicesPage.solutionsIntro.title}
+          aria-orientation="horizontal"
+          className="glass flex w-max min-w-full gap-1 rounded-full border border-line bg-bg-raised p-1 sm:w-fit sm:min-w-0"
+          role="tablist"
+        >
+          {servicesPage.solutions.map((solution, index) => (
+            <button
+              aria-controls={`services-panel-${solutionHashes[index]}`}
+              aria-selected={activeIndex === index}
+              className={`shrink-0 snap-center whitespace-nowrap rounded-full px-4 py-2.5 text-small font-semibold transition-colors motion-reduce:transition-none ${
+                activeIndex === index
+                  ? "bg-brand text-brand-fg"
+                  : "text-muted hover:bg-bg hover:text-fg"
+              }`}
+              id={`services-tab-${solutionHashes[index]}`}
+              key={solution.number}
+              onClick={() => activateTab(index)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
+              ref={(element) => {
+                tabRefs.current[index] = element;
+              }}
+              role="tab"
+              tabIndex={activeIndex === index ? 0 : -1}
+              type="button"
+            >
+              {solution.number} {solution.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1">
+        {solutions.map((solution, index) => {
+          const isActive = activeIndex === index;
+          const Illustration = serviceArt[solution.name];
+
+          return (
+            <div
+              aria-hidden={!isActive}
+              aria-labelledby={`services-tab-${solutionHashes[index]}`}
+              className={`col-start-1 row-start-1 grid min-w-0 gap-6 rounded-lg border border-line bg-bg-raised p-5 transition-[opacity,visibility] duration-200 motion-reduce:transition-none sm:gap-8 sm:p-8 lg:grid-cols-[1.16fr_0.84fr] lg:gap-10 lg:p-10 ${
+                isActive ? "visible opacity-100" : "invisible opacity-0"
+              }`}
+              id={`services-panel-${solutionHashes[index]}`}
+              inert={!isActive}
+              key={solution.number}
+              role="tabpanel"
+              tabIndex={0}
+            >
+              <div className="order-2 min-w-0 lg:order-1">
+                <p className="text-small font-semibold text-brand">
+                  {solution.number} / {solution.name}
+                </p>
+                <h2 className="mt-3 font-body text-h2 font-bold tracking-[-0.02em] lg:line-clamp-2 lg:text-h1">
+                  {solution.headline}
+                </h2>
+                <p className="mt-4 text-body font-medium leading-relaxed text-fg">
+                  {solution.problem}
+                </p>
+
+                <div className="mt-6">
+                  <p className="text-small font-semibold">Includes</p>
+                  <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
+                    {solution.includes.map((item) => (
+                      <li
+                        className="flex items-start gap-2 text-body leading-relaxed text-fg"
+                        key={item}
+                      >
+                        <Check
+                          aria-hidden="true"
+                          className="mt-1 shrink-0 text-brand"
+                          size={16}
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-7">
+                  <ArrowButton href={`/services/${solution.slug}`}>
+                    Explore {solution.name}
+                  </ArrowButton>
+                </div>
+              </div>
+
+              <div className="order-1 flex min-w-0 flex-col gap-5 lg:order-2">
+                <div className="flex min-h-44 flex-1 items-center justify-center overflow-hidden rounded-lg border border-line bg-bg-alt p-5 sm:min-h-52 lg:min-h-[360px]">
+                  <Illustration className="!h-36 w-full scale-125 sm:!h-44 lg:!h-56" />
+                </div>
+
+                <div>
+                  <p className="text-small font-semibold">Best for</p>
+                  <p className="mt-1 text-body leading-relaxed text-fg">
+                    {solution.bestFor}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-small font-semibold">Good first step</p>
+                  <p className="mt-1 text-body leading-relaxed text-fg">
+                    {solution.firstStep}
+                  </p>
+                </div>
+
+                {solution.proofProjects.length > 0 ? (
+                  <div>
+                    <p className="text-small font-semibold">
+                      {servicesPage.proofLabel}
+                    </p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {solution.proofProjects.map((project) => (
+                        <li key={project.slug}>
+                          <Button
+                            className="!min-h-9 !rounded-full !px-3 !py-1.5"
+                            href={`/portfolio/${project.slug}`}
+                            variant="ghost"
+                          >
+                            {project.title}
+                          </Button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}

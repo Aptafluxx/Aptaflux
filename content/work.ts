@@ -97,13 +97,11 @@ export const workPageContent = {
     accent: "louder than words",
   },
   closing: {
-    eyebrow: "Let's build something",
     title: "Ready to make your business work smarter?",
     text: "Tell us what you want to build and we'll show you the best way to get there.",
     primaryLabel: "Start a conversation",
     secondaryLabel: "Explore services",
     secondaryHref: "/services",
-    replyNote: "We reply by email within one working day.",
   },
 } as const;
 

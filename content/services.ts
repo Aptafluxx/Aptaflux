@@ -125,11 +125,9 @@ export const servicesContent = {
     linkLabel: "Explore solution",
   },
   cta: {
-    eyebrow: "FIND YOUR NEXT STEP",
     title: "Not sure which solution fits?",
     text: "Tell us what you are trying to achieve and we will recommend the right starting point.",
     buttonLabel: "Talk to us",
-    href: "/contact",
   },
   services: homeContent.services.solutions.map((solution) => {
     const details = serviceDetails[solution.slug];

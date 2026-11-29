@@ -252,7 +252,13 @@ export default async function ServicePage(props: ServicePageProps) {
           </div>
         </div>
       </Section>
-      <CtaBand {...servicesContent.cta} />
+      <div className="home-page-panels">
+        <CtaBand
+          title={servicesContent.cta.title}
+          text={servicesContent.cta.text}
+          buttonLabel={servicesContent.cta.buttonLabel}
+        />
+      </div>
     </>
   );
 }

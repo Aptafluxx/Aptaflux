@@ -25,7 +25,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { aboutContent } from "@/content/about";
 import { servicesContent } from "@/content/services";
-import { site } from "@/content/site";
 import { work, workPageContent } from "@/content/work";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -266,17 +265,11 @@ export default function AboutPage() {
 
       <div className="home-page-panels">
         <CtaBand
-          eyebrow={workPageContent.closing.eyebrow}
           title={workPageContent.closing.title}
           text={workPageContent.closing.text}
           buttonLabel={workPageContent.closing.primaryLabel}
-          href="/contact"
           secondaryButtonLabel={workPageContent.closing.secondaryLabel}
           secondaryHref={workPageContent.closing.secondaryHref}
-          email={site.email}
-          replyNote={workPageContent.closing.replyNote}
-          steps={site.contact.whatHappensNext.steps}
-          stepsHeading={site.contact.whatHappensNext.heading}
         />
       </div>
     </>

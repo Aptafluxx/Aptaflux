@@ -307,7 +307,15 @@ export default function ServicesPage() {
           </div>
         </div>
       </Section>
-      <CtaBand {...servicesContent.cta} />
+      <div className="home-page-panels">
+        <CtaBand
+          title={servicesContent.cta.title}
+          text={servicesContent.cta.text}
+          buttonLabel={servicesContent.cta.buttonLabel}
+          secondaryButtonLabel="See our portfolio"
+          secondaryHref="/portfolio"
+        />
+      </div>
     </>
   );
 }

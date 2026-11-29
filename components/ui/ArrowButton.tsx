@@ -7,6 +7,7 @@ type ArrowButtonProps = {
   className?: string;
   circleClassName?: string;
   href: string;
+  variant?: "primary" | "ghost";
 };
 
 export function ArrowButton({
@@ -14,11 +15,13 @@ export function ArrowButton({
   className = "",
   circleClassName = "",
   href,
+  variant = "primary",
 }: ArrowButtonProps) {
   return (
     <Button
       className={`group !rounded-full gap-3 pr-2.5 ${className}`}
       href={href}
+      variant={variant}
     >
       {children}
       <ArrowCircle className={circleClassName} />

@@ -28,7 +28,6 @@ import { DeviceFrame } from "@/components/work/DeviceFrame";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { ProjectGallery } from "@/components/work/ProjectGallery";
 import { TechnologyChip } from "@/components/work/ProjectMeta";
-import { site } from "@/content/site";
 import { work, workPageContent } from "@/content/work";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -459,17 +458,11 @@ export default async function ProjectPage(props: WorkPageProps) {
       </Section>
       <div className="home-page-panels">
         <CtaBand
-          eyebrow={workPageContent.closing.eyebrow}
           title={workPageContent.closing.title}
           text={workPageContent.closing.text}
           buttonLabel={workPageContent.closing.primaryLabel}
-          href="/contact"
           secondaryButtonLabel={workPageContent.closing.secondaryLabel}
           secondaryHref={workPageContent.closing.secondaryHref}
-          email={site.email}
-          replyNote={workPageContent.closing.replyNote}
-          steps={site.contact.whatHappensNext.steps}
-          stepsHeading={site.contact.whatHappensNext.heading}
         />
       </div>
     </>

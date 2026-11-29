@@ -99,9 +99,9 @@ export default async function ServicePage(props: ServicePageProps) {
         </ul>
       </div>
       <div className="mt-5 border-t border-line pt-4">
-        <p className="text-small font-semibold">Typical engagement</p>
+        <p className="text-small font-semibold">Good first step</p>
         <p className="mt-2 text-body leading-relaxed text-muted">
-          {service.typicalEngagement}
+          {service.goodFirstStep}
         </p>
       </div>
     </Card>
@@ -188,24 +188,6 @@ export default async function ServicePage(props: ServicePageProps) {
             className="absolute left-[8%] right-[8%] top-[3.625rem] z-0 hidden h-px bg-line lg:block"
           />
         </div>
-      </Section>
-
-      <Section
-        aria-label="Technology"
-        eyebrow={service.name}
-        title="Technology"
-        tone="base"
-      >
-        <ul className="flex flex-wrap gap-3">
-          {service.technologies.map((technology) => (
-            <li
-              className="rounded-full border border-line px-4 py-2 text-body text-muted"
-              key={technology}
-            >
-              {technology}
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <Section

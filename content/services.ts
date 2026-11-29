@@ -1,140 +1,186 @@
 import { homeContent } from "@/content/home";
 
-// PLACEHOLDER: replace later
-const serviceDetails = {
-  "conversion-engine": {
-    typicalEngagement: "A focused project, scoped after discovery.",
-    goodFirstStep:
-      "A discovery call and a review of your current website.",
-    deliverables: [
-      "Websites",
-      "Landing pages",
-      "SEO foundations",
-      "Inquiry systems",
-      "Booking integrations",
-      "Analytics and tracking setup",
-    ],
-    processLines: [
-      "We learn about your customers, offer and current online presence.",
-      "We define pages, messaging and conversion goals.",
-      "We design and develop a fast, responsive site with clear calls to action.",
-      "We launch, measure results and refine what matters.",
-    ],
-    technologies: ["Next.js", "TypeScript", "Google Cloud"],
-    faq: [
+export const servicesPage = {
+  header: {
+    eyebrow: "Solutions built around your business",
+    titlePlain: "Solutions for",
+    titleHighlight: "ambitious businesses",
+    subtext:
+      "Whether you need to win more customers, simplify operations, or build a complete digital product, we bring strategy, design and technology together.",
+  },
+
+  solutionsIntro: {
+    eyebrow: "What we build",
+    title: "Start with the problem you need solved",
+  },
+
+  solutions: [
+    {
+      number: "01",
+      name: "Conversion Engine",
+      headline: "Turn your online presence into a customer acquisition channel.",
+      includes: [
+        "A website or landing pages built around one goal: inquiries or bookings",
+        "Search-ready foundations: page structure, metadata and fast loading",
+        "Inquiry and booking flows that reach your inbox, with spam protection",
+        "Analytics, so you can see what is working",
+      ],
+      bestFor: "Businesses that want more inquiries and bookings from their website.",
+      firstStep: "A discovery call and a review of your current website.",
+      proofTitles: ["Ember & Fig", "Silver & Cedar", "Travel"],
+    },
+    {
+      number: "02",
+      name: "Business Automation System",
+      headline: "Spend less time on repetitive tasks and more time growing your business.",
+      includes: [
+        "A workflow review to find the tasks worth automating",
+        "Integrations between the tools you already use, through their APIs",
+        "Dashboards for the numbers you check every week",
+        "Notifications and handover documentation, so your team can run it",
+      ],
+      bestFor: "Teams spending too much time on repetitive work.",
+      firstStep: "A workflow review to find the tasks worth automating.",
+      proofTitles: [],
+    },
+    {
+      number: "03",
+      name: "Digital Operations Platform",
+      headline: "Bring your business operations into one connected digital ecosystem.",
+      includes: [
+        "A mobile app (Flutter, for iOS and Android) and/or a web portal",
+        "An admin dashboard so your team can manage everything",
+        "Backend and database, with integrations to the services you rely on",
+        "A maintenance plan, so the product keeps working after launch",
+      ],
+      bestFor: "Businesses ready to run operations through their own app or portal.",
+      firstStep: "A scoping session to map users, features and priorities.",
+      proofTitles: ["Madang", "WristSync", "Gymnestic"],
+    },
+  ],
+
+  proofLabel: "See it in practice",
+
+  process: {
+    eyebrow: "How we work",
+    title: "What working with us looks like",
+    intro: "Four stages, with clear hand-offs, so you always know what happens next and what we need from you.",
+    steps: [
       {
-        question: "What is included in a website project?",
-        answer:
-          "Design, development, SEO foundations and the inquiry or booking flow your business needs, agreed in the proposal.",
+        number: "01",
+        title: "Discover",
+        summary: "We learn your business, customers and goals.",
+        weDo: "Ask questions, review what you already have, and define what success looks like.",
+        youGet: "A shared understanding of the problem and the goal.",
+        weNeed: "Time with the people who know the business, plus any existing site, tools or brand assets.",
       },
       {
-        question: "Can you improve my existing website?",
-        answer:
-          "Yes. We can audit what you have and recommend improvements before any rebuild.",
+        number: "02",
+        title: "Strategize",
+        summary: "We define the right solution.",
+        weDo: "Choose the approach, features and technology, and plan the work.",
+        youGet: "A written scope with deliverables, timeline and investment.",
+        weNeed: "Your decision on scope and priorities.",
       },
       {
-        question: "Will I be able to update content myself?",
-        answer:
-          "Where it makes sense, yes. We agree on how content is managed during scoping.",
+        number: "03",
+        title: "Design and build",
+        summary: "We turn the agreed strategy into a working product.",
+        weDo: "Design the interface, build it, and share previews as it takes shape.",
+        youGet: "Preview links to review along the way.",
+        weNeed: "Timely feedback, and the content and images for your pages.",
+      },
+      {
+        number: "04",
+        title: "Launch and optimize",
+        summary: "We test, deploy, measure and support.",
+        weDo: "Test on real devices, launch, check performance, and fix what needs fixing.",
+        youGet: "A live product, handover notes, and a support plan.",
+        weNeed: "Your sign-off, and one person we can contact after launch.",
       },
     ],
   },
-  "business-automation": {
-    typicalEngagement: "Project-based, with optional ongoing support.",
-    goodFirstStep:
-      "A workflow review to find the tasks worth automating.",
-    deliverables: [
-      "AI assistants",
-      "Workflow automation",
-      "API integrations",
-      "Dashboards",
-      "Notifications",
-      "Team handover and documentation",
+
+  includes: {
+    eyebrow: "Every project",
+    title: "What you can count on, whichever solution you choose",
+    items: [
+      { title: "Written scope first", text: "You see deliverables, timeline and investment in writing before any work starts." },
+      { title: "Previews as we build", text: "You review working builds along the way, not just a finished product at the end." },
+      { title: "Tested on real devices", text: "Responsive layouts and apps checked on phones and desktops before launch." },
+      { title: "Search and speed basics", text: "Clean structure, metadata and fast loading built in from the start." },
+      { title: "You own the work", text: "Code, accounts and content are handed over to you, with notes so another developer can pick it up." },
+      { title: "Clear communication", text: "We reply by email within one working day." },
     ],
-    processLines: [
-      "We map your current workflows and find repetitive work.",
-      "We decide what to automate and how the tools connect.",
-      "We build and test the automations and integrations.",
-      "We roll out, monitor and adjust as your needs change.",
-    ],
-    technologies: ["Node.js", "Google Cloud", "Firebase"],
-    faq: [
+  },
+
+  faq: {
+    eyebrow: "FAQ",
+    title: "Questions before you start",
+    items: [
       {
-        question: "What can be automated?",
-        answer:
-          "Repetitive tasks such as inquiries, follow-ups, reporting and data entry between your tools.",
+        q: "How is a project priced?",
+        a: "Every project is different, so we scope it after a discovery call and send a proposal with deliverables, timeline and investment. We don't publish a price list because two projects with the same name can differ a lot in scope. There is no obligation to proceed.",
       },
       {
-        question: "Do you build AI assistants?",
-        answer:
-          "Yes. We design assistants around specific tasks and connect them to your existing systems.",
+        q: "How long does a project take?",
+        a: "It depends on the scope. A focused website is quicker than a mobile app or a connected platform. The proposal breaks the timeline down by stage, so you know what to expect before you commit.",
       },
       {
-        question: "How do you decide what to automate first?",
-        answer:
-          "We start with the work that costs the most time and is the easiest to standardise.",
+        q: "Which solution should I start with?",
+        a: "Start with the problem. If you need more inquiries, begin with a Conversion Engine. If your team loses time to manual work, begin with a workflow review. If you want your own app or portal, begin with a scoping session. Tell us your goal and we will recommend the starting point.",
+      },
+      {
+        q: "Can I combine solutions?",
+        a: "Yes. Many projects start with one, such as a website, and add another later, such as a portal or integrations. We plan the first stage so the next one can build on it without starting over.",
+      },
+      {
+        q: "What do you need from me to get started?",
+        a: "A short description of what you want to achieve, who your customers are, and anything that already exists: a current website, brand assets, or examples you like. A message is enough. We cover the rest in the discovery call.",
+      },
+      {
+        q: "Who owns the code and accounts?",
+        a: "You do. Where possible, hosting, domains and services are set up in your name, and we hand over the code with notes at launch.",
       },
     ],
   },
-  "digital-platforms": {
-    typicalEngagement: "Phased delivery with clear milestones.",
-    goodFirstStep:
-      "A scoping session to map users, features and priorities.",
-    deliverables: [
-      "Mobile applications",
-      "Web portals",
-      "Admin dashboards",
-      "Backend systems",
-      "Integrations",
-      "Maintenance and support plan",
-    ],
-    processLines: [
-      "We understand your users, operations and requirements.",
-      "We define features, architecture and delivery milestones.",
-      "We design and build the apps, portals and backend.",
-      "We release in stages, support your team and keep improving.",
-    ],
-    technologies: ["Flutter", "Firebase", "Google Cloud"],
-    faq: [
-      {
-        question: "Do you build for both iOS and Android?",
-        answer:
-          "Yes. We build mobile applications that run on both platforms.",
-      },
-      {
-        question: "Can you connect the app to our existing systems?",
-        answer: "Yes. We plan integrations and APIs during scoping.",
-      },
-      {
-        question: "Do you provide support after launch?",
-        answer:
-          "Yes. Support and maintenance can be arranged through an agreed plan.",
-      },
-    ],
+
+  closing: {
+    title: "Not sure which solution fits?",
+    subtext: "Tell us what you are trying to achieve and we will recommend the right starting point.",
+    primary: "Talk to us",
+    secondary: "See our portfolio",
   },
-} as const;
+};
+
+const serviceDetails = homeContent.services.solutions.map((service) => {
+  const solution = servicesPage.solutions.find(
+    (item) => item.name === service.name,
+  );
+
+  if (!solution) {
+    throw new Error(`Missing services page content for "${service.name}".`);
+  }
+
+  return {
+    ...service,
+    bestFor: solution.bestFor,
+    goodFirstStep: solution.firstStep,
+    deliverables: solution.includes,
+    processLines: servicesPage.process.steps.map((step) => step.weDo),
+    faq: servicesPage.faq.items.map(({ q, a }) => ({
+      question: q,
+      answer: a,
+    })),
+  };
+});
 
 export const servicesContent = {
-  metadataTitle: "Services",
-  ariaLabels: {
-    services: "Services",
-  },
-  comparison: {
-    title: "Which solution is right for you?",
-    rowLabels: ["Best for", "What you get", "Good first step"],
-    linkLabel: "Explore solution",
-  },
+  metadataTitle: `${servicesPage.header.titlePlain} ${servicesPage.header.titleHighlight}`,
   cta: {
-    title: "Not sure which solution fits?",
-    text: "Tell us what you are trying to achieve and we will recommend the right starting point.",
-    buttonLabel: "Talk to us",
+    title: servicesPage.closing.title,
+    text: servicesPage.closing.subtext,
+    buttonLabel: servicesPage.closing.primary,
   },
-  services: homeContent.services.solutions.map((solution) => {
-    const details = serviceDetails[solution.slug];
-    return {
-      ...solution,
-      ...details,
-    };
-  }),
-  capabilities: homeContent.capabilities.rows,
-} as const;
+  services: serviceDetails,
+};

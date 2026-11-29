@@ -154,8 +154,10 @@ export function ServicesExplorer() {
             <div
               aria-hidden={!isActive}
               aria-labelledby={`services-tab-${solutionHashes[index]}`}
-              className={`col-start-1 row-start-1 grid min-w-0 gap-6 rounded-lg border border-line bg-bg-raised p-5 transition-[opacity,visibility] duration-200 motion-reduce:transition-none sm:gap-8 sm:p-8 lg:grid-cols-[1.16fr_0.84fr] lg:gap-10 lg:p-10 ${
-                isActive ? "visible opacity-100" : "invisible opacity-0"
+              className={`min-w-0 gap-6 rounded-lg border border-line bg-bg-raised p-5 transition-[opacity,visibility] duration-200 motion-reduce:transition-none sm:gap-8 sm:p-8 lg:grid-cols-[1.16fr_0.84fr] lg:gap-10 lg:p-10 ${
+                isActive
+                  ? "grid visible opacity-100 md:col-start-1 md:row-start-1"
+                  : "hidden md:col-start-1 md:row-start-1 md:grid md:invisible md:opacity-0"
               }`}
               id={`services-panel-${solutionHashes[index]}`}
               inert={!isActive}
@@ -176,10 +178,10 @@ export function ServicesExplorer() {
 
                 <div className="mt-6">
                   <p className="text-small font-semibold">Includes</p>
-                  <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
+                  <ul className="mt-3 grid min-w-0 grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
                     {solution.includes.map((item) => (
                       <li
-                        className="flex items-start gap-2 text-body leading-relaxed text-fg"
+                        className="flex min-w-0 items-start gap-2 text-body leading-relaxed text-fg"
                         key={item}
                       >
                         <Check
@@ -187,7 +189,7 @@ export function ServicesExplorer() {
                           className="mt-1 shrink-0 text-brand"
                           size={16}
                         />
-                        <span>{item}</span>
+                        <span className="min-w-0">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -209,8 +211,14 @@ export function ServicesExplorer() {
                 </div>
 
                 <div className="mt-7">
-                  <ArrowButton href={`/services/${solution.slug}`}>
-                    Explore {solution.name}
+                  <ArrowButton
+                    className="whitespace-nowrap"
+                    href={`/services/${solution.slug}`}
+                  >
+                    <span className="sm:hidden">Explore solution</span>
+                    <span className="hidden sm:inline">
+                      Explore {solution.name}
+                    </span>
                   </ArrowButton>
                 </div>
               </div>

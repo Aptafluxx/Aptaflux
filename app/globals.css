@@ -854,6 +854,17 @@ section[data-tone="brand"] {
   background-color: rgb(var(--bg-alt));
 }
 
+[data-theme="dark"] .mobile-menu-row-services-open,
+[data-theme="dark"] .mobile-menu-row-services-open:hover,
+[data-theme="dark"] .mobile-menu-row-services-open:active {
+  background-color: rgb(var(--bg-raised));
+}
+
+[data-theme="dark"] .mobile-services-list {
+  border: 1px solid rgb(var(--line));
+  background-color: rgb(var(--bg-raised));
+}
+
 .site-footer {
   background: #04191e;
   border-top: 1px solid rgba(245, 241, 232, 0.1);

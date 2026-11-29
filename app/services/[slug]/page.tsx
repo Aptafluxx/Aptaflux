@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Bell,
-  Bot,
   CalendarCheck,
   Code2,
   Compass,
@@ -36,7 +35,7 @@ type ServicePageProps = {
 const processIcons = [Search, Compass, Code2, Rocket];
 const deliverableIcons = [
   [Globe, FileText, Search, Mail, CalendarCheck, LayoutDashboard],
-  [Bot, Workflow, ArrowUpRight, LayoutDashboard, Bell, CalendarCheck],
+  [Workflow, Workflow, ArrowUpRight, LayoutDashboard, Bell, CalendarCheck],
   [FileText, LayoutDashboard, Bell, Workflow, ArrowUpRight, CalendarCheck],
 ] as const;
 

@@ -5,11 +5,11 @@ import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
-  Bot,
   ChevronDown,
-  Globe,
+  LayoutDashboard,
   Menu as MenuIcon,
-  PanelsTopLeft,
+  MousePointerClick,
+  Workflow,
   X,
 } from "lucide-react";
 import {
@@ -25,7 +25,7 @@ import { Container } from "@/components/ui/Container";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import { servicesContent } from "@/content/services";
+import { servicesContent, servicesPage } from "@/content/services";
 import { site } from "@/content/site";
 
 const MobileMenu = dynamic(
@@ -33,7 +33,16 @@ const MobileMenu = dynamic(
   { ssr: false },
 );
 
-const serviceIcons: LucideIcon[] = [Globe, Bot, PanelsTopLeft];
+const serviceIcons: LucideIcon[] = [
+  MousePointerClick,
+  Workflow,
+  LayoutDashboard,
+];
+const serviceTaglines: Record<string, string> = {
+  "conversion-engine": "More inquiries and bookings",
+  "business-automation": "Less repetitive work",
+  "digital-platforms": "One app or portal for operations",
+};
 
 export function Navbar() {
   const pathname = usePathname();
@@ -114,7 +123,7 @@ export function Navbar() {
 
       if (!pointerInside && !focusInside) setHoveredPath(null);
       closeTimer.current = null;
-    }, 250);
+    }, 180);
   }, []);
 
   useEffect(() => {
@@ -143,7 +152,9 @@ export function Navbar() {
 
   useEffect(() => {
     clearTimers();
-  }, [clearTimers, pathname]);
+    const routeChangeTimer = window.setTimeout(closeServices, 0);
+    return () => window.clearTimeout(routeChangeTimer);
+  }, [clearTimers, closeServices, pathname]);
 
   useEffect(() => {
     if (!isServicesOpen) return;
@@ -161,7 +172,7 @@ export function Navbar() {
       if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
       const items =
         panelRef.current?.querySelectorAll<HTMLAnchorElement>(
-          '[role="menuitem"]',
+          "[data-service-row]",
         );
       if (!items?.length) return;
 
@@ -182,7 +193,7 @@ export function Navbar() {
         !triggerRef.current?.contains(target) &&
         !panelRef.current?.contains(target)
       ) {
-        setPinnedPath(null);
+        closeServices();
       }
     };
 
@@ -202,9 +213,20 @@ export function Navbar() {
       const trigger = triggerRef.current?.getBoundingClientRect();
       if (!center || !trigger || !panelRef.current) return;
 
-      panelRef.current.style.left = `${
-        trigger.left + trigger.width / 2 - center.left
-      }px`;
+      const panelWidth = panelRef.current.offsetWidth;
+      const triggerCenter = trigger.left + trigger.width / 2;
+      const viewportWidth = document.documentElement.clientWidth;
+      const panelCenter = Math.min(
+        Math.max(triggerCenter, 16 + panelWidth / 2),
+        viewportWidth - 16 - panelWidth / 2,
+      );
+      const panelLeft = panelCenter - panelWidth / 2;
+
+      panelRef.current.style.left = `${panelLeft - center.left}px`;
+      panelRef.current.style.setProperty(
+        "--services-notch-left",
+        `${triggerCenter - panelLeft}px`,
+      );
     };
 
     updatePanelPosition();
@@ -334,11 +356,14 @@ export function Navbar() {
                         aria-haspopup="menu"
                         className="services-trigger-chevron"
                         onClick={() => {
-                          clearTimers();
-                          setPinnedPath((pinned) =>
-                            pinned === pathname ? null : pathname,
-                          );
-                          setIsVisible(true);
+                          if (isServicesOpen) {
+                            closeServices();
+                          } else {
+                            clearTimers();
+                            setHoveredPath(null);
+                            setPinnedPath(pathname);
+                            setIsVisible(true);
+                          }
                         }}
                         type="button"
                       >
@@ -369,7 +394,7 @@ export function Navbar() {
             </nav>
             <div
               aria-hidden={!isServicesOpen}
-              className={`services-panel-bridge absolute top-full z-50 pt-3 ${
+              className={`services-panel-bridge absolute top-full z-50 ${
                 isServicesOpen ? "services-panel-open" : ""
               }`}
               inert={!isServicesOpen}
@@ -379,47 +404,88 @@ export function Navbar() {
             >
               <div
                 aria-label="Services"
-                className="glass services-panel w-[min(460px,calc(100vw-2.5rem))] rounded-2xl p-3"
+                className="glass services-panel p-3"
                 id="services-menu"
                 role="menu"
               >
-                {servicesContent.services.map((service, index) => {
-                  const Icon = serviceIcons[index % serviceIcons.length];
-                  return (
+                <div className="services-panel-content">
+                  <div className="services-panel-rows">
+                    {servicesContent.services.map((service, index) => {
+                      const Icon = serviceIcons[index];
+                      const isCurrent =
+                        pathname === `/services/${service.slug}`;
+                      return (
+                        <Link
+                          aria-current={isCurrent ? "page" : undefined}
+                          className="service-menu-item group"
+                          data-service-row
+                          href={`/services/${service.slug}`}
+                          key={service.slug}
+                          onClick={closeServices}
+                          prefetch={false}
+                          role="menuitem"
+                        >
+                          <IconBadge
+                            className="service-menu-badge"
+                            icon={Icon}
+                          />
+                          <span className="service-menu-copy">
+                            <span className="service-menu-title">
+                              {service.name}
+                              {isCurrent ? (
+                                <span
+                                  aria-hidden="true"
+                                  className="service-menu-current-dot"
+                                />
+                              ) : null}
+                            </span>
+                            <span className="service-menu-tagline">
+                              {serviceTaglines[service.slug]}
+                            </span>
+                          </span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="service-menu-row-arrow"
+                            size={16}
+                          />
+                        </Link>
+                      );
+                    })}
+                  </div>
+
+                  <div className="services-panel-tile">
+                    <p className="services-panel-eyebrow">
+                      {servicesPage.closing.title}
+                    </p>
+                    <p className="services-panel-subtext">
+                      {servicesPage.closing.subtext}
+                    </p>
                     <Link
-                      aria-current={
-                        pathname === `/services/${service.slug}`
-                          ? "page"
-                          : undefined
-                      }
-                      className="service-menu-item group flex min-w-0 items-center gap-3 rounded-xl px-3 py-3 transition-colors"
-                      href={`/services/${service.slug}`}
-                      key={service.slug}
+                      className="services-panel-cta"
+                      href="/contact"
                       onClick={closeServices}
                       prefetch={false}
                       role="menuitem"
                     >
-                      <IconBadge icon={Icon} />
-                      <span className="min-w-0">
-                        <span className="service-menu-title block text-small font-semibold text-fg">
-                          {service.name}
-                        </span>
-                        <span className="block text-[14px] leading-5 text-muted">
-                          {service.promise}
-                        </span>
+                      {servicesPage.closing.primary}
+                      <span className="service-menu-arrow-circle">
+                        <ArrowRight aria-hidden="true" size={14} />
                       </span>
                     </Link>
-                  );
-                })}
+                  </div>
+                </div>
+
                 <Link
-                  className="mt-1 flex min-h-11 items-center justify-between border-t border-line px-3 pt-2 text-small font-semibold text-fg transition-colors hover:text-brand focus-visible:text-brand"
+                  className="services-panel-all"
                   href="/services"
                   onClick={closeServices}
                   prefetch={false}
                   role="menuitem"
                 >
-                  View all services
-                  <ArrowRight aria-hidden="true" size={16} />
+                  <span>View all services</span>
+                  <span className="service-menu-arrow-circle">
+                    <ArrowRight aria-hidden="true" size={14} />
+                  </span>
                 </Link>
               </div>
             </div>

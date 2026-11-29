@@ -1,6 +1,8 @@
 import { ArrowRight, Mail } from "lucide-react";
+import { ArrowButton } from "@/components/ui/ArrowButton";
 import { Button } from "@/components/ui/Button";
 import { CtaShapes } from "@/components/art/CtaShapes";
+import { PillEyebrow } from "@/components/ui/PillEyebrow";
 import { Section } from "@/components/ui/Section";
 import { homeContent } from "@/content/home";
 
@@ -38,13 +40,8 @@ export function CtaBand({
     <Section
       className="cta-band relative isolate overflow-hidden"
       containerClassName="relative z-10"
-      eyebrow={
-        steps ? undefined : (
-          <span className="text-eyebrow font-semibold uppercase text-band-fg">
-            {eyebrow ?? cta.eyebrow}
-          </span>
-        )
-      }
+      eyebrow={steps ? undefined : eyebrow ?? cta.eyebrow}
+      eyebrowPill={!steps}
       intro={steps ? undefined : isCustom ? text : cta.intro}
       title={steps ? undefined : isCustom ? title : cta.title}
       tone="brand"
@@ -53,9 +50,9 @@ export function CtaBand({
         <div className="md:col-span-7">
           {steps ? (
             <>
-              <span className="text-eyebrow font-semibold uppercase text-band-fg">
+              <PillEyebrow className="!border-band-fg/30 !bg-band-fg/10 !text-band-fg">
                 {eyebrow ?? cta.eyebrow}
-              </span>
+              </PillEyebrow>
               <h2
                 className="mt-3 font-body text-h2 font-bold tracking-[-0.02em]"
                 data-theme="dark"
@@ -63,13 +60,13 @@ export function CtaBand({
                 {title ?? cta.title}
               </h2>
               <p className="mt-4 max-w-[48ch] text-body text-band-fg">{text ?? cta.intro}</p>
-              <Button
+              <ArrowButton
                 className="mt-6 !border-band-button-bg !bg-band-button-bg !text-band-button-fg hover:!-translate-y-px hover:!border-band-button-bg hover:!bg-band-button-bg hover:!text-band-button-fg"
+                circleClassName="!bg-band-button-fg/15 !text-band-button-fg"
                 href={href ?? "/contact"}
-                tone="brand"
               >
-                {buttonLabel ?? cta.action} <ArrowRight aria-hidden="true" size={17} />
-              </Button>
+                {buttonLabel ?? cta.action}
+              </ArrowButton>
               <Button
                 className="ml-2 !border-band-fg/40 !bg-transparent !text-band-fg hover:!border-band-fg hover:!bg-band-fg/10"
                 href={secondaryHref ?? "/services"}
@@ -89,13 +86,13 @@ export function CtaBand({
             </>
           ) : isCustom ? (
             <>
-              <Button
+              <ArrowButton
                 className="mt-2 !border-band-button-bg !bg-band-button-bg !text-band-button-fg hover:!-translate-y-px hover:!border-band-button-bg hover:!bg-band-button-bg hover:!text-band-button-fg"
+                circleClassName="!bg-band-button-fg/15 !text-band-button-fg"
                 href={href ?? "/contact"}
-                tone="brand"
               >
                 {buttonLabel ?? cta.action}
-              </Button>
+              </ArrowButton>
               {secondaryButtonLabel ? (
                 <Button
                   className="ml-2 !border-band-fg/40 !bg-transparent !text-band-fg hover:!border-band-fg hover:!bg-band-fg/10"

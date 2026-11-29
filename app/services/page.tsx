@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight,
   Bot,
   Code2,
   Compass,
@@ -18,10 +17,12 @@ import { ServiceConversion } from "@/components/art/ServiceConversion";
 import { ServicePlatform } from "@/components/art/ServicePlatform";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
+import { ArrowCircle } from "@/components/ui/ArrowCircle";
 import { Card } from "@/components/ui/Card";
+import { CenteredPageHeader } from "@/components/ui/CenteredPageHeader";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { LazyMarquee } from "@/components/ui/LazyMarquee";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PillEyebrow } from "@/components/ui/PillEyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { homeContent } from "@/content/home";
@@ -56,11 +57,11 @@ export default function ServicesPage() {
 
   return (
     <>
-      <PageHeader
-        accent="solutions"
-        eyebrow={services.eyebrow}
-        intro={services.intro}
-        title="Solutions for ambitious businesses"
+      <CenteredPageHeader
+        badge={services.eyebrow}
+        titleLineOne="Solutions for"
+        titleLineTwo="ambitious businesses"
+        introduction={services.intro}
       />
 
       <Section aria-label={servicesContent.ariaLabels.services} tone="alt">
@@ -101,13 +102,9 @@ export default function ServicesPage() {
                       <p className="mt-2 min-h-[4.8rem] text-body leading-relaxed">
                         {solution.bestFor}
                       </p>
-                      <span className="mt-6 inline-flex items-center gap-2 text-small font-semibold text-brand transition-colors group-hover:text-fg">
+                      <span className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 py-2 text-small font-semibold text-brand transition-colors group-hover:border-brand group-hover:text-fg">
                         Explore {solution.name}
-                        <ArrowRight
-                          aria-hidden="true"
-                          className="transition-transform duration-200 group-hover:translate-x-0.5"
-                          size={16}
-                        />
+                        <ArrowCircle className="!bg-brand/10 !text-brand" />
                       </span>
                     </div>
                   </Card>
@@ -227,6 +224,7 @@ export default function ServicesPage() {
       <Section
         aria-label={capabilities.eyebrow}
         eyebrow={capabilities.eyebrow}
+        eyebrowPill
         title={capabilities.title}
         tone="raised"
       >
@@ -257,6 +255,7 @@ export default function ServicesPage() {
       <Section
         aria-label={homeContent.process.eyebrow}
         eyebrow={homeContent.process.eyebrow}
+        eyebrowPill
         title={homeContent.process.title}
         tone="raised"
       >
@@ -294,17 +293,15 @@ export default function ServicesPage() {
         title={homeContent.technologies.title}
         tone="base"
       >
-        <div className="tech-marquee-viewport">
-          <LazyMarquee />
-        </div>
+        <LazyMarquee />
       </Section>
 
       <Section aria-label={homeContent.faq.eyebrow} tone="alt">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <p className="mb-4 text-eyebrow font-semibold uppercase tracking-wide text-brand">
-              {homeContent.faq.eyebrow}
-            </p>
+            <div className="mb-4">
+              <PillEyebrow>{homeContent.faq.eyebrow}</PillEyebrow>
+            </div>
             <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
               {homeContent.faq.title}
             </h2>

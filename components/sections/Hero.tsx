@@ -1,10 +1,12 @@
-import { Button } from "@/components/ui/Button";
 import { HeroBackdrop } from "@/components/art/HeroBackdrop";
 import { LazyMarquee } from "@/components/ui/LazyMarquee";
+import { ArrowButton } from "@/components/ui/ArrowButton";
+import { Button } from "@/components/ui/Button";
+import { PillEyebrow } from "@/components/ui/PillEyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { homeContent } from "@/content/home";
-import { ArrowRight, Globe, PenTool, Server, Smartphone } from "lucide-react";
+import { Globe, PenTool, Server, Smartphone } from "lucide-react";
 
 const capabilityIcons = [Globe, Smartphone, PenTool, Server] as const;
 
@@ -17,10 +19,7 @@ export function Hero() {
       <HeroBackdrop />
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center pt-2.5 text-center">
         <Reveal delay={0}>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wide text-brand">
-            <span aria-hidden="true" className="hero-eyebrow-dot size-1.5 rounded-full bg-accent" />
-            {hero.eyebrow}
-          </p>
+          <PillEyebrow>{hero.eyebrow}</PillEyebrow>
         </Reveal>
         <Reveal className="mt-4 w-full" delay={0.06}>
           <h1 className="mx-auto w-full font-body text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.04em]">
@@ -42,12 +41,9 @@ export function Hero() {
         </Reveal>
         <Reveal className="mt-7" delay={0.18}>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button className="hero-primary-cta group !rounded-full gap-3 pr-2.5" href="/contact">
+            <ArrowButton className="hero-primary-cta" href="/contact">
               {hero.primaryAction}
-              <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-fg/15 text-brand-fg transition-transform duration-200 group-hover:translate-x-0.5">
-                <ArrowRight aria-hidden="true" size={16} />
-              </span>
-            </Button>
+            </ArrowButton>
             <Button className="!rounded-full" href="/services" variant="ghost">
               {hero.secondaryAction}
             </Button>
@@ -72,9 +68,7 @@ export function Hero() {
         </Reveal>
         <div className="mt-9 w-full max-w-4xl rounded-3xl border border-line bg-card/60 px-5 py-4 backdrop-blur-md">
           <p className="mb-3 text-small text-muted">Technologies we work with</p>
-          <div className="tech-marquee-viewport hero-tech-marquee opacity-65 [&_.tech-marquee-reverse]:hidden">
-            <LazyMarquee />
-          </div>
+          <LazyMarquee className="hero-tech-marquee opacity-65" />
         </div>
       </div>
     </Section>

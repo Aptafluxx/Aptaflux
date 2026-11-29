@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
+import { PillEyebrow } from "@/components/ui/PillEyebrow";
 import { Rule } from "@/components/ui/Rule";
 
 type SectionProps = Omit<ComponentPropsWithoutRef<"section">, "children"> & {
@@ -7,6 +8,7 @@ type SectionProps = Omit<ComponentPropsWithoutRef<"section">, "children"> & {
   containerClassName?: string;
   fullBleedContent?: boolean;
   eyebrow?: ReactNode;
+  eyebrowPill?: boolean;
   intro?: ReactNode;
   title?: ReactNode;
   tone?: "base" | "alt" | "raised" | "brand";
@@ -19,6 +21,7 @@ export function Section({
   containerClassName = "",
   fullBleedContent = false,
   eyebrow,
+  eyebrowPill = false,
   intro,
   title,
   tone = "base",
@@ -36,17 +39,31 @@ export function Section({
         {eyebrow || title || intro ? (
           <div className="mb-8 max-w-3xl md:mb-10">
             {eyebrow ? (
-              <p
-                className={`mb-3 text-eyebrow font-semibold uppercase ${
-                  tone === "raised"
-                    ? "text-brand"
-                    : tone === "brand"
-                      ? "text-brand-fg"
-                      : "text-brand"
-                }`}
-              >
-                {eyebrow}
-              </p>
+              eyebrowPill ? (
+                <div className="mb-3">
+                  <PillEyebrow
+                    className={
+                      tone === "brand"
+                        ? "!border-band-fg/30 !bg-band-fg/10 !text-band-fg"
+                        : ""
+                    }
+                  >
+                    {eyebrow}
+                  </PillEyebrow>
+                </div>
+              ) : (
+                <p
+                  className={`mb-3 text-eyebrow font-semibold uppercase ${
+                    tone === "raised"
+                      ? "text-brand"
+                      : tone === "brand"
+                        ? "text-brand-fg"
+                        : "text-brand"
+                  }`}
+                >
+                  {eyebrow}
+                </p>
+              )
             ) : null}
             {title ? (
               <h2

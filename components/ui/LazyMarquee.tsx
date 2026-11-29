@@ -7,6 +7,6 @@ const Marquee = dynamic(
   { loading: () => <div aria-hidden="true" className="h-10" /> },
 );
 
-export function LazyMarquee() {
-  return <Marquee />;
+export function LazyMarquee({ className = "" }: { className?: string }) {
+  return <Marquee className={className} />;
 }

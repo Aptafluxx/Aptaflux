@@ -766,14 +766,10 @@ section[data-tone="raised"] .ui-icon-badge {
 }
 
 .tech-marquee-track {
-  animation: tech-marquee 32s linear infinite;
+  animation: tech-marquee 32s linear infinite alternate;
 }
 
-.tech-marquee-reverse {
-  animation-direction: reverse;
-}
-
-.tech-marquee-track:hover {
+.tech-marquee-viewport:hover .tech-marquee-track {
   animation-play-state: paused;
 }
 
@@ -782,17 +778,17 @@ section[data-tone="raised"] .ui-icon-badge {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to right,
-    transparent,
-    rgb(0 0 0) 64px,
-    rgb(0 0 0) calc(100% - 64px),
-    transparent
+    rgb(var(--fg) / 0),
+    rgb(var(--fg) / 1) 96px,
+    rgb(var(--fg) / 1) calc(100% - 96px),
+    rgb(var(--fg) / 0)
   );
   mask-image: linear-gradient(
     to right,
-    transparent,
-    rgb(0 0 0) 64px,
-    rgb(0 0 0) calc(100% - 64px),
-    transparent
+    rgb(var(--fg) / 0),
+    rgb(var(--fg) / 1) 96px,
+    rgb(var(--fg) / 1) calc(100% - 96px),
+    rgb(var(--fg) / 0)
   );
 }
 
@@ -800,8 +796,18 @@ section[data-tone="raised"] .ui-icon-badge {
   animation-duration: 38s;
 }
 
-.hero-tech-marquee:hover .tech-marquee-track {
-  animation-play-state: paused;
+.tech-marquee-static {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tech-marquee-static::-webkit-scrollbar {
+  display: none;
+}
+
+.tech-marquee-static .tech-marquee-track {
+  animation: none;
 }
 
 .hero-backdrop-glow {
@@ -913,7 +919,7 @@ section[data-tone="raised"] .ui-icon-badge {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(var(--tech-marquee-distance, 0px));
   }
 }
 

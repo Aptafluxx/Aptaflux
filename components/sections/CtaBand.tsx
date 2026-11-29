@@ -9,7 +9,6 @@ type CtaBandProps = {
   title?: string;
   text?: string;
   buttonLabel?: string;
-  eyebrowClassName?: string;
   secondaryButtonLabel?: string;
   secondaryHref?: string;
 };
@@ -18,7 +17,6 @@ export function CtaBand({
   title,
   text,
   buttonLabel,
-  eyebrowClassName = "",
   secondaryButtonLabel,
   secondaryHref,
 }: CtaBandProps = {}) {
@@ -34,9 +32,7 @@ export function CtaBand({
     >
       <div className="grid items-center gap-8 md:grid-cols-12">
         <div className="md:col-span-7">
-          <PillEyebrow
-            className={`!border-band-fg/30 !bg-band-fg/10 !text-band-fg ${eyebrowClassName}`}
-          >
+          <PillEyebrow className="!border-band-fg/30 !bg-band-fg/10 !text-band-fg">
             {cta.eyebrow}
           </PillEyebrow>
           <h2

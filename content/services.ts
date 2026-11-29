@@ -10,7 +10,7 @@ export const servicesPage = {
   },
 
   solutionsIntro: {
-    eyebrow: "What we build",
+    eyebrow: "What we Do",
     title: "Start with the problem you need solved",
   },
 

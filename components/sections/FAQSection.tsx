@@ -5,15 +5,15 @@ import { homeContent } from "@/content/home";
 
 type FAQSectionProps = {
   eyebrow?: string;
-  eyebrowClassName?: string;
   items: readonly FAQItem[];
+  sectionClassName?: string;
   title?: string;
 };
 
 export function FAQSection({
   eyebrow,
-  eyebrowClassName = "",
   items,
+  sectionClassName = "",
   title,
 }: FAQSectionProps) {
   const { faq } = homeContent;
@@ -23,15 +23,13 @@ export function FAQSection({
   return (
     <Section
       aria-label={sectionEyebrow}
-      className="faq-section-panel"
+      className={`faq-section-panel ${sectionClassName}`}
       tone="alt"
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="mb-4">
-            <PillEyebrow className={eyebrowClassName}>
-              {sectionEyebrow}
-            </PillEyebrow>
+            <PillEyebrow>{sectionEyebrow}</PillEyebrow>
           </div>
           <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
             {sectionTitle}

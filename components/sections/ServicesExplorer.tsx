@@ -193,13 +193,13 @@ export function ServicesExplorer() {
 
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   <div>
-                    <p className="text-body font-semibold">Best for</p>
+                    <p className="text-small font-semibold">Best for</p>
                     <p className="mt-1 text-body leading-relaxed text-fg">
                       {solution.bestFor}
                     </p>
                   </div>
                   <div>
-                    <p className="text-body font-semibold">Good first step</p>
+                    <p className="text-small font-semibold">Good first step</p>
                     <p className="mt-1 text-body leading-relaxed text-fg">
                       {solution.firstStep}
                     </p>

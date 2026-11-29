@@ -22,9 +22,7 @@ export default function ServicesPage() {
     <>
       <header className="relative overflow-hidden border-b border-accent/25 bg-band/22 pb-16 pt-[calc(72px+40px)] text-center md:pb-24 md:pt-[calc(var(--navbar-bottom,72px)+48px)]">
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
-          <PillEyebrow className="!text-small">
-            {servicesPage.header.eyebrow}
-          </PillEyebrow>
+          <PillEyebrow>{servicesPage.header.eyebrow}</PillEyebrow>
           <h1 className="mx-auto mt-6 max-w-3xl font-body text-display-xl font-extrabold tracking-[-0.04em]">
             <span className="block text-fg">
               {servicesPage.header.titlePlain}
@@ -42,9 +40,7 @@ export default function ServicesPage() {
       <Section aria-label={servicesPage.solutionsIntro.title} tone="base">
         <div className="mb-8 md:mb-10">
           <div className="mb-3">
-            <PillEyebrow className="!text-small">
-              {servicesPage.solutionsIntro.eyebrow}
-            </PillEyebrow>
+            <PillEyebrow>{servicesPage.solutionsIntro.eyebrow}</PillEyebrow>
           </div>
           <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
             {servicesPage.solutionsIntro.title}
@@ -57,9 +53,7 @@ export default function ServicesPage() {
         <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr] lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="mb-3">
-              <PillEyebrow className="!text-small">
-                {servicesPage.process.eyebrow}
-              </PillEyebrow>
+              <PillEyebrow>{servicesPage.process.eyebrow}</PillEyebrow>
             </div>
             <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
               {servicesPage.process.title}
@@ -93,7 +87,7 @@ export default function ServicesPage() {
                       </p>
                       <dl className="mt-6 grid gap-5 md:grid-cols-3">
                         <div>
-                          <dt className="text-small font-semibold uppercase tracking-wide text-brand">
+                          <dt className="text-small font-semibold text-brand">
                             We do
                           </dt>
                           <dd className="mt-2 text-body leading-relaxed text-fg">
@@ -101,7 +95,7 @@ export default function ServicesPage() {
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-small font-semibold uppercase tracking-wide text-brand">
+                          <dt className="text-small font-semibold text-brand">
                             You get
                           </dt>
                           <dd className="mt-2 text-body leading-relaxed text-fg">
@@ -109,7 +103,7 @@ export default function ServicesPage() {
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-small font-semibold uppercase tracking-wide text-brand">
+                          <dt className="text-small font-semibold text-brand">
                             We need from you
                           </dt>
                           <dd className="mt-2 text-body leading-relaxed text-fg">
@@ -130,7 +124,7 @@ export default function ServicesPage() {
         <div className="rounded-lg bg-band p-5 text-band-fg sm:p-8 lg:p-10">
           <div className="max-w-3xl">
             <div className="mb-3">
-              <PillEyebrow className="!border-band-fg/30 !bg-band-fg/10 !text-band-fg !text-small">
+              <PillEyebrow className="!border-band-fg/30 !bg-band-fg/10 !text-band-fg">
                 {servicesPage.includes.eyebrow}
               </PillEyebrow>
             </div>
@@ -150,6 +144,7 @@ export default function ServicesPage() {
                   <IconBadge
                     className="!h-11 !w-11 !border-band-fg/30 !bg-transparent !text-accent"
                     icon={Icon}
+                    iconSize={24}
                     size="large"
                   />
                   <h3 className="mt-4 font-body text-h3 font-bold tracking-[-0.02em]">
@@ -168,11 +163,11 @@ export default function ServicesPage() {
       <div className="home-page-panels">
         <FAQSection
           eyebrow={servicesPage.faq.eyebrow}
-          eyebrowClassName="!text-small"
           items={servicesPage.faq.items.map(({ q, a }) => ({
             question: q,
             answer: a,
           }))}
+          sectionClassName="!pb-14 md:!pb-20 lg:!pb-24"
           title={servicesPage.faq.title}
         />
       </div>
@@ -180,7 +175,6 @@ export default function ServicesPage() {
       <div className="home-page-panels">
         <CtaBand
           buttonLabel={servicesPage.closing.primary}
-          eyebrowClassName="!text-small"
           secondaryButtonLabel={servicesPage.closing.secondary}
           secondaryHref="/portfolio"
           text={servicesPage.closing.subtext}

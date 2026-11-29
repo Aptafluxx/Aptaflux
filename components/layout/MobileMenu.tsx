@@ -10,10 +10,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
-import { servicesContent } from "@/content/services";
-import { site } from "@/content/site";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { IconBadge } from "@/components/ui/IconBadge";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { serviceNavigation } from "@/content/serviceNavigation";
+import { site } from "@/content/site";
 
 type MobileMenuProps = {
   isOpen: boolean;
@@ -148,13 +149,23 @@ export function MobileMenu({
                   aria-expanded={isServicesExpanded}
                   className={`mobile-menu-row ${
                     isActive(item.href) ? "mobile-menu-row-active" : ""
+                  } ${
+                    isServicesExpanded ? "mobile-menu-row-services-open" : ""
                   }`}
                   onClick={() =>
                     setIsServicesExpanded((expanded) => !expanded)
                   }
                   type="button"
                 >
-                  {item.label}
+                  <span className="mobile-menu-label">
+                    {isActive(item.href) ? (
+                      <span
+                        aria-hidden="true"
+                        className="service-menu-current-dot"
+                      />
+                    ) : null}
+                    {item.label}
+                  </span>
                   <ChevronDown
                     aria-hidden="true"
                     className={`transition-transform duration-200 ${
@@ -180,27 +191,44 @@ export function MobileMenu({
                   }}
                 >
                   <div className="mobile-services-list">
-                    {servicesContent.services.map((service) => (
-                      <Link
-                        aria-current={
-                          pathname === `/services/${service.slug}`
-                            ? "page"
-                            : undefined
-                        }
-                        className="mobile-service-link"
-                        href={`/services/${service.slug}`}
-                        key={service.slug}
-                        onClick={onClose}
-                        prefetch={false}
-                      >
-                        <span className="mobile-service-title">
-                          {service.name}
-                        </span>
-                        <span className="mobile-service-promise">
-                          {service.promise}
-                        </span>
-                      </Link>
-                    ))}
+                    {serviceNavigation.map((service) => {
+                      const isCurrent = pathname === service.href;
+                      return (
+                        <Link
+                          aria-current={isCurrent ? "page" : undefined}
+                          className="mobile-service-link"
+                          href={service.href}
+                          key={service.href}
+                          onClick={onClose}
+                          prefetch={false}
+                        >
+                          <IconBadge
+                            className="mobile-service-badge"
+                            icon={service.icon}
+                            iconSize={20}
+                          />
+                          <span className="mobile-service-copy">
+                            <span className="mobile-service-title">
+                              {service.title}
+                              {isCurrent ? (
+                                <span
+                                  aria-hidden="true"
+                                  className="service-menu-current-dot"
+                                />
+                              ) : null}
+                            </span>
+                            <span className="mobile-service-tagline">
+                              {service.tagline}
+                            </span>
+                          </span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="mobile-service-arrow"
+                            size={16}
+                          />
+                        </Link>
+                      );
+                    })}
                     <Link
                       aria-current={
                         pathname === "/services" ? "page" : undefined
@@ -210,7 +238,10 @@ export function MobileMenu({
                       onClick={onClose}
                       prefetch={false}
                     >
-                      View all services
+                      <span>View all services</span>
+                      <span className="mobile-service-arrow-circle">
+                        <ArrowRight aria-hidden="true" size={14} />
+                      </span>
                     </Link>
                   </div>
                 </motion.div>
@@ -227,7 +258,15 @@ export function MobileMenu({
                 onClick={onClose}
                 prefetch={false}
               >
-                {item.label}
+                <span className="mobile-menu-label">
+                  {isActive(item.href) ? (
+                    <span
+                      aria-hidden="true"
+                      className="service-menu-current-dot"
+                    />
+                  ) : null}
+                  {item.label}
+                </span>
               </Link>
             ),
           )}

@@ -6,10 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   ChevronDown,
-  LayoutDashboard,
   Menu as MenuIcon,
-  MousePointerClick,
-  Workflow,
   X,
 } from "lucide-react";
 import {
@@ -20,29 +17,18 @@ import {
   useState,
 } from "react";
 import type { FocusEvent } from "react";
-import type { LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import { servicesContent, servicesPage } from "@/content/services";
+import { serviceNavigation } from "@/content/serviceNavigation";
+import { servicesPage } from "@/content/services";
 import { site } from "@/content/site";
 
 const MobileMenu = dynamic(
   () => import("./MobileMenu").then((module) => module.MobileMenu),
   { ssr: false },
 );
-
-const serviceIcons: LucideIcon[] = [
-  MousePointerClick,
-  Workflow,
-  LayoutDashboard,
-];
-const serviceTaglines: Record<string, string> = {
-  "conversion-engine": "More inquiries and bookings",
-  "business-automation": "Less repetitive work",
-  "digital-platforms": "One app or portal for operations",
-};
 
 export function Navbar() {
   const pathname = usePathname();
@@ -410,28 +396,26 @@ export function Navbar() {
               >
                 <div className="services-panel-content">
                   <div className="services-panel-rows">
-                    {servicesContent.services.map((service, index) => {
-                      const Icon = serviceIcons[index];
-                      const isCurrent =
-                        pathname === `/services/${service.slug}`;
+                    {serviceNavigation.map((service) => {
+                      const isCurrent = pathname === service.href;
                       return (
                         <Link
                           aria-current={isCurrent ? "page" : undefined}
                           className="service-menu-item group"
                           data-service-row
-                          href={`/services/${service.slug}`}
-                          key={service.slug}
+                          href={service.href}
+                          key={service.href}
                           onClick={closeServices}
                           prefetch={false}
                           role="menuitem"
                         >
                           <IconBadge
                             className="service-menu-badge"
-                            icon={Icon}
+                            icon={service.icon}
                           />
                           <span className="service-menu-copy">
                             <span className="service-menu-title">
-                              {service.name}
+                              {service.title}
                               {isCurrent ? (
                                 <span
                                   aria-hidden="true"
@@ -440,7 +424,7 @@ export function Navbar() {
                               ) : null}
                             </span>
                             <span className="service-menu-tagline">
-                              {serviceTaglines[service.slug]}
+                              {service.tagline}
                             </span>
                           </span>
                           <ArrowRight

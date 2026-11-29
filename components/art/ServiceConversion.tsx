@@ -5,7 +5,7 @@ type ServiceIllustrationProps = {
 export function ServiceConversion({ className = "" }: ServiceIllustrationProps) {
   return (
     <svg aria-hidden="true" className={`h-24 w-full ${className}`} fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 180 96">
-      <rect x="14" y="12" width="108" height="72" rx="4" fill="rgb(var(--bg))" />
+      <rect x="14" y="12" width="108" height="72" rx="4" fill="rgb(var(--bg-raised))" stroke="rgb(var(--line))" strokeWidth="1" />
       <rect x="27" y="39" width="42" height="5" rx="2.5" fill="rgb(var(--fg))" />
       <rect x="27" y="49" width="62" height="3" rx="1.5" fill="rgb(var(--muted))" />
       <rect x="27" y="56" width="52" height="3" rx="1.5" fill="rgb(var(--muted))" />

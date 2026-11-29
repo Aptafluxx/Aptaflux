@@ -216,14 +216,14 @@ export function ServicesExplorer() {
               </div>
 
               <div className="order-1 min-w-0 lg:order-2">
-                <div className="services-stage relative flex aspect-[4/3] min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-bg-alt lg:aspect-auto lg:h-full">
+                <div className="services-stage relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-bg-alt lg:h-full">
                   <div aria-hidden="true" className="services-stage-grid" />
                   <div aria-hidden="true" className="services-stage-glow" />
-                  <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center">
+                  <div className="relative z-10 flex aspect-[4/3] w-full flex-none items-center justify-center lg:aspect-auto lg:min-h-0 lg:flex-1">
                     {isActive ? (
                       <motion.div
                         animate={{ opacity: 1, y: 0 }}
-                        className="flex w-[85%] max-w-[420px] items-center justify-center"
+                        className="flex w-[90%] max-w-[480px] items-center justify-center"
                         initial={
                           shouldReduceMotion ? false : { opacity: 0, y: 8 }
                         }
@@ -238,7 +238,7 @@ export function ServicesExplorer() {
                     ) : null}
                   </div>
                   {solution.proofProjects.length > 0 ? (
-                    <div className="relative z-10 mt-auto border-t border-line p-4">
+                    <div className="relative z-10 border-t border-line p-4 lg:mt-auto">
                     <p className="text-small font-semibold">
                       {servicesPage.proofLabel}
                     </p>

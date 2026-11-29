@@ -66,7 +66,7 @@ export default function ServicesPage() {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="absolute inset-y-0 left-5 w-px bg-line"
+              className="services-timeline-connector absolute inset-y-0 left-5 w-px"
             />
             <ol>
               {servicesPage.process.steps.map((step) => (
@@ -75,7 +75,7 @@ export default function ServicesPage() {
                   key={step.number}
                 >
                   <div className="flex items-start gap-5">
-                    <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-bg-alt font-body text-small font-bold text-brand">
+                    <span                     className="services-timeline-badge relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border bg-bg-alt font-body text-small font-bold text-brand">
                       {step.number}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -121,7 +121,7 @@ export default function ServicesPage() {
       </Section>
 
       <Section aria-label={servicesPage.includes.title} tone="base">
-        <div className="rounded-lg bg-band p-5 text-band-fg sm:p-8 lg:p-10">
+        <div className="rounded-[clamp(1.5rem,3vw,2.5rem)] bg-band p-5 text-band-fg sm:p-8 lg:p-10">
           <div className="max-w-3xl">
             <div className="mb-3">
               <PillEyebrow className="!border-band-fg/30 !bg-band-fg/10 !text-band-fg">
@@ -132,7 +132,7 @@ export default function ServicesPage() {
               {servicesPage.includes.title}
             </h2>
           </div>
-          <div className="mt-8 grid gap-x-8 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
             {servicesPage.includes.items.map((item, index) => {
               const Icon = inclusionIcons[index];
 
@@ -142,7 +142,7 @@ export default function ServicesPage() {
                   key={item.title}
                 >
                   <IconBadge
-                    className="!h-11 !w-11 !border-band-fg/30 !bg-transparent !text-accent"
+                    className="!h-11 !w-11 !rounded-xl !border-band-fg/30 !bg-transparent !text-accent"
                     icon={Icon}
                     iconSize={24}
                     size="large"
@@ -177,6 +177,7 @@ export default function ServicesPage() {
           buttonLabel={servicesPage.closing.primary}
           secondaryButtonLabel={servicesPage.closing.secondary}
           secondaryHref="/portfolio"
+          stackActionsOnMobile
           text={servicesPage.closing.subtext}
           title={servicesPage.closing.title}
         />

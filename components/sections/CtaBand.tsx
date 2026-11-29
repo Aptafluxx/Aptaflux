@@ -11,6 +11,7 @@ type CtaBandProps = {
   buttonLabel?: string;
   secondaryButtonLabel?: string;
   secondaryHref?: string;
+  stackActionsOnMobile?: boolean;
 };
 
 export function CtaBand({
@@ -19,6 +20,7 @@ export function CtaBand({
   buttonLabel,
   secondaryButtonLabel,
   secondaryHref,
+  stackActionsOnMobile = false,
 }: CtaBandProps = {}) {
   const { cta } = homeContent;
   const { contact, email } = site;
@@ -44,21 +46,37 @@ export function CtaBand({
           <p className="mt-4 max-w-[48ch] text-body text-band-fg">
             {text ?? cta.intro}
           </p>
-          <ArrowButton
-            className="mt-6 !border-band-button-bg !bg-band-button-bg !text-band-button-fg hover:!-translate-y-px hover:!border-band-button-bg hover:!bg-band-button-bg hover:!text-band-button-fg"
-            circleClassName="!bg-band-button-fg/15 !text-band-button-fg"
-            href="/contact"
+          <div
+            className={`mt-6 ${
+              stackActionsOnMobile
+                ? "flex flex-col gap-3 min-[480px]:flex-row min-[480px]:items-baseline"
+                : ""
+            }`}
           >
-            {buttonLabel ?? cta.action}
-          </ArrowButton>
-          <ArrowButton
-            className="ml-2 !border-band-fg/40 !bg-transparent !text-band-fg hover:!border-band-fg hover:!bg-band-fg/10"
-            circleClassName="!bg-band-fg/10 !text-band-fg"
-            href={secondaryHref ?? "/services"}
-            variant="ghost"
-          >
-            {secondaryButtonLabel ?? cta.secondaryAction}
-          </ArrowButton>
+            <ArrowButton
+              className={`${
+                stackActionsOnMobile
+                  ? "!h-12 !min-h-12 w-full justify-between whitespace-nowrap min-[480px]:w-auto"
+                  : ""
+              } !border-band-button-bg !bg-band-button-bg !text-band-button-fg hover:!-translate-y-px hover:!border-band-button-bg hover:!bg-band-button-bg hover:!text-band-button-fg`}
+              circleClassName="!bg-band-button-fg/15 !text-band-button-fg"
+              href="/contact"
+            >
+              {buttonLabel ?? cta.action}
+            </ArrowButton>
+            <ArrowButton
+              className={`${
+                stackActionsOnMobile
+                  ? "!h-12 !min-h-12 w-full justify-between whitespace-nowrap min-[480px]:w-auto"
+                  : "ml-2"
+              } !border-band-fg/40 !bg-transparent !text-band-fg hover:!border-band-fg hover:!bg-band-fg/10`}
+              circleClassName="!bg-band-fg/10 !text-band-fg"
+              href={secondaryHref ?? "/services"}
+              variant="ghost"
+            >
+              {secondaryButtonLabel ?? cta.secondaryAction}
+            </ArrowButton>
+          </div>
           <div className="mt-6 flex flex-wrap items-center gap-3 text-small text-band-fg">
             <a className="inline-flex items-center gap-2 font-semibold" href={`mailto:${email}`}>
               <Mail aria-hidden="true" size={17} />

@@ -803,6 +803,40 @@ section[data-tone="brand"] {
   --section-line: var(--band-fg);
 }
 
+.services-stage {
+  background-color: rgb(var(--bg-alt));
+}
+
+.services-stage::before,
+.services-stage::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.services-stage::before {
+  background-image:
+    linear-gradient(to right, rgb(var(--line) / 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--line) / 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse at center, rgb(var(--fg)) 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, rgb(var(--fg)) 0%, transparent 78%);
+}
+
+.services-stage::after {
+  background: radial-gradient(ellipse at center, rgb(var(--brand) / 0.08), transparent 68%);
+}
+
+[data-theme="dark"] .services-stage {
+  background-color: rgb(var(--bg));
+  box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.14);
+}
+
+[data-theme="dark"] .services-stage::after {
+  background: radial-gradient(ellipse at center, rgb(var(--accent) / 0.12), transparent 68%);
+}
+
 .site-footer {
   background: #04191e;
   border-top: 1px solid rgba(245, 241, 232, 0.1);

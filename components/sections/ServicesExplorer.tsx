@@ -2,6 +2,7 @@
 
 import { useRef, useSyncExternalStore } from "react";
 import type { ComponentType, KeyboardEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { ServiceAutomation } from "@/components/art/ServiceAutomation";
 import { ServiceConversion } from "@/components/art/ServiceConversion";
@@ -72,6 +73,7 @@ const solutions = servicesPage.solutions.map((solution) => {
 });
 
 export function ServicesExplorer() {
+  const shouldReduceMotion = useReducedMotion();
   const activeIndex = useSyncExternalStore(
     subscribeToHash,
     getActiveIndexFromHash,
@@ -213,12 +215,30 @@ export function ServicesExplorer() {
                 </div>
               </div>
 
-              <div className="order-1 flex min-w-0 flex-col gap-5 lg:order-2">
-                <div className="flex min-h-44 flex-1 items-center justify-center overflow-hidden rounded-lg border border-line bg-bg-alt p-5 sm:min-h-52 lg:min-h-[360px]">
-                  <Illustration className="!h-36 w-full scale-125 sm:!h-44 lg:!h-56" />
-                </div>
-                {solution.proofProjects.length > 0 ? (
-                  <div>
+              <div className="order-1 min-w-0 lg:order-2">
+                <div className="services-stage relative flex aspect-[4/3] min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-bg-alt lg:aspect-auto lg:h-full">
+                  <div aria-hidden="true" className="services-stage-grid" />
+                  <div aria-hidden="true" className="services-stage-glow" />
+                  <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center">
+                    {isActive ? (
+                      <motion.div
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex w-[85%] max-w-[420px] items-center justify-center"
+                        initial={
+                          shouldReduceMotion ? false : { opacity: 0, y: 8 }
+                        }
+                        key={solution.number}
+                        transition={{
+                          duration: shouldReduceMotion ? 0 : 0.25,
+                          ease: "easeOut",
+                        }}
+                      >
+                        <Illustration className="!h-auto w-full" />
+                      </motion.div>
+                    ) : null}
+                  </div>
+                  {solution.proofProjects.length > 0 ? (
+                    <div className="relative z-10 mt-auto border-t border-line p-4">
                     <p className="text-small font-semibold">
                       {servicesPage.proofLabel}
                     </p>
@@ -235,8 +255,9 @@ export function ServicesExplorer() {
                         </li>
                       ))}
                     </ul>
-                  </div>
-                ) : null}
+                    </div>
+                  ) : null}
+                </div>
               </div>
             </div>
           );

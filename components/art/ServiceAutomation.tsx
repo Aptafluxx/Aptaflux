@@ -4,7 +4,7 @@ type ServiceIllustrationProps = {
 
 export function ServiceAutomation({ className = "" }: ServiceIllustrationProps) {
   return (
-    <svg aria-hidden="true" className={`h-24 w-full ${className}`} fill="none" viewBox="0 0 180 96">
+    <svg aria-hidden="true" className={`h-24 w-full ${className}`} fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 180 96">
       <rect x="15" y="18" width="42" height="26" rx="4" fill="rgb(var(--bg))" />
       <rect x="69" y="18" width="42" height="26" rx="4" fill="rgb(var(--fg))" />
       <rect x="123" y="18" width="42" height="26" rx="4" fill="rgb(var(--bg))" />

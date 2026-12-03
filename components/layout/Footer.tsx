@@ -7,14 +7,6 @@ import { site } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
-const capabilities = [
-  "Web development",
-  "Mobile applications",
-  "UI/UX design",
-  "AI integration",
-  "Business automation",
-];
-
 const solutions = [
   { label: "Conversion Engine", slug: "conversion-engine" },
   { label: "Business Automation System", slug: "business-automation" },
@@ -91,7 +83,7 @@ export function Footer() {
             ) : null}
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:col-start-7 lg:col-span-6 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:col-start-8 lg:col-span-5 lg:grid-cols-2 lg:gap-x-16">
             <nav aria-label="Footer company">
               <h2 className="text-[13px] font-semibold text-band-fg/60">
                 Company
@@ -128,26 +120,6 @@ export function Footer() {
               </ul>
             </nav>
 
-            <nav
-              aria-label="Footer capabilities"
-              className="col-span-2 lg:col-span-1"
-            >
-              <h2 className="text-[13px] font-semibold text-band-fg/60">
-                Capabilities
-              </h2>
-              <ul className="mt-4 space-y-2.5">
-                {capabilities.map((capability) => (
-                  <li key={capability}>
-                    <Link
-                      className="text-[15px] text-band-fg/78 transition-colors hover:text-band-fg hover:underline hover:decoration-brand hover:underline-offset-4"
-                      href="/services"
-                    >
-                      {capability}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
         </div>
 

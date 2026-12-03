@@ -1,7 +1,7 @@
 export const site = {
   brand: "Aptaflux",
   description:
-    "Aptaflux helps businesses turn challenges into websites, mobile apps and AI-powered systems.",
+    "Aptaflux helps businesses turn challenges into websites, mobile apps and connected business systems.",
   footerDescription:
     "Building digital solutions for businesses ready to move forward.",
   metadata: {

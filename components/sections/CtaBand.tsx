@@ -49,14 +49,14 @@ export function CtaBand({
           <div
             className={`mt-6 ${
               stackActionsOnMobile
-                ? "flex flex-col gap-3 min-[480px]:flex-row min-[480px]:items-baseline"
+                ? "flex flex-col gap-3 md:flex-row md:items-baseline"
                 : ""
             }`}
           >
             <ArrowButton
               className={`${
                 stackActionsOnMobile
-                  ? "!h-12 !min-h-12 w-full justify-between whitespace-nowrap min-[480px]:w-auto"
+                  ? "!h-12 !min-h-12 w-full justify-between whitespace-nowrap md:w-auto"
                   : ""
               } !border-band-button-bg !bg-band-button-bg !text-band-button-fg hover:!-translate-y-px hover:!border-band-button-bg hover:!bg-band-button-bg hover:!text-band-button-fg`}
               circleClassName="!bg-band-button-fg/15 !text-band-button-fg"
@@ -67,7 +67,7 @@ export function CtaBand({
             <ArrowButton
               className={`${
                 stackActionsOnMobile
-                  ? "!h-12 !min-h-12 w-full justify-between whitespace-nowrap min-[480px]:w-auto"
+                  ? "!h-12 !min-h-12 w-full justify-between whitespace-nowrap md:w-auto"
                   : "ml-2"
               } !border-band-fg/40 !bg-transparent !text-band-fg hover:!border-band-fg hover:!bg-band-fg/10`}
               circleClassName="!bg-band-fg/10 !text-band-fg"

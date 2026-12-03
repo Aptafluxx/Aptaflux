@@ -55,7 +55,7 @@ export async function generateMetadata(
 
   return createPageMetadata({
     title: service.name,
-    description: service.promise,
+    description: service.headline,
     path: `/services/${service.slug}`,
   });
 }
@@ -120,7 +120,7 @@ export default async function ServicePage(props: ServicePageProps) {
         eyebrow={service.number}
         intro={
           <>
-            <p>{service.promise}</p>
+            <p>{service.headline}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="/contact">Book a discovery call</Button>
               <Button href="/services" variant="ghost">
@@ -210,7 +210,7 @@ export default async function ServicePage(props: ServicePageProps) {
                   {related.name}
                 </h3>
                 <p className="mt-3 text-body leading-relaxed text-muted">
-                  {related.promise}
+                  {related.headline}
                 </p>
               </Card>
             </Link>

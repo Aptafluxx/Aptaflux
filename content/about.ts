@@ -57,31 +57,11 @@ export const aboutContent = {
       },
     ],
   },
-  process: {
-    eyebrow: "Our process",
-    title: "How we work",
-    steps: [
-      {
-        number: "01",
-        title: "Discover",
-        text: "We learn your business, customers and goals.",
-      },
-      {
-        number: "02",
-        title: "Strategize",
-        text: "We define the solution, scope and timeline.",
-      },
-      {
-        number: "03",
-        title: "Design & Build",
-        text: "We design and build in clear milestones.",
-      },
-      {
-        number: "04",
-        title: "Launch & Improve",
-        text: "We launch, measure and keep improving.",
-      },
-    ],
+  processSummary: {
+    heading: "A clear path from idea to launch.",
+    summary:
+      "We start by understanding your business and agreeing on a clear scope. Then we design, build and launch in visible milestones, keeping you involved at every step.",
+    linkLabel: "See how we work",
   },
   toolkit: {
     eyebrow: "Our toolkit",

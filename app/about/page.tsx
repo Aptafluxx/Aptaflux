@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { TechnologyChip } from "@/components/work/ProjectMeta";
 import { Card } from "@/components/ui/Card";
@@ -206,12 +205,23 @@ export default function AboutPage() {
       </Section>
 
       <Section
-        aria-label={aboutContent.process.eyebrow}
-        eyebrow={aboutContent.process.eyebrow}
-        title={aboutContent.process.title}
+        aria-label={aboutContent.processSummary.heading}
         tone="alt"
       >
-        <ProcessSteps steps={aboutContent.process.steps} />
+        <div className="max-w-3xl">
+          <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
+            {aboutContent.processSummary.heading}
+          </h2>
+          <p className="mt-4 text-body leading-relaxed text-muted">
+            {aboutContent.processSummary.summary}
+          </p>
+          <Link
+            className="mt-5 inline-flex font-semibold text-brand transition-colors hover:text-fg"
+            href="/services"
+          >
+            {aboutContent.processSummary.linkLabel}
+          </Link>
+        </div>
       </Section>
 
       <Section

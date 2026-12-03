@@ -170,6 +170,7 @@ const serviceDetails = homeContent.services.solutions.map((service) => {
 
   return {
     ...service,
+    headline: solution.headline,
     bestFor: solution.bestFor,
     goodFirstStep: solution.firstStep,
     deliverables: solution.includes,

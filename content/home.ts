@@ -1,11 +1,11 @@
 export const homeContent = {
   positioning: {
     tagline: "Digital solutions. Measurable business progress.",
-    capabilities: "Websites · Mobile Applications · UI/UX · AI Integration",
+    capabilities: "Websites · Mobile Applications · UI/UX · Business Systems",
   },
   metadataTitle: "Aptaflux",
   metadataDescription:
-    "From high-converting websites to intelligent applications and AI-powered systems, we build solutions that help your business attract customers, work smarter, and grow confidently.",
+    "From high-converting websites to mobile applications and connected business systems, we build solutions that help your business attract customers, work smarter, and grow confidently.",
   hero: {
     eyebrow: "DIGITAL PARTNER FOR AMBITIOUS BUSINESSES",
     title: "We turn business challenges into digital opportunities.",
@@ -43,7 +43,7 @@ export const homeContent = {
         promise: "Spend less time on repetitive tasks and more time growing your business.",
         shortDescription: "Automate repetitive work.",
         scope:
-          "AI assistants, workflow automation, API integrations, dashboards, and notifications.",
+          "Workflow automation, API integrations, dashboards, and notifications.",
         bestFor: "Teams spending too much time on repetitive work.",
       },
       {
@@ -58,18 +58,6 @@ export const homeContent = {
       },
     ],
     bestForLabel: "Best for",
-  },
-  capabilities: {
-    eyebrow: "WHAT WE BRING TO THE TABLE",
-    title: "Everything your digital vision needs. Under one roof.",
-    rows: [
-      { name: "Web development", benefit: "Establish credibility and generate inquiries" },
-      { name: "Mobile applications", benefit: "Deliver convenient customer experiences" },
-      { name: "UI/UX design", benefit: "Reduce friction and improve usability" },
-      { name: "AI integration", benefit: "Make workflows smarter and more efficient" },
-      { name: "API & backend development", benefit: "Connect systems and centralize information" },
-      { name: "Business automation", benefit: "Reduce repetitive operational work" },
-    ],
   },
   technologies: {
     title: "Technologies we work with",
@@ -154,11 +142,9 @@ export const homeContent = {
     services: "Services",
     contact: "Contact",
     serviceLinks: [
-      "Web development",
-      "Mobile applications",
-      "UI/UX design",
-      "AI integration",
-      "Business automation",
+      "Conversion Engine",
+      "Business Automation System",
+      "Digital Operations Platform",
     ],
     legalLinks: [
       { label: "Privacy policy", href: "/privacy" },

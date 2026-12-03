@@ -178,7 +178,7 @@ export function ServicesExplorer() {
 
                 <div className="mt-6">
                   <p className="text-small font-semibold">Includes</p>
-                  <ul className="mt-3 grid min-w-0 grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
+                  <ul className="mt-3 grid min-w-0 grid-cols-1 gap-x-4 gap-y-3 md:grid-cols-2">
                     {solution.includes.map((item) => (
                       <li
                         className="flex min-w-0 items-start gap-2 text-body leading-relaxed text-fg"
@@ -215,8 +215,8 @@ export function ServicesExplorer() {
                     className="whitespace-nowrap"
                     href={`/services/${solution.slug}`}
                   >
-                    <span className="sm:hidden">Explore solution</span>
-                    <span className="hidden sm:inline">
+                    <span className="md:hidden">Explore solution</span>
+                    <span className="hidden md:inline">
                       Explore {solution.name}
                     </span>
                   </ArrowButton>

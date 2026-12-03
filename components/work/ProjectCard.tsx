@@ -12,7 +12,7 @@ import { workPageContent, type WorkProject } from "@/content/work";
 type ProjectCardProps = {
   index?: number;
   project: WorkProject;
-  variant?: "default" | "compact";
+  variant?: "default" | "compact" | "feature";
 };
 
 function ProjectCover({
@@ -72,31 +72,49 @@ export function ProjectCard({
         prefetch={false}
       >
         <Card className="flex h-full flex-col p-5 sm:p-6">
-          {variant === "default" ? (
+          {variant !== "compact" ? (
             <ProjectCover priority={index === 0} project={project} />
           ) : null}
-          <div
-            className={`flex items-center justify-between gap-3 ${
-              variant === "default" ? "mt-4" : ""
-            }`}
-          >
-            <CategoryLabel category={project.category} kind={project.kind} />
-            {project.year ? (
-              <p className="shrink-0 text-small text-muted">{project.year}</p>
-            ) : null}
-          </div>
-          <h2 className="mt-2 font-body text-work-title font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
-            {project.name}
-          </h2>
-          <p className="mt-2 line-clamp-3 text-body leading-relaxed text-muted">
-            {project.summary}
-          </p>
-          <div className="mt-auto pt-5">
-            <AccentRule />
-          </div>
-          <span className="mt-5 text-small font-semibold text-brand">
-            {homeContent.work.projectLink}
-          </span>
+          {variant === "feature" ? (
+            <>
+              <h2 className="mt-5 font-body text-h2 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
+                {project.name}
+              </h2>
+              <p className="mt-2 line-clamp-1 text-body leading-relaxed text-muted">
+                {project.summary}
+              </p>
+              <span className="mt-auto pt-5 text-small font-semibold text-brand">
+                Explore project
+              </span>
+            </>
+          ) : (
+            <>
+              <div
+                className={`flex items-center justify-between gap-3 ${
+                  variant === "default" ? "mt-4" : ""
+                }`}
+              >
+                <CategoryLabel category={project.category} kind={project.kind} />
+                {project.year ? (
+                  <p className="shrink-0 text-small text-muted">
+                    {project.year}
+                  </p>
+                ) : null}
+              </div>
+              <h2 className="mt-2 font-body text-work-title font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
+                {project.name}
+              </h2>
+              <p className="mt-2 line-clamp-3 text-body leading-relaxed text-muted">
+                {project.summary}
+              </p>
+              <div className="mt-auto pt-5">
+                <AccentRule />
+              </div>
+              <span className="mt-5 text-small font-semibold text-brand">
+                {homeContent.work.projectLink}
+              </span>
+            </>
+          )}
         </Card>
       </Link>
     </Reveal>

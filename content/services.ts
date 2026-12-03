@@ -63,6 +63,31 @@ export const servicesPage = {
           a: "We build booking request flows that reach your inbox. Payments and live calendars can be scoped if you need them.",
         },
       ],
+      journeyTitle: "How a visitor becomes an inquiry",
+      journey: [
+        {
+          label: "Visit",
+          text: "Someone finds you through search, a link or a referral.",
+        },
+        {
+          label: "Understand",
+          text: "A clear page shows what you offer and why to trust you.",
+        },
+        {
+          label: "Act",
+          text: "One obvious inquiry or booking request.",
+        },
+        {
+          label: "Inbox",
+          text: "It reaches you, with spam filtered out.",
+        },
+      ],
+      after: [
+        "Every page points to one clear action.",
+        "Contact and booking sit where visitors expect them.",
+        "Fast and comfortable on a phone.",
+        "Analytics show which pages bring people in.",
+      ],
     },
     {
       number: "02",
@@ -114,6 +139,31 @@ export const servicesPage = {
           a: "We tell you during the review and suggest alternatives where they exist.",
         },
       ],
+      journeyTitle: "How the work moves without you",
+      journey: [
+        {
+          label: "Trigger",
+          text: "Something happens: a form is sent, an order arrives, a date passes.",
+        },
+        {
+          label: "Connect",
+          text: "Your tools pass the data along.",
+        },
+        {
+          label: "Act",
+          text: "Rules handle the repetitive step: update, notify, create.",
+        },
+        {
+          label: "Report",
+          text: "The result shows on a dashboard your team checks.",
+        },
+      ],
+      after: [
+        "Data moves between tools without retyping.",
+        "Reports build from your own data.",
+        "The right person is notified when something needs attention.",
+        "It is documented, so it does not depend on one person's memory.",
+      ],
     },
     {
       number: "03",
@@ -162,6 +212,31 @@ export const servicesPage = {
           q: "What happens after launch?",
           a: "A maintenance plan covers fixes and updates, agreed before launch.",
         },
+      ],
+      journeyTitle: "How the pieces fit together",
+      journey: [
+        {
+          label: "Users",
+          text: "Customers or staff open the app or portal.",
+        },
+        {
+          label: "App",
+          text: "They do what they need in one place.",
+        },
+        {
+          label: "Backend",
+          text: "Data and integrations run behind the scenes.",
+        },
+        {
+          label: "Admin",
+          text: "Your team manages it from a dashboard.",
+        },
+      ],
+      after: [
+        "One place for your process, not spreadsheets and chat threads.",
+        "Built around your workflow, not a generic tool's.",
+        "Your systems connected instead of separate.",
+        "Room to grow without adding manual steps.",
       ],
     },
   ],

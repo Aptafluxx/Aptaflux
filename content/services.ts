@@ -30,6 +30,39 @@ export const servicesPage = {
       bestFor: "Businesses that want more inquiries and bookings from their website.",
       firstStep: "A discovery call and a review of your current website.",
       proofTitles: ["Ember & Fig", "Silver & Cedar", "Travel"],
+      signs: [
+        "Visitors browse but few send an inquiry or booking request.",
+        "Your contact form or booking link is hard to find.",
+        "The site is slow or awkward on a phone.",
+        "You cannot tell which pages bring people in.",
+      ],
+      includesDetail: [
+        "Every page leads to one action: send an inquiry or book. We cut what distracts from it.",
+        "Clear page structure, proper metadata and fast loading, so people and search engines can find you.",
+        "Forms and booking requests land in your inbox, with spam protection so you only see real messages.",
+        "A simple view of where visitors come from and what they do.",
+      ],
+      firstStepDetail: {
+        we: ["Review your current website and talk through your goals."],
+        get: ["A clear recommendation: improve what you have or rebuild."],
+        need: [
+          "Access to your current site if there is one, your main goal, and examples you like.",
+        ],
+      },
+      faqExtra: [
+        {
+          q: "Can you improve my existing website instead of rebuilding it?",
+          a: "Often yes. We review the current site in the first step and tell you whether improving it or rebuilding it is the better route.",
+        },
+        {
+          q: "Will the site show up on Google?",
+          a: "We build the search foundations: structure, metadata and speed. Rankings depend on many factors, so we do not promise positions.",
+        },
+        {
+          q: "Can visitors book online?",
+          a: "We build booking request flows that reach your inbox. Payments and live calendars can be scoped if you need them.",
+        },
+      ],
     },
     {
       number: "02",
@@ -46,6 +79,41 @@ export const servicesPage = {
       bestFor: "Teams spending too much time on repetitive work.",
       firstStep: "A workflow review to find the tasks worth automating.",
       proofTitles: [],
+      signs: [
+        "Someone copies the same data between tools every week.",
+        "Reports are built by hand in spreadsheets.",
+        "Updates are chased by message or email.",
+        "Tasks wait until one person remembers them.",
+      ],
+      includesDetail: [
+        "We map how work moves through your team and pick the tasks worth automating first.",
+        "We connect the tools you already use through their APIs, so data stops being copied by hand.",
+        "One screen for the numbers you check every week, fed from your own data.",
+        "Alerts when something needs attention, and written documentation so your team can run it.",
+      ],
+      firstStepDetail: {
+        we: [
+          "Walk through how your team works today and list the repetitive tasks.",
+        ],
+        get: ["A short list of what is worth automating, and what is not."],
+        need: [
+          "The tools you use, the process that costs you the most time, and someone who knows how it works today.",
+        ],
+      },
+      faqExtra: [
+        {
+          q: "What can be automated?",
+          a: "Repetitive, rule-based work such as moving data between tools, sending reminders and building reports. The workflow review shows what is worth it.",
+        },
+        {
+          q: "Do I need to change my tools?",
+          a: "No. We connect the tools you already use wherever they offer an API.",
+        },
+        {
+          q: "What if a tool has no API?",
+          a: "We tell you during the review and suggest alternatives where they exist.",
+        },
+      ],
     },
     {
       number: "03",
@@ -62,6 +130,39 @@ export const servicesPage = {
       bestFor: "Businesses ready to run operations through their own app or portal.",
       firstStep: "A scoping session to map users, features and priorities.",
       proofTitles: ["Madang", "WristSync", "Gymnestic"],
+      signs: [
+        "Operations run on spreadsheets, chat threads and memory.",
+        "Off-the-shelf tools do not fit your process.",
+        "Your tools do not talk to each other.",
+        "A manual process limits how many customers you can serve.",
+      ],
+      includesDetail: [
+        "A Flutter mobile app for iOS and Android, a web portal, or both, shaped around how your users work.",
+        "A back office where your team manages content, bookings or users without calling a developer.",
+        "The server, data and integrations behind the product, connected to the services you already rely on.",
+        "Agreed support after launch, so fixes and updates do not depend on luck.",
+      ],
+      firstStepDetail: {
+        we: ["Map users, features and priorities in a scoping session."],
+        get: ["A written scope that says what is in the first version."],
+        need: [
+          "Who will use it, your current process (even if it lives in a spreadsheet), and any systems it must connect to.",
+        ],
+      },
+      faqExtra: [
+        {
+          q: "Do I need a mobile app, a web portal, or both?",
+          a: "It depends on who uses it and where. We recommend one in the scoping session.",
+        },
+        {
+          q: "Can the app go on the App Store and Google Play?",
+          a: "Flutter apps can be published to both. Store accounts and review rules apply, and we guide you through them.",
+        },
+        {
+          q: "What happens after launch?",
+          a: "A maintenance plan covers fixes and updates, agreed before launch.",
+        },
+      ],
     },
   ],
 

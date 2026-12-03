@@ -12,6 +12,7 @@ import { workPageContent, type WorkProject } from "@/content/work";
 type ProjectCardProps = {
   index?: number;
   project: WorkProject;
+  variant?: "default" | "compact";
 };
 
 function ProjectCover({
@@ -57,7 +58,11 @@ function ProjectCover({
   );
 }
 
-export function ProjectCard({ index = 0, project }: ProjectCardProps) {
+export function ProjectCard({
+  index = 0,
+  project,
+  variant = "default",
+}: ProjectCardProps) {
   return (
     <Reveal className="h-full" delay={index * 0.06}>
       <Link
@@ -67,8 +72,14 @@ export function ProjectCard({ index = 0, project }: ProjectCardProps) {
         prefetch={false}
       >
         <Card className="flex h-full flex-col p-5 sm:p-6">
-          <ProjectCover priority={index === 0} project={project} />
-          <div className="mt-4 flex items-center justify-between gap-3">
+          {variant === "default" ? (
+            <ProjectCover priority={index === 0} project={project} />
+          ) : null}
+          <div
+            className={`flex items-center justify-between gap-3 ${
+              variant === "default" ? "mt-4" : ""
+            }`}
+          >
             <CategoryLabel category={project.category} kind={project.kind} />
             {project.year ? (
               <p className="shrink-0 text-small text-muted">{project.year}</p>

@@ -49,7 +49,11 @@ export default function ServicesPage() {
         <ServicesExplorer />
       </Section>
 
-      <Section aria-label={servicesPage.process.title} tone="alt">
+      <Section
+        aria-label={servicesPage.process.title}
+        id="how-we-work"
+        tone="alt"
+      >
         <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr] lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="mb-3">

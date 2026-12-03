@@ -8,6 +8,7 @@ import { easing, durations, reveal } from "@/lib/motion";
 
 type PageHeaderProps = {
   accent?: string;
+  animateContent?: boolean;
   breadcrumb?: ReactNode;
   eyebrow?: ReactNode;
   intro?: ReactNode;
@@ -19,6 +20,7 @@ type PageHeaderProps = {
 
 export function PageHeader({
   accent,
+  animateContent = true,
   breadcrumb,
   eyebrow,
   intro,
@@ -32,6 +34,29 @@ export function PageHeader({
     ? title.toLowerCase().indexOf(accent.toLowerCase())
     : -1;
   const accentEnd = accentStart + (accent?.length ?? 0);
+  const titleMotion = animateContent
+    ? {
+        initial: shouldReduceMotion ? false : "hidden",
+        animate: "visible",
+        variants: reveal,
+        transition: {
+          duration: shouldReduceMotion ? 0 : durations.medium,
+          ease: easing,
+        },
+      }
+    : { initial: false as const };
+  const introMotion = animateContent
+    ? {
+        initial: shouldReduceMotion ? false : "hidden",
+        animate: "visible",
+        variants: reveal,
+        transition: {
+          duration: shouldReduceMotion ? 0 : durations.medium,
+          ease: easing,
+          delay: shouldReduceMotion ? 0 : 0.12,
+        },
+      }
+    : { initial: false as const };
 
   return (
     <Section className="!pb-12 !pt-28 md:!pb-16 md:!pt-36">
@@ -49,13 +74,7 @@ export function PageHeader({
           ) : null}
           <motion.h1
             className={`${titleClassName ?? "max-w-[18ch]"} font-body text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.035em]`}
-            initial={shouldReduceMotion ? false : "hidden"}
-            animate="visible"
-            variants={reveal}
-            transition={{
-              duration: shouldReduceMotion ? 0 : durations.medium,
-              ease: easing,
-            }}
+            {...titleMotion}
           >
             {accentStart >= 0 ? (
               <>
@@ -72,14 +91,7 @@ export function PageHeader({
           {intro ? (
             <motion.div
               className="mt-6 max-w-[60ch] text-body leading-relaxed text-muted md:mt-8"
-              initial={shouldReduceMotion ? false : "hidden"}
-              animate="visible"
-              variants={reveal}
-              transition={{
-                duration: shouldReduceMotion ? 0 : durations.medium,
-                ease: easing,
-                delay: shouldReduceMotion ? 0 : 0.12,
-              }}
+              {...introMotion}
             >
               {intro}
             </motion.div>

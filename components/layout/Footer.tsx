@@ -99,6 +99,14 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    className="text-[15px] text-band-fg/78 transition-colors hover:text-band-fg hover:underline hover:decoration-brand hover:underline-offset-4"
+                    href="/blog"
+                  >
+                    Blog
+                  </Link>
+                </li>
               </ul>
             </nav>
 

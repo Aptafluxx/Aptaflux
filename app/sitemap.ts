@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { posts } from "@/content/blog";
 import { allowIndexing } from "@/lib/metadata";
 import { servicesContent } from "@/content/services";
 import { work } from "@/content/work";
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/portfolio",
     "/services",
+    "/blog",
     "/about",
     "/contact",
     "/privacy",
@@ -31,6 +33,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...servicesContent.services.map((service) => ({
       url: new URL(`/services/${service.slug}`, siteUrl).toString(),
+    })),
+    ...posts.map((post) => ({
+      url: new URL(`/blog/${post.slug}`, siteUrl).toString(),
+      lastModified: post.updated ?? post.date,
     })),
   ];
 }

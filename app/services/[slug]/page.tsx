@@ -281,7 +281,7 @@ export default async function ServicePage(props: ServicePageProps) {
                 <div className="flex flex-col gap-4 md:grid md:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] md:items-center md:gap-8">
                   <div className="flex items-center gap-4">
                     <IconBadge
-                      className="!h-[52px] !w-[52px] !shrink-0 !rounded-lg bg-brand/10 text-brand transition-colors duration-150 [[data-theme=dark]_&]:bg-accent/10 md:group-hover:bg-accent md:group-hover:text-brand-fg"
+                      className="!h-[52px] !w-[52px] !shrink-0 !rounded-lg border border-brand/25 bg-brand/[0.14] text-brand transition-colors duration-150 [[data-theme=dark]_&]:border-accent/30 [[data-theme=dark]_&]:bg-accent/[0.16] [[data-theme=dark]_&]:text-accent md:group-hover:border-brand md:group-hover:bg-brand md:group-hover:text-brand-fg md:[[data-theme=dark]_.group:hover_&]:border-accent md:[[data-theme=dark]_.group:hover_&]:bg-accent md:[[data-theme=dark]_.group:hover_&]:text-brand-fg"
                       icon={Icon}
                       iconSize={24}
                     />
@@ -305,7 +305,7 @@ export default async function ServicePage(props: ServicePageProps) {
           <h2 className="mt-3 font-body text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-[-0.02em] text-fg">
             {solution.firstStep}
           </h2>
-          <div className="mt-7 grid md:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 items-start gap-0 md:grid-cols-3">
             {(
               [
                 ["We do", solution.firstStepDetail.we],
@@ -314,7 +314,7 @@ export default async function ServicePage(props: ServicePageProps) {
               ] as const
             ).map(([label, items]) => (
               <div
-                className="border-t border-line py-5 md:border-l md:px-7 md:py-2 md:first:border-l-0 md:first:pl-0"
+                className="border-t border-line py-5 md:border-l md:border-t-0 md:px-7 md:py-2 md:first:border-l-0 md:first:pl-0"
                 key={label}
               >
                 <h3 className="text-[15px] font-semibold text-muted">

@@ -14,16 +14,11 @@ import {
   Search,
   Smartphone,
   Check,
-  Users,
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/sections/CtaBand";
-import {
-  DeliverableMiniVisual,
-  type DeliverableVisualType,
-} from "@/components/sections/DeliverableMiniVisual";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { ServiceStage } from "@/components/sections/ServiceStage";
 import { SolutionJourney } from "@/components/sections/SolutionJourney";
@@ -56,17 +51,6 @@ const deliverableIcons: Record<ServiceSlug, readonly LucideIcon[]> = {
   "business-automation": [ClipboardCheck, Plug, BarChart3, Bell],
   "digital-platforms": [Smartphone, LayoutDashboard, Plug, Gauge],
 };
-
-const deliverableVisuals: Record<
-  ServiceSlug,
-  readonly DeliverableVisualType[]
-> = {
-  "conversion-engine": ["form", "search", "inbox", "bars"],
-  "business-automation": ["dashboard", "nodes", "bars", "notification"],
-  "digital-platforms": ["phone", "dashboard", "nodes", "notification"],
-};
-
-const firstStepIcons = [ClipboardCheck, Check, Users] as const;
 
 function getSolution(name: string) {
   const solution = servicesPage.solutions.find((item) => item.name === name);
@@ -110,9 +94,6 @@ export default async function ServicePage(props: ServicePageProps) {
   }
 
   const solution = getSolution(service.name);
-  const solutionNumber = String(
-    servicesPage.solutions.findIndex((item) => item.name === solution.name) + 1,
-  ).padStart(2, "0");
   const relatedServices = servicesContent.services
     .filter((item) => item.slug !== service.slug)
     .map((related) => {
@@ -168,9 +149,6 @@ export default async function ServicePage(props: ServicePageProps) {
                 parentHref="/services"
               />
             </div>
-            <p className="text-eyebrow font-semibold uppercase tracking-wide text-brand">
-              {solutionNumber} / Solution
-            </p>
             <h1 className="mt-4 max-w-[18ch] font-body text-[clamp(2.75rem,6vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
               <span className="text-highlight">{accentWord}</span>
               {titleWords.length > 0 ? ` ${titleWords.join(" ")}` : null}
@@ -238,37 +216,17 @@ export default async function ServicePage(props: ServicePageProps) {
       <Section aria-label="Solution overview" className="!py-0" tone="raised">
         <div className="grid border-y border-line md:grid-cols-2">
           <div className="border-b border-line py-4 md:border-b-0 md:border-r md:pr-8">
-            <p className="text-small font-semibold">Best for</p>
-            <p className="mt-1 text-body leading-relaxed text-muted">
+            <p className="text-[14px] font-semibold text-muted">Best for</p>
+            <p className="mt-1 text-[17px] leading-relaxed text-fg">
               {solution.bestFor}
             </p>
           </div>
           <div className="py-4 md:pl-8">
-            <p className="text-small font-semibold">Starts with</p>
-            <p className="mt-1 text-body leading-relaxed text-muted">
+            <p className="text-[14px] font-semibold text-muted">Starts with</p>
+            <p className="mt-1 text-[17px] leading-relaxed text-fg">
               {solution.firstStep}
             </p>
           </div>
-          {proofProjects.length > 0 ? (
-            <div className="border-t border-line py-3 md:col-span-2">
-              <p className="text-small font-semibold">
-                {servicesPage.proofLabel}
-              </p>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {proofProjects.map((project) => (
-                  <li key={project.slug}>
-                    <Button
-                      className="!min-h-9 !rounded-full !px-3 !py-1.5"
-                      href={`/portfolio/${project.slug}`}
-                      variant="ghost"
-                    >
-                      {project.name}
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
         </div>
       </Section>
 
@@ -277,7 +235,7 @@ export default async function ServicePage(props: ServicePageProps) {
         className="!pb-6 md:!pb-8"
         tone="base"
       >
-        <p className="text-eyebrow font-semibold uppercase tracking-wide text-brand">
+        <p className="text-small font-semibold text-brand">
           The problem
         </p>
         <h2 className="mt-4 max-w-[30ch] font-body text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight tracking-[-0.03em]">
@@ -327,106 +285,94 @@ export default async function ServicePage(props: ServicePageProps) {
 
       <Section
         aria-label="How it works"
-        eyebrow="How it works"
-        title={solution.journeyTitle}
-        tone="alt"
+        tone="base"
       >
-        <SolutionJourney
-          solutionName={solution.name}
-          steps={solution.journey}
-        />
-      </Section>
-
-      <Section
-        aria-label="What's included"
-        eyebrow="What's included"
-        title="What you get"
-        tone="alt"
-      >
-        <div className="grid gap-4 lg:auto-rows-[minmax(14rem,1fr)] lg:grid-cols-12">
-          {solution.includes.map((item, index) => {
-            const Icon = deliverableIcons[service.slug][index];
-            const visualType = deliverableVisuals[service.slug][index];
-
-            if (!Icon || !visualType) {
-              throw new Error(
-                `Missing deliverable presentation for "${service.slug}" at index ${index}.`,
-              );
-            }
-
-            return (
-              <div
-                className={
-                  index === 0
-                    ? "lg:col-span-7 lg:row-span-2"
-                    : index === 1
-                      ? "lg:col-span-5"
-                      : index === 2
-                        ? "lg:col-span-2"
-                        : "lg:col-span-3"
-                }
-                key={item}
-              >
-                <Card className="relative flex h-full flex-col overflow-hidden p-5 sm:p-6 lg:p-7">
-                  <div className="relative z-10 pb-16">
-                    <IconBadge icon={Icon} />
-                    <h3 className="mt-5 font-body text-[20px] font-bold leading-snug tracking-[-0.02em]">
-                      {item}
-                    </h3>
-                    <p className="mt-3 text-body leading-relaxed text-muted">
-                      {solution.includesDetail[index]}
-                    </p>
-                  </div>
-                  <DeliverableMiniVisual type={visualType} />
-                </Card>
-              </div>
-            );
-          })}
+        <div
+          className="rounded-[clamp(1.5rem,3vw,2.5rem)] bg-band p-5 text-band-fg sm:p-8 lg:p-10"
+          data-theme="dark"
+        >
+          <h2 className="font-body text-h2 font-bold tracking-[-0.02em] text-band-fg">
+            {solution.journeyTitle}
+          </h2>
+          <div className="mt-8">
+            <SolutionJourney
+              solutionName={solution.name}
+              steps={solution.journey}
+            />
+          </div>
         </div>
       </Section>
 
-      <Section aria-label="Where we start" tone="base">
-        <div className="rounded-[clamp(1.5rem,3vw,2.5rem)] bg-band p-5 text-band-fg sm:p-8 lg:p-10">
-          <div className="max-w-3xl">
-            <p className="text-eyebrow font-semibold uppercase tracking-wide text-band-fg">
-              Where we start
-            </p>
-            <h2 className="mt-3 font-body text-h2 font-bold tracking-[-0.02em]">
-              Start with a conversation
+      <Section aria-label="What you get" tone="alt">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
+              What you get
             </h2>
-            <p className="mt-3 text-body font-medium leading-relaxed text-band-fg">
-              {solution.firstStep}
-            </p>
           </div>
-          <div className="mt-7 grid gap-3 md:grid-cols-3 md:gap-4">
+          <ul>
+            {solution.includes.map((item, index) => {
+              const Icon = deliverableIcons[service.slug][index];
+
+              if (!Icon) {
+                throw new Error(
+                  `Missing deliverable icon for "${service.slug}" at index ${index}.`,
+                );
+              }
+
+              return (
+                <li className="border-t border-line py-5 sm:py-6" key={item}>
+                  <div className="flex items-start gap-4">
+                    <IconBadge
+                      className="!h-9 !w-9 !rounded-lg"
+                      icon={Icon}
+                      iconSize={18}
+                    />
+                    <div className="min-w-0">
+                      <h3 className="font-body text-[20px] font-bold leading-snug tracking-[-0.02em]">
+                        {item}
+                      </h3>
+                      <p className="mt-2 text-[16px] leading-relaxed text-muted">
+                        {solution.includesDetail[index]}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </Section>
+
+      <Section aria-label="How we start" tone="base">
+        <Card className="border border-line bg-bg-raised p-5 hover:!translate-y-0 hover:!border-line sm:p-8">
+          <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
+            How we start
+          </h2>
+          <p className="mt-4 text-[20px] font-medium leading-relaxed text-fg">
+            {solution.firstStep}
+          </p>
+          <div className="mt-6 grid md:grid-cols-3">
             {(
               [
-                ["We do", solution.firstStepDetail.we, firstStepIcons[0]],
-                ["You get", solution.firstStepDetail.get, firstStepIcons[1]],
-                [
-                  "We need from you",
-                  solution.firstStepDetail.need,
-                  firstStepIcons[2],
-                ],
+                ["We do", solution.firstStepDetail.we],
+                ["You get", solution.firstStepDetail.get],
+                ["We need from you", solution.firstStepDetail.need],
               ] as const
-            ).map(([label, items, Icon]) => (
-              <Card
-                className="border-band-fg/20 bg-band-fg/8 p-5 hover:!translate-y-0 hover:!border-band-fg/30 sm:p-6"
+            ).map(([label, items]) => (
+              <div
+                className="border-t border-line py-4 md:border-l md:px-5 md:py-0 md:first:border-l-0 md:first:pl-0"
                 key={label}
               >
-                <IconBadge
-                  className="!border-band-fg/25 !bg-transparent !text-accent"
-                  icon={Icon}
-                />
-                <h3 className="mt-4 font-body text-h3 font-bold tracking-[-0.02em]">
+                <h3 className="text-[14px] font-semibold text-muted">
                   {label}
                 </h3>
-                <ul className="mt-3 space-y-2 text-[16px] leading-relaxed text-band-fg">
+                <ul className="mt-2 space-y-2 text-[16px] leading-relaxed text-fg">
                   {items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </Card>
+              </div>
             ))}
           </div>
           <div className="mt-7 flex flex-col gap-3 md:flex-row md:items-center">
@@ -437,21 +383,29 @@ export default async function ServicePage(props: ServicePageProps) {
               Book a discovery call
             </Button>
             <Link
-              className="inline-flex min-h-11 items-center font-semibold text-band-fg underline-offset-4 hover:underline focus-visible:outline-offset-4 md:px-4"
+              className="inline-flex min-h-11 items-center font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-offset-4 md:px-4"
               href="/services#how-we-work"
             >
               See how we work
             </Link>
           </div>
-        </div>
+        </Card>
       </Section>
 
       {proofProjects.length > 0 ? (
-        <Section
-          aria-label={servicesPage.proofLabel}
-          title={servicesPage.proofLabel}
-          tone="alt"
-        >
+        <Section aria-label={servicesPage.proofLabel} tone="alt">
+          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
+              {servicesPage.proofLabel}
+            </h2>
+            <Link
+              className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-offset-4"
+              href="/portfolio"
+            >
+              View all projects
+              <ArrowUpRight aria-hidden="true" size={18} />
+            </Link>
+          </div>
           <div className="grid gap-4 md:grid-cols-2">
             {proofProjects.map((project, index) => (
               <div
@@ -465,19 +419,11 @@ export default async function ServicePage(props: ServicePageProps) {
                 <ProjectCard
                   index={index}
                   project={project}
+                  reveal={false}
                   variant={project.images?.cover ? "feature" : "compact"}
                 />
               </div>
             ))}
-          </div>
-          <div className="mt-7">
-            <Link
-              className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-offset-4"
-              href="/portfolio"
-            >
-              View all projects
-              <ArrowUpRight aria-hidden="true" size={18} />
-            </Link>
           </div>
         </Section>
       ) : null}
@@ -487,31 +433,28 @@ export default async function ServicePage(props: ServicePageProps) {
         title="Related solutions"
         tone="base"
       >
-        <div className="grid gap-4 md:grid-cols-2">
-          {relatedServices.map((related) => (
+        <div className="overflow-hidden rounded-lg border border-line bg-bg-raised">
+          {relatedServices.map((related, index) => (
             <Link
-              className="group block h-full rounded-lg focus-visible:outline-offset-4"
+              className={`group flex items-center justify-between gap-5 p-5 transition-colors hover:bg-bg-alt focus-visible:outline-offset-4 sm:p-6 ${
+                index > 0 ? "border-t border-line" : ""
+              }`}
               href={`/services/${related.slug}`}
               key={related.slug}
             >
-              <Card className="flex h-full min-h-56 items-start justify-between gap-5 p-6 sm:p-8">
-                <div className="flex h-full min-w-0 flex-col">
-                  <p className="font-body text-[clamp(2rem,4vw,3rem)] font-bold leading-none tracking-[-0.04em] text-highlight">
-                    {related.number}
-                  </p>
-                <h3 className="mt-3 font-body text-h3 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
+              <div className="min-w-0">
+                <h3 className="font-body text-h3 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
                   {related.name}
                 </h3>
-                    <p className="mt-3 text-body leading-relaxed text-muted">
+                <p className="mt-2 text-body leading-relaxed text-muted">
                   {related.tagline}
                 </p>
-                </div>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="mt-1 shrink-0 text-brand transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                  size={22}
-                />
-              </Card>
+              </div>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="shrink-0 text-brand transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                size={22}
+              />
             </Link>
           ))}
         </div>

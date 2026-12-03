@@ -1,13 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 
 export function StickySolutionCta() {
   const [isVisible, setIsVisible] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-  const closingReached = useRef(false);
 
   useEffect(() => {
     const hero = document.getElementById("solution-hero");
@@ -22,15 +19,14 @@ export function StickySolutionCta() {
       (entries) => {
         entries.forEach((entry) => {
           visibleSections.set(entry.target.id, entry.isIntersecting);
-          if (entry.target.id === "solution-closing" && entry.isIntersecting) {
-            closingReached.current = true;
-          }
         });
 
         const heroIsVisible = visibleSections.get("solution-hero") ?? true;
-        setIsVisible(!heroIsVisible && !closingReached.current);
+        const closingIsVisible =
+          visibleSections.get("solution-closing") ?? false;
+        setIsVisible(!heroIsVisible && !closingIsVisible);
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0 },
+      { threshold: 0 },
     );
 
     observer.observe(hero);
@@ -39,22 +35,18 @@ export function StickySolutionCta() {
     return () => observer.disconnect();
   }, []);
 
-  const transitionClass = shouldReduceMotion
-    ? "transition-none"
-    : "transition-[opacity,transform] duration-300";
-
   return (
     <div
       aria-hidden={!isVisible}
-      className={`fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg/95 p-3 backdrop-blur ${transitionClass} md:inset-x-auto md:bottom-6 md:left-1/2 md:border-0 md:bg-transparent md:p-0 ${
+      className={`fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg/95 px-3 pt-3 pb-[calc(env(safe-area-inset-bottom)_+_0.75rem)] backdrop-blur transition-none md:hidden ${
         isVisible
-          ? "translate-y-0 opacity-100"
-          : "pointer-events-none translate-y-3 opacity-0"
+          ? "opacity-100"
+          : "pointer-events-none opacity-0"
       }`}
       inert={!isVisible}
     >
       <Button
-        className="w-full !rounded-full shadow-lg md:w-auto"
+        className="w-full !rounded-full"
         href="/contact"
       >
         Book a discovery call

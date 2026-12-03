@@ -288,7 +288,7 @@ export default async function ServicePage(props: ServicePageProps) {
         tone="base"
       >
         <div
-          className="rounded-[clamp(1.5rem,3vw,2.5rem)] bg-band p-5 text-band-fg sm:p-8 lg:p-10"
+          className="rounded-[clamp(1.5rem,3vw,2.5rem)] bg-band px-5 py-10 text-band-fg sm:px-8 sm:py-14 lg:px-10 lg:py-20"
           data-theme="dark"
         >
           <h2 className="font-body text-h2 font-bold tracking-[-0.02em] text-band-fg">
@@ -324,9 +324,8 @@ export default async function ServicePage(props: ServicePageProps) {
                 <li className="border-t border-line py-5 sm:py-6" key={item}>
                   <div className="flex items-start gap-4">
                     <IconBadge
-                      className="!h-9 !w-9 !rounded-lg"
+                      className="!h-11 !w-11 !rounded-lg bg-brand/10 text-brand"
                       icon={Icon}
-                      iconSize={18}
                     />
                     <div className="min-w-0">
                       <h3 className="font-body text-[20px] font-bold leading-snug tracking-[-0.02em]">
@@ -345,14 +344,12 @@ export default async function ServicePage(props: ServicePageProps) {
       </Section>
 
       <Section aria-label="How we start" tone="base">
-        <Card className="border border-line bg-bg-raised p-5 hover:!translate-y-0 hover:!border-line sm:p-8">
-          <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
-            How we start
-          </h2>
-          <p className="mt-4 text-[20px] font-medium leading-relaxed text-fg">
+        <Card className="border border-line bg-card p-6 hover:!translate-y-0 hover:!border-line [[data-theme=dark]_&]:bg-bg-raised md:p-10">
+          <p className="text-small font-semibold text-muted">How we start</p>
+          <h2 className="mt-3 font-body text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-[-0.02em] text-fg">
             {solution.firstStep}
-          </p>
-          <div className="mt-6 grid md:grid-cols-3">
+          </h2>
+          <div className="mt-7 grid md:grid-cols-3">
             {(
               [
                 ["We do", solution.firstStepDetail.we],
@@ -361,13 +358,13 @@ export default async function ServicePage(props: ServicePageProps) {
               ] as const
             ).map(([label, items]) => (
               <div
-                className="border-t border-line py-4 md:border-l md:px-5 md:py-0 md:first:border-l-0 md:first:pl-0"
+                className="border-t border-line py-5 md:border-l md:px-7 md:py-2 md:first:border-l-0 md:first:pl-0"
                 key={label}
               >
-                <h3 className="text-[14px] font-semibold text-muted">
+                <h3 className="text-[15px] font-semibold text-muted">
                   {label}
                 </h3>
-                <ul className="mt-2 space-y-2 text-[16px] leading-relaxed text-fg">
+                <ul className="mt-3 space-y-3 text-[17px] leading-relaxed text-fg">
                   {items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -420,6 +417,7 @@ export default async function ServicePage(props: ServicePageProps) {
                   index={index}
                   project={project}
                   reveal={false}
+                  summaryClamp={false}
                   variant={project.images?.cover ? "feature" : "compact"}
                 />
               </div>

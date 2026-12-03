@@ -14,44 +14,45 @@ type SolutionJourneyProps = {
 };
 
 function JourneyFragment({ solutionName }: { solutionName: string }) {
+  const fragmentClass =
+    "mx-auto flex h-[140px] w-full max-w-[280px] items-center justify-center rounded-lg border border-line bg-card p-3 md:w-[240px]";
+
   if (solutionName === "Conversion Engine") {
     return (
-      <div
-        aria-hidden="true"
-        className="w-28 rounded-md border border-line bg-card p-3"
-      >
-        <span className="block h-2 rounded-sm border border-line bg-bg-raised" />
-        <span className="mt-2 block h-2 rounded-sm border border-line bg-bg-raised" />
-        <span className="mt-3 block h-2 w-10 rounded-sm bg-accent" />
+      <div aria-hidden="true" className={fragmentClass}>
+        <div className="w-full max-w-40 rounded-md border border-line bg-bg-raised p-4">
+          <span className="block h-3 rounded-sm border border-line bg-card" />
+          <span className="mt-3 block h-3 rounded-sm border border-line bg-card" />
+          <span className="mt-4 block h-4 w-16 rounded-sm bg-accent" />
+        </div>
       </div>
     );
   }
 
   if (solutionName === "Business Automation System") {
     return (
-      <div
-        aria-hidden="true"
-        className="relative flex w-40 items-center justify-between py-2"
-      >
-        <span className="absolute left-4 right-4 top-1/2 h-0.5 bg-line" />
-        <span className="relative size-8 rounded-full border border-line bg-card" />
-        <span className="relative size-8 rounded-full border border-line bg-card" />
-        <span className="relative flex size-8 items-center justify-center rounded-full border border-line bg-card">
-          <span className="absolute left-2 top-1 h-2 w-1 rotate-[-45deg] border-b-2 border-l-2 border-accent" />
-        </span>
+      <div aria-hidden="true" className={fragmentClass}>
+        <div className="relative flex w-full max-w-40 items-center justify-between">
+          <span className="absolute left-5 right-5 top-1/2 h-0.5 bg-line" />
+          <span className="relative size-10 rounded-full border border-line bg-bg-raised" />
+          <span className="relative size-10 rounded-full border border-line bg-bg-raised" />
+          <span className="relative flex size-10 items-center justify-center rounded-full border border-line bg-bg-raised">
+            <span className="absolute left-3 top-2 h-3 w-1.5 rotate-[-45deg] border-b-2 border-l-2 border-accent" />
+          </span>
+        </div>
       </div>
     );
   }
 
   return (
-    <div
-      aria-hidden="true"
-      className="h-[88px] w-12 rounded-lg border-2 border-line bg-card p-1.5"
-    >
-      <div className="space-y-2 pt-2">
-        <span className="block h-1 rounded-full bg-bg-raised" />
-        <span className="block h-1 rounded-full bg-bg-raised" />
-        <span className="block h-1 rounded-full bg-bg-raised" />
+    <div aria-hidden="true" className={fragmentClass}>
+      <div className="h-[112px] w-[64px] rounded-xl border-2 border-line bg-bg-raised p-2">
+        <span className="mx-auto block h-1 w-4 rounded-full bg-line" />
+        <div className="mt-4 space-y-3">
+          <span className="block h-2 rounded-full bg-line" />
+          <span className="block h-2 rounded-full bg-line" />
+          <span className="block h-2 rounded-full bg-line" />
+        </div>
       </div>
     </div>
   );
@@ -143,14 +144,14 @@ export function SolutionJourney({
             key={step.label}
             variants={stepVariants}
           >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-band-fg/35 bg-band-fg/10 font-body text-small font-bold text-band-fg">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-band-fg/35 bg-band-fg/10 font-body text-small font-bold text-band-fg">
               {String(index + 1).padStart(2, "0")}
             </span>
             <div className="min-w-0 md:text-center">
-              <h3 className="font-body text-[20px] font-bold tracking-[-0.02em] text-band-fg">
+              <h3 className="font-body text-[22px] font-bold tracking-[-0.02em] text-band-fg">
                 {step.label}
               </h3>
-              <p className="mt-2 text-[16px] leading-relaxed text-band-fg">
+              <p className="mt-2 text-[17px] leading-relaxed text-band-fg">
                 {step.text}
               </p>
               {index === 2 ? (

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { artComponents } from "@/components/art";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,6 +14,7 @@ type ProjectCardProps = {
   reveal?: boolean;
   index?: number;
   project: WorkProject;
+  summaryClamp?: boolean;
   variant?: "default" | "compact" | "feature";
 };
 
@@ -63,6 +65,7 @@ export function ProjectCard({
   index = 0,
   project,
   reveal = true,
+  summaryClamp = true,
   variant = "default",
 }: ProjectCardProps) {
   const card = (
@@ -83,11 +86,16 @@ export function ProjectCard({
             <h2 className="mt-5 font-body text-h2 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
               {project.name}
             </h2>
-            <p className="mt-2 line-clamp-1 text-body leading-relaxed text-muted">
+            <p
+              className={`mt-2 text-body leading-relaxed text-muted ${
+                summaryClamp ? "line-clamp-1" : ""
+              }`}
+            >
               {project.summary}
             </p>
-            <span className="mt-auto pt-5 text-small font-semibold text-brand">
+            <span className="mt-auto flex items-center gap-2 pt-5 text-small font-semibold text-brand">
               Explore project
+              <ArrowUpRight aria-hidden="true" size={16} />
             </span>
           </>
         ) : (
@@ -105,7 +113,11 @@ export function ProjectCard({
             <h2 className="mt-2 font-body text-work-title font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
               {project.name}
             </h2>
-            <p className="mt-2 line-clamp-3 text-body leading-relaxed text-muted">
+            <p
+              className={`mt-2 text-body leading-relaxed text-muted ${
+                summaryClamp ? "line-clamp-3" : ""
+              }`}
+            >
               {project.summary}
             </p>
             <div className="mt-auto pt-5">

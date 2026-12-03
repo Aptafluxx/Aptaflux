@@ -1,22 +1,13 @@
 "use client";
 
 import { useRef, useSyncExternalStore } from "react";
-import type { ComponentType, KeyboardEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import type { KeyboardEvent } from "react";
 import { Check } from "lucide-react";
-import { ServiceAutomation } from "@/components/art/ServiceAutomation";
-import { ServiceConversion } from "@/components/art/ServiceConversion";
-import { ServicePlatform } from "@/components/art/ServicePlatform";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { Button } from "@/components/ui/Button";
+import { ServiceStage } from "@/components/sections/ServiceStage";
 import { servicesContent, servicesPage } from "@/content/services";
 import { work } from "@/content/work";
-
-const serviceArt: Record<string, ComponentType<{ className?: string }>> = {
-  "Conversion Engine": ServiceConversion,
-  "Business Automation System": ServiceAutomation,
-  "Digital Operations Platform": ServicePlatform,
-};
 
 const solutionHashes = [
   "conversion-engine",
@@ -73,7 +64,6 @@ const solutions = servicesPage.solutions.map((solution) => {
 });
 
 export function ServicesExplorer() {
-  const shouldReduceMotion = useReducedMotion();
   const activeIndex = useSyncExternalStore(
     subscribeToHash,
     getActiveIndexFromHash,
@@ -148,7 +138,6 @@ export function ServicesExplorer() {
       <div className="grid grid-cols-1">
         {solutions.map((solution, index) => {
           const isActive = activeIndex === index;
-          const Illustration = serviceArt[solution.name];
 
           return (
             <div
@@ -224,48 +213,33 @@ export function ServicesExplorer() {
               </div>
 
               <div className="order-1 min-w-0 lg:order-2">
-                <div className="services-stage relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-bg-alt lg:h-full">
-                  <div aria-hidden="true" className="services-stage-grid" />
-                  <div aria-hidden="true" className="services-stage-glow" />
-                  <div className="relative z-10 flex aspect-[4/3] w-full flex-none items-center justify-center lg:aspect-auto lg:min-h-0 lg:flex-1">
-                    {isActive ? (
-                      <motion.div
-                        animate={{ opacity: 1, y: 0 }}
-                        className="flex w-[90%] max-w-[480px] items-center justify-center"
-                        initial={
-                          shouldReduceMotion ? false : { opacity: 0, y: 8 }
-                        }
-                        key={solution.number}
-                        transition={{
-                          duration: shouldReduceMotion ? 0 : 0.25,
-                          ease: "easeOut",
-                        }}
-                      >
-                        <Illustration className="!h-auto w-full" />
-                      </motion.div>
-                    ) : null}
-                  </div>
-                  {solution.proofProjects.length > 0 ? (
-                    <div className="relative z-10 border-t border-line p-4 lg:mt-auto">
-                    <p className="text-small font-semibold">
-                      {servicesPage.proofLabel}
-                    </p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {solution.proofProjects.map((project) => (
-                        <li key={project.slug}>
-                          <Button
-                            className="!min-h-9 !rounded-full !px-3 !py-1.5"
-                            href={`/portfolio/${project.slug}`}
-                            variant="ghost"
-                          >
-                            {project.title}
-                          </Button>
-                        </li>
-                      ))}
-                    </ul>
-                    </div>
-                  ) : null}
-                </div>
+                <ServiceStage
+                  className="lg:h-full"
+                  footer={
+                    solution.proofProjects.length > 0 ? (
+                      <>
+                        <p className="text-small font-semibold">
+                          {servicesPage.proofLabel}
+                        </p>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {solution.proofProjects.map((project) => (
+                            <li key={project.slug}>
+                              <Button
+                                className="!min-h-9 !rounded-full !px-3 !py-1.5"
+                                href={`/portfolio/${project.slug}`}
+                                variant="ghost"
+                              >
+                                {project.title}
+                              </Button>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null
+                  }
+                  isActive={isActive}
+                  serviceName={solution.name}
+                />
               </div>
             </div>
           );

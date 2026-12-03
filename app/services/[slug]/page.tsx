@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -18,9 +17,9 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { notFound } from "next/navigation";
+import { HeroBackdrop } from "@/components/art/HeroBackdrop";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FAQSection } from "@/components/sections/FAQSection";
-import { ServiceStage } from "@/components/sections/ServiceStage";
 import { SolutionJourney } from "@/components/sections/SolutionJourney";
 import { StickySolutionCta } from "@/components/sections/StickySolutionCta";
 import { ProjectCard } from "@/components/work/ProjectCard";
@@ -29,7 +28,6 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { Section } from "@/components/ui/Section";
-import { DeviceFrame } from "@/components/work/DeviceFrame";
 import { servicesContent, servicesPage } from "@/content/services";
 import { serviceNavigation } from "@/content/serviceNavigation";
 import { work } from "@/content/work";
@@ -129,103 +127,61 @@ export default async function ServicePage(props: ServicePageProps) {
         answer: a,
       })),
   ];
-  const heroProject = proofProjects[0];
   const [accentWord, ...titleWords] = solution.name.split(" ");
 
   return (
     <>
       <Section
         aria-label={solution.name}
-        className="!pt-[calc(var(--navbar-bottom,72px)+2.5rem)] md:!pt-[calc(var(--navbar-bottom,72px)+3rem)]"
+        className="relative overflow-hidden !pt-[calc(var(--navbar-bottom,72px)+2.5rem)] md:!pt-[calc(var(--navbar-bottom,72px)+3rem)]"
         id="solution-hero"
         tone="alt"
       >
-        <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
-          <div className="min-w-0">
-            <div className="mb-5">
-              <Breadcrumbs
-                current={solution.name}
-                parent="Services"
-                parentHref="/services"
-              />
-            </div>
-            <h1 className="mt-4 max-w-[18ch] font-body text-[clamp(2.75rem,6vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
-              <span className="text-highlight">{accentWord}</span>
-              {titleWords.length > 0 ? ` ${titleWords.join(" ")}` : null}
-            </h1>
-            <p className="mt-5 max-w-[60ch] text-[18px] leading-relaxed text-muted">
-              {solution.headline}
-            </p>
-            <div className="mt-6 flex flex-col gap-3 md:flex-row">
-              <Button
-                className="w-full !rounded-full md:w-auto"
-                href="/contact"
-              >
-                Book a discovery call
-              </Button>
-              <Button
-                className="w-full !rounded-full md:w-auto"
-                href="/services"
-                variant="ghost"
-              >
-                All services
-              </Button>
-            </div>
-          </div>
-          {heroProject?.images?.cover ? (
-            <div className="relative aspect-[16/10] min-w-0 overflow-visible rounded-lg bg-bg-raised [container-type:size]">
-              <div
-                aria-hidden="true"
-                className="dot-grid absolute inset-0 opacity-80"
-              />
-              <Link
-                aria-label={`View ${heroProject.name} project`}
-                className="group absolute inset-0 rounded-lg focus-visible:outline-offset-4"
-                href={`/portfolio/${heroProject.slug}`}
-                prefetch={false}
-              >
-                <div className="absolute inset-0 transition-transform duration-300 ease-out group-hover:scale-[1.03]">
-                  <DeviceFrame
-                    device="laptop"
-                    mobileAlt={`${heroProject.name} on mobile`}
-                    mobileImage={
-                      heroProject.images.mobile ?? heroProject.images.cover
-                    }
-                  >
-                    <Image
-                      alt={`${heroProject.name} cover`}
-                      className="h-full w-full object-cover object-top"
-                      fill
-                      priority
-                      sizes="(min-width: 1024px) 45vw, (min-width: 768px) 50vw, 90vw"
-                      src={heroProject.images.cover}
-                    />
-                  </DeviceFrame>
-                </div>
-              </Link>
-            </div>
-          ) : (
-            <ServiceStage
-              className="min-h-[280px] md:min-h-[360px]"
-              serviceName={solution.name}
-            />
-          )}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 opacity-40">
+          <HeroBackdrop />
         </div>
-      </Section>
-
-      <Section aria-label="Solution overview" className="!py-0" tone="raised">
-        <div className="grid border-y border-line md:grid-cols-2">
-          <div className="border-b border-line py-4 md:border-b-0 md:border-r md:pr-8">
-            <p className="text-[14px] font-semibold text-muted">Best for</p>
-            <p className="mt-1 text-[17px] leading-relaxed text-fg">
-              {solution.bestFor}
-            </p>
+        <div className="relative z-10">
+          <div>
+            <Breadcrumbs
+              current={solution.name}
+              parent="Services"
+              parentHref="/services"
+            />
           </div>
-          <div className="py-4 md:pl-8">
-            <p className="text-[14px] font-semibold text-muted">Starts with</p>
-            <p className="mt-1 text-[17px] leading-relaxed text-fg">
-              {solution.firstStep}
-            </p>
+          <h1 className="mt-5 max-w-[18ch] font-body text-[clamp(3rem,7vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
+            <span className="text-highlight">{accentWord}</span>
+            {titleWords.length > 0 ? ` ${titleWords.join(" ")}` : null}
+          </h1>
+          <p className="mt-5 max-w-[60ch] text-[18px] leading-relaxed text-muted md:text-[20px]">
+            {solution.headline}
+          </p>
+          <div className="mt-6 flex flex-col gap-3 md:flex-row">
+            <Button className="w-full !rounded-full md:w-auto" href="/contact">
+              Book a discovery call
+            </Button>
+            <Button
+              className="w-full !rounded-full md:w-auto"
+              href="/services"
+              variant="ghost"
+            >
+              All services
+            </Button>
+          </div>
+          <div className="mt-8 grid border-y border-line md:grid-cols-2">
+            <div className="border-b border-line py-4 md:border-b-0 md:border-r md:pr-8">
+              <p className="text-[14px] font-semibold text-muted">Best for</p>
+              <p className="mt-1 text-[18px] leading-relaxed text-fg">
+                {solution.bestFor}
+              </p>
+            </div>
+            <div className="py-4 md:pl-8">
+              <p className="text-[14px] font-semibold text-muted">
+                Starts with
+              </p>
+              <p className="mt-1 text-[18px] leading-relaxed text-fg">
+                {solution.firstStep}
+              </p>
+            </div>
           </div>
         </div>
       </Section>
@@ -304,43 +260,43 @@ export default async function ServicePage(props: ServicePageProps) {
       </Section>
 
       <Section aria-label="What you get" tone="alt">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
-              What you get
-            </h2>
-          </div>
-          <ul>
-            {solution.includes.map((item, index) => {
-              const Icon = deliverableIcons[service.slug][index];
+        <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
+          What you get
+        </h2>
+        <ul className="mt-8">
+          {solution.includesTitle.map((title, index) => {
+            const Icon = deliverableIcons[service.slug][index];
 
-              if (!Icon) {
-                throw new Error(
-                  `Missing deliverable icon for "${service.slug}" at index ${index}.`,
-                );
-              }
-
-              return (
-                <li className="border-t border-line py-5 sm:py-6" key={item}>
-                  <div className="flex items-start gap-4">
-                    <IconBadge
-                      className="!h-11 !w-11 !rounded-lg bg-brand/10 text-brand"
-                      icon={Icon}
-                    />
-                    <div className="min-w-0">
-                      <h3 className="font-body text-[20px] font-bold leading-snug tracking-[-0.02em]">
-                        {item}
-                      </h3>
-                      <p className="mt-2 text-[16px] leading-relaxed text-muted">
-                        {solution.includesDetail[index]}
-                      </p>
-                    </div>
-                  </div>
-                </li>
+            if (!Icon) {
+              throw new Error(
+                `Missing deliverable icon for "${service.slug}" at index ${index}.`,
               );
-            })}
-          </ul>
-        </div>
+            }
+
+            return (
+              <li
+                className="group border-t border-line py-8 transition-colors duration-150 last:border-b md:px-4 md:hover:bg-bg-alt"
+                key={title}
+              >
+                <div className="flex flex-col gap-4 md:grid md:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] md:items-center md:gap-8">
+                  <div className="flex items-center gap-4">
+                    <IconBadge
+                      className="!h-[52px] !w-[52px] !shrink-0 !rounded-lg bg-brand/10 text-brand transition-colors duration-150 [[data-theme=dark]_&]:bg-accent/10 md:group-hover:bg-accent md:group-hover:text-brand-fg"
+                      icon={Icon}
+                      iconSize={24}
+                    />
+                    <h3 className="font-body text-[26px] font-semibold leading-snug tracking-[-0.02em]">
+                      {title}
+                    </h3>
+                  </div>
+                  <p className="text-[17px] leading-relaxed text-muted md:text-[18px]">
+                    {solution.includesDetail[index]}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </Section>
 
       <Section aria-label="How we start" tone="base">

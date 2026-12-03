@@ -13,51 +13,6 @@ type SolutionJourneyProps = {
   steps: readonly JourneyStep[];
 };
 
-function JourneyFragment({ solutionName }: { solutionName: string }) {
-  const fragmentClass =
-    "mx-auto flex h-[140px] w-full max-w-[280px] items-center justify-center rounded-lg border border-line bg-card p-3 md:w-[240px]";
-
-  if (solutionName === "Conversion Engine") {
-    return (
-      <div aria-hidden="true" className={fragmentClass}>
-        <div className="w-full max-w-40 rounded-md border border-line bg-bg-raised p-4">
-          <span className="block h-3 rounded-sm border border-line bg-card" />
-          <span className="mt-3 block h-3 rounded-sm border border-line bg-card" />
-          <span className="mt-4 block h-4 w-16 rounded-sm bg-accent" />
-        </div>
-      </div>
-    );
-  }
-
-  if (solutionName === "Business Automation System") {
-    return (
-      <div aria-hidden="true" className={fragmentClass}>
-        <div className="relative flex w-full max-w-40 items-center justify-between">
-          <span className="absolute left-5 right-5 top-1/2 h-0.5 bg-line" />
-          <span className="relative size-10 rounded-full border border-line bg-bg-raised" />
-          <span className="relative size-10 rounded-full border border-line bg-bg-raised" />
-          <span className="relative flex size-10 items-center justify-center rounded-full border border-line bg-bg-raised">
-            <span className="absolute left-3 top-2 h-3 w-1.5 rotate-[-45deg] border-b-2 border-l-2 border-accent" />
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div aria-hidden="true" className={fragmentClass}>
-      <div className="h-[112px] w-[64px] rounded-xl border-2 border-line bg-bg-raised p-2">
-        <span className="mx-auto block h-1 w-4 rounded-full bg-line" />
-        <div className="mt-4 space-y-3">
-          <span className="block h-2 rounded-full bg-line" />
-          <span className="block h-2 rounded-full bg-line" />
-          <span className="block h-2 rounded-full bg-line" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function SolutionJourney({
   solutionName,
   steps,
@@ -154,11 +109,6 @@ export function SolutionJourney({
               <p className="mt-2 text-[17px] leading-relaxed text-band-fg">
                 {step.text}
               </p>
-              {index === 2 ? (
-                <div className="mt-4 md:flex md:justify-center">
-                  <JourneyFragment solutionName={solutionName} />
-                </div>
-              ) : null}
             </div>
           </motion.li>
         ))}

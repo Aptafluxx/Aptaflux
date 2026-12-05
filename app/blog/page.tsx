@@ -34,12 +34,14 @@ export default function BlogPage() {
 
   return (
     <>
-      <CenteredPageHeader
-        badge="Our blog"
-        titleLineOne="Notes on building websites and apps"
-        titleLineTwo="that work for business"
-        introduction="Plain-language guides on websites, apps and how we work, for business owners planning a project."
-      />
+      <div className="[&_h1]:[text-wrap:balance]">
+        <CenteredPageHeader
+          badge="Our blog"
+          titleLineOne="Notes on websites and apps"
+          titleLineTwo="that work for business"
+          introduction="Plain-language guides on websites, apps and how we work, for business owners planning a project."
+        />
+      </div>
 
       <Section aria-label="Blog posts" tone="alt">
         {featuredPost ? (

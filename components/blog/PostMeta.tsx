@@ -7,8 +7,10 @@ type PostMetaProps = {
 };
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
-  dateStyle: "long",
+  day: "numeric",
+  month: "short",
   timeZone: "UTC",
+  year: "numeric",
 });
 
 export function PostMeta({
@@ -18,9 +20,11 @@ export function PostMeta({
 }: PostMetaProps) {
   return (
     <div
-      className={`flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-muted ${className}`}
+      className={`flex ${showAuthor ? "flex-wrap" : "flex-nowrap"} items-center gap-x-2 gap-y-2 whitespace-nowrap text-small text-muted ${className}`}
     >
-      {showAuthor ? <span>By the Aptaflux team</span> : null}
+      {showAuthor ? (
+        <span className="basis-full">By the Aptaflux team</span>
+      ) : null}
       <span className="rounded-full border border-line px-3 py-1 text-fg">
         {post.category}
       </span>

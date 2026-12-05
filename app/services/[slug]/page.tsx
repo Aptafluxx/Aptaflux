@@ -34,6 +34,8 @@ import { serviceNavigation } from "@/content/serviceNavigation";
 import { work } from "@/content/work";
 import { createPageMetadata } from "@/lib/metadata";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aptaflux.com";
+
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -72,15 +74,17 @@ export async function generateMetadata(
   const service = servicesContent.services.find((item) => item.slug === slug);
 
   if (!service) {
-    return { title: servicesContent.metadataTitle };
+    notFound();
   }
 
   const solution = getSolution(service.name);
 
   return createPageMetadata({
-    title: service.name,
-    description: solution.headline,
+    title: solution.metaTitle,
+    description: solution.metaDescription,
     path: `/services/${service.slug}`,
+    canonical: true,
+    siteName: site.brand,
   });
 }
 
@@ -129,9 +133,39 @@ export default async function ServicePage(props: ServicePageProps) {
       })),
   ];
   const [accentWord, ...titleWords] = solution.name.split(" ");
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: new URL("/", siteUrl).toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: new URL("/services", siteUrl).toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: solution.name,
+        item: new URL(`/services/${service.slug}`, siteUrl).toString(),
+      },
+    ],
+  };
 
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+        type="application/ld+json"
+      />
       <Section
         aria-label={solution.name}
         className="relative overflow-hidden !pt-[calc(var(--navbar-bottom,72px)+2.5rem)] md:!pt-[calc(var(--navbar-bottom,72px)+3rem)]"

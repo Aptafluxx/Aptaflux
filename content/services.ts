@@ -4,6 +4,9 @@ import { replyTimeText, site } from "@/content/site";
 export const servicesPage = {
   header: {
     eyebrow: "Solutions built around your business",
+    metaTitle: "Services",
+    metaDescription:
+      "Websites, business automation and custom apps for growing businesses. Explore our three solutions and see how we work from first call to launch.",
     titlePlain: "Solutions for",
     titleHighlight: "ambitious businesses",
     subtext:
@@ -19,6 +22,9 @@ export const servicesPage = {
     {
       number: "01",
       name: "Conversion Engine",
+      metaTitle: "Conversion Engine",
+      metaDescription:
+        "A website built to turn visitors into inquiries and bookings. See what is included, how we start and the projects we have built.",
       headline: "Turn your online presence into a customer acquisition channel.",
       problem:
         "Your website looks fine, but visitors leave without sending an inquiry or booking.",
@@ -99,6 +105,9 @@ export const servicesPage = {
     {
       number: "02",
       name: "Business Automation System",
+      metaTitle: "Business Automation System",
+      metaDescription:
+        "Cut repetitive work by connecting your forms, messages and tools. See what is included and how we start.",
       headline: "Spend less time on repetitive tasks and more time growing your business.",
       problem:
         "Your team repeats the same manual steps: copying data between tools, chasing updates, building reports by hand.",
@@ -181,6 +190,9 @@ export const servicesPage = {
     {
       number: "03",
       name: "Digital Operations Platform",
+      metaTitle: "Digital Operations Platform",
+      metaDescription:
+        "One app or portal to run your daily operations, built for web and mobile. See what is included and how we start.",
       headline: "Bring your business operations into one connected digital ecosystem.",
       problem:
         "Orders, bookings, customers and staff live in different places, and you want one app or portal to run it all.",

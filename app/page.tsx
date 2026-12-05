@@ -7,6 +7,8 @@ import { site } from "@/content/site";
 import { createPageMetadata } from "@/lib/metadata";
 import { isRealSocialUrl } from "@/lib/social-links";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aptaflux.com";
+
 export const metadata: Metadata = createPageMetadata({
   absoluteTitle: true,
   title: site.brand,
@@ -19,7 +21,8 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: site.brand,
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://aptaflux.com",
+    url: siteUrl,
+    logo: new URL("/brand/logo-mark.svg", siteUrl).toString(),
     email: site.email,
     sameAs: site.socials
       .filter(({ href }) => isRealSocialUrl(href))

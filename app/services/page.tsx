@@ -12,15 +12,46 @@ import { createPageMetadata } from "@/lib/metadata";
 
 const inclusionIcons = [FileText, Eye, Smartphone, Gauge, KeyRound, Mail];
 
-export const metadata: Metadata = createPageMetadata({
-  title: `${servicesPage.header.titlePlain} ${servicesPage.header.titleHighlight}`,
-  description: servicesPage.header.subtext,
-  path: "/services",
-});
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aptaflux.com";
+
+export function generateMetadata(): Metadata {
+  return createPageMetadata({
+    title: servicesPage.header.metaTitle,
+    description: servicesPage.header.metaDescription,
+    path: "/services",
+    canonical: true,
+    siteName: site.brand,
+  });
+}
 
 export default function ServicesPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: new URL("/", siteUrl).toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: new URL("/services", siteUrl).toString(),
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+        type="application/ld+json"
+      />
       <header className="relative overflow-hidden border-b border-accent/25 bg-band/22 pb-16 pt-[calc(72px+40px)] text-center md:pb-24 md:pt-[calc(var(--navbar-bottom,72px)+48px)]">
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <PillEyebrow>{servicesPage.header.eyebrow}</PillEyebrow>

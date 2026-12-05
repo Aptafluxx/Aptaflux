@@ -6,6 +6,7 @@ import { homeContent } from "@/content/home";
 import { site } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { isRealSocialUrl } from "@/lib/social-links";
 
 const solutions = [
   { label: "Conversion Engine", slug: "conversion-engine" },
@@ -24,7 +25,7 @@ function scrollToTop() {
 
 export function Footer() {
   const { footer } = homeContent;
-  const socials = site.socials.filter(({ href }) => href.length > 0);
+  const socials = site.socials.filter(({ href }) => isRealSocialUrl(href));
   const companyLinks = site.navigation.filter(
     ({ href }) => href !== "/services" && href !== "/blog",
   );

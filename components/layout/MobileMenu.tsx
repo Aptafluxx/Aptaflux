@@ -15,6 +15,7 @@ import { IconBadge } from "@/components/ui/IconBadge";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { serviceNavigation } from "@/content/serviceNavigation";
 import { site } from "@/content/site";
+import { isRealSocialUrl } from "@/lib/social-links";
 
 type MobileMenuProps = {
   isOpen: boolean;
@@ -32,7 +33,7 @@ export function MobileMenu({
   const previousPathname = useRef(pathname);
   const shouldReduceMotion = useReducedMotion();
   const [isServicesExpanded, setIsServicesExpanded] = useState(false);
-  const socialLinks = site.socials.filter((social) => social.href);
+  const socialLinks = site.socials.filter(({ href }) => isRealSocialUrl(href));
 
   useEffect(() => {
     if (!isOpen) return;

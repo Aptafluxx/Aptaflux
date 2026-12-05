@@ -6,13 +6,11 @@ import { Card } from "@/components/ui/Card";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { site } from "@/content/site";
+import { isRealSocialUrl } from "@/lib/social-links";
 
 export function ContactInformation() {
   const { contact } = site;
-  const socials = site.socials.filter(
-    ({ href, label }) =>
-      href.length > 0 && (label === "LinkedIn" || label === "Instagram"),
-  );
+  const socials = site.socials.filter(({ href }) => isRealSocialUrl(href));
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
 
@@ -65,30 +63,39 @@ export function ContactInformation() {
           </div>
         </div>
 
-        <div className="my-5 border-t border-accent/25" />
+        {socials.length > 0 ? (
+          <>
+            <div className="my-5 border-t border-accent/25" />
 
-        <div className="flex items-center gap-4">
-          <IconBadge icon={UsersRound} />
-          <div className="min-w-0">
-            <h2 className="text-small font-semibold">{contact.socialHeading}</h2>
-            <nav aria-label={site.socialNavigation} className="mt-3 flex gap-2">
-              {socials.map((social) => (
-                <a
-                  aria-label={social.label}
-                  className="inline-flex size-11 items-center justify-center rounded-full border border-fg/20 text-fg transition-colors hover:border-accent hover:text-accent"
-                  href={social.href}
-                  key={social.label}
-                  rel="noreferrer"
-                  target="_blank"
+            <div className="flex items-center gap-4">
+              <IconBadge icon={UsersRound} />
+              <div className="min-w-0">
+                <h2 className="text-small font-semibold">
+                  {contact.socialHeading}
+                </h2>
+                <nav
+                  aria-label={site.socialNavigation}
+                  className="mt-3 flex gap-2"
                 >
-                  <SocialIcon label={social.label} />
-                </a>
-              ))}
-            </nav>
-          </div>
-        </div>
+                  {socials.map((social) => (
+                    <a
+                      aria-label={social.label}
+                      className="inline-flex size-11 items-center justify-center rounded-full border border-fg/20 text-fg transition-colors hover:border-accent hover:text-accent"
+                      href={social.href}
+                      key={social.label}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <SocialIcon label={social.label} />
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            </div>
 
-        <div className="my-5 border-t border-accent/25" />
+            <div className="my-5 border-t border-accent/25" />
+          </>
+        ) : null}
 
         <div className="flex items-center gap-4">
           <IconBadge icon={Clock} />

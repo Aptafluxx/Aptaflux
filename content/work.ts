@@ -1,3 +1,5 @@
+import { site } from "@/content/site";
+
 export type WorkArtKey = "EmberFig" | "ProjectCover";
 export type ProjectSlug =
   | "ember-fig"
@@ -54,7 +56,7 @@ export const workPageContent = {
     eyebrow: "LET'S BUILD SOMETHING",
     title: "Ready to make your business work smarter?",
     text: "Let's talk about what you want to build.",
-    buttonLabel: "Start a conversation",
+    buttonLabel: site.callToAction,
     href: "/contact",
   },
   ariaLabels: {
@@ -99,7 +101,7 @@ export const workPageContent = {
   closing: {
     title: "Ready to make your business work smarter?",
     text: "Tell us what you want to build and we'll show you the best way to get there.",
-    primaryLabel: "Start a conversation",
+    primaryLabel: site.callToAction,
     secondaryLabel: "Explore services",
     secondaryHref: "/services",
   },

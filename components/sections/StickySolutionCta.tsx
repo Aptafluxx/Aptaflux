@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { site } from "@/content/site";
 
 export function StickySolutionCta() {
   const [isVisible, setIsVisible] = useState(false);
@@ -49,7 +50,7 @@ export function StickySolutionCta() {
         className="w-full !rounded-full"
         href="/contact"
       >
-        Book a discovery call
+        {site.callToAction}
       </Button>
     </div>
   );

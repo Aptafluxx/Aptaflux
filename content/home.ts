@@ -1,3 +1,5 @@
+import { site } from "@/content/site";
+
 export const homeContent = {
   positioning: {
     tagline: "Digital solutions. Measurable business progress.",
@@ -11,7 +13,7 @@ export const homeContent = {
     title: "We turn business challenges into digital opportunities.",
     intro:
       "From high-converting websites to mobile apps and connected business systems, we build solutions that help your business attract customers, work smarter and grow confidently.",
-    primaryAction: "Book a discovery call",
+    primaryAction: site.callToAction,
     secondaryAction: "Explore our solutions",
     capabilities: [
       "Web development",
@@ -132,7 +134,7 @@ export const homeContent = {
     title: "Ready to make your business work smarter?",
     intro:
       "Tell us what you want to build and we'll show you the best way to get there.",
-    action: "Start a project",
+    action: site.callToAction,
     secondaryAction: "Explore services",
   },
   footer: {

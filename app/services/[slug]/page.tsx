@@ -29,6 +29,7 @@ import { Card } from "@/components/ui/Card";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { Section } from "@/components/ui/Section";
 import { servicesContent, servicesPage } from "@/content/services";
+import { site } from "@/content/site";
 import { serviceNavigation } from "@/content/serviceNavigation";
 import { work } from "@/content/work";
 import { createPageMetadata } from "@/lib/metadata";
@@ -157,7 +158,7 @@ export default async function ServicePage(props: ServicePageProps) {
           </p>
           <div className="mt-6 flex flex-col gap-3 md:flex-row">
             <Button className="w-full !rounded-full md:w-auto" href="/contact">
-              Book a discovery call
+              {site.callToAction}
             </Button>
             <Button
               className="w-full !rounded-full md:w-auto"
@@ -333,7 +334,7 @@ export default async function ServicePage(props: ServicePageProps) {
               className="w-full !rounded-full md:w-auto"
               href="/contact"
             >
-              Book a discovery call
+              {site.callToAction}
             </Button>
             <Link
               className="inline-flex min-h-11 items-center font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-offset-4 md:px-4"

@@ -1,4 +1,5 @@
 import { homeContent } from "@/content/home";
+import { replyTimeText } from "@/content/site";
 
 export const servicesPage = {
   header: {
@@ -10,7 +11,7 @@ export const servicesPage = {
   },
 
   solutionsIntro: {
-    eyebrow: "What we Do",
+    eyebrow: "What we do",
     title: "Start with the problem you need solved",
   },
 
@@ -310,7 +311,7 @@ export const servicesPage = {
       { title: "Tested on real devices", text: "Responsive layouts and apps checked on phones and desktops before launch." },
       { title: "Search and speed basics", text: "Clean structure, metadata and fast loading built in from the start." },
       { title: "You own the work", text: "Code, accounts and content are handed over to you, with notes so another developer can pick it up." },
-      { title: "Clear communication", text: "We reply by email within one working day." },
+      { title: "Clear communication", text: replyTimeText },
     ],
   },
 

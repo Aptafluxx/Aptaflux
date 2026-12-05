@@ -61,7 +61,7 @@ export function Footer() {
               className="mt-6 inline-flex h-12 items-center justify-center gap-3 rounded-full bg-band-button-bg px-6 text-[15px] font-semibold text-band-button-fg transition-colors hover:bg-brand-hover"
               href="/contact"
             >
-              Start a project
+              {site.callToAction}
               <ArrowRight aria-hidden="true" size={18} />
             </Link>
             {socials.length > 0 ? (

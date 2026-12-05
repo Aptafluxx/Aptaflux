@@ -1,3 +1,5 @@
+export const replyTimeText = "We reply within one business day.";
+
 export const site = {
   brand: "Aptaflux",
   description:
@@ -20,7 +22,7 @@ export const site = {
     { href: "/blog", label: "Blog" },
     { href: "/contact", label: "Contact" },
   ],
-  callToAction: "Book a call",
+  callToAction: "Start a project",
   openMenu: "Menu",
   closeMenu: "Close",
   mobileNavigation: "Mobile navigation",
@@ -60,7 +62,7 @@ export const site = {
     copyEmailError: "Unable to copy email address.",
     socialHeading: "Follow us",
     replyHeading: "Reply",
-    replyText: "We reply by email within one working day.",
+    replyText: replyTimeText,
     informationLabel: "Contact information",
     formLabel: "Project inquiry form",
     formTitle: "Start a conversation",
@@ -68,7 +70,7 @@ export const site = {
     requiredMark: "*",
     detailsMaxLength: 5000,
     detailsCounterLabel: "Project details character count",
-    trustText: "We reply by email within one working day.",
+    trustText: replyTimeText,
     successTitle: "Message sent",
     successText: "Thanks, we'll reply by email.",
     sendAnother: "Send another message",

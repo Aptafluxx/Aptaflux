@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ActiveTableOfContents } from "@/components/blog/ActiveTableOfContents";
+import { PostMeta } from "@/components/blog/PostMeta";
+import { PostRow } from "@/components/blog/PostRow";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import {
   getPost,
   getRelated,
   posts,
-  readingTime,
   type BlogBlock,
 } from "@/content/blog";
 import { servicesContent } from "@/content/services";
+import { serviceNavigation } from "@/content/serviceNavigation";
 import { createPageMetadata } from "@/lib/metadata";
 
 type BlogPostPageProps = {
@@ -23,11 +25,6 @@ type BlogPostPageProps = {
 const siteUrl = new URL(
   process.env.NEXT_PUBLIC_SITE_URL || "https://aptaflux.com",
 );
-const dateFormatter = new Intl.DateTimeFormat("en", {
-  dateStyle: "long",
-  timeZone: "UTC",
-});
-
 function getPostUrl(slug: string) {
   return new URL(`/blog/${slug}`, siteUrl).toString();
 }
@@ -52,7 +49,7 @@ function renderBlock(block: BlogBlock, index: number, headingId?: string) {
     case "h2":
       return (
         <h2
-          className="pt-6 font-body text-h2 font-bold tracking-[-0.02em] text-highlight"
+          className="mt-14 mb-4 font-body text-[24px] font-bold leading-[1.2] tracking-[-0.02em] text-fg [&+h3]:mt-0 md:text-[28px]"
           id={headingId}
           key={`${block.type}-${index}`}
         >
@@ -62,7 +59,7 @@ function renderBlock(block: BlogBlock, index: number, headingId?: string) {
     case "h3":
       return (
         <h3
-          className="pt-4 font-body text-h3 font-bold tracking-[-0.02em]"
+          className="mt-8 mb-2 font-body text-[20px] font-semibold leading-[1.3] tracking-[-0.02em] [&+h3]:mt-0"
           key={`${block.type}-${index}`}
         >
           {block.text}
@@ -71,7 +68,7 @@ function renderBlock(block: BlogBlock, index: number, headingId?: string) {
     case "p":
       return (
         <p
-          className="text-body leading-relaxed text-fg"
+          className="mb-5 text-[17px] leading-[1.75] text-fg"
           key={`${block.type}-${index}`}
         >
           {block.text}
@@ -80,7 +77,7 @@ function renderBlock(block: BlogBlock, index: number, headingId?: string) {
     case "quote":
       return (
         <blockquote
-          className="border-l-2 border-brand bg-bg-alt px-5 py-4 text-body leading-relaxed text-muted"
+          className="my-6 border-l-[3px] border-brand bg-bg-alt px-5 py-4 text-[17px] leading-[1.75] text-muted [[data-theme=dark]_&]:border-accent not-italic"
           key={`${block.type}-${index}`}
         >
           {block.text}
@@ -89,7 +86,7 @@ function renderBlock(block: BlogBlock, index: number, headingId?: string) {
     case "ul":
     case "ol": {
       const items = block.items.map((item) => <li key={item}>{item}</li>);
-      const className = `space-y-2 pl-6 text-body leading-relaxed text-fg marker:text-brand ${
+      const className = `mb-5 space-y-2 pl-6 text-[17px] leading-[1.75] text-fg marker:text-brand ${
         block.type === "ul" ? "list-disc" : "list-decimal"
       }`;
 
@@ -106,13 +103,13 @@ function renderBlock(block: BlogBlock, index: number, headingId?: string) {
     case "callout":
       return (
         <aside
-          className="rounded-lg border border-line bg-bg-raised p-5 sm:p-6"
+          className="my-6 rounded-lg border border-line border-l-[3px] border-l-brand bg-bg-raised p-5 sm:p-6 [[data-theme=dark]_&]:border-l-accent"
           key={`${block.type}-${index}`}
         >
           <h3 className="font-body text-h3 font-bold tracking-[-0.02em]">
             {block.title}
           </h3>
-          <p className="mt-2 text-body leading-relaxed text-muted">
+          <p className="mt-2 text-[17px] leading-[1.75] text-muted">
             {block.text}
           </p>
         </aside>
@@ -184,6 +181,13 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
   if (!solution) {
     throw new Error(`Missing service for blog post "${post.slug}".`);
   }
+  const solutionNavigation = serviceNavigation.find(
+    (item) => item.href === `/services/${post.solution}`,
+  );
+
+  if (!solutionNavigation) {
+    throw new Error(`Missing service navigation for "${post.solution}".`);
+  }
 
   const relatedPosts = getRelated(post.slug, 2);
   const headings = post.blocks.flatMap((block, index) =>
@@ -237,38 +241,30 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
 
   return (
     <>
-      <PageHeader
-        animateContent={false}
-        breadcrumb={
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 text-small text-muted">
-              <li>
-                <Link className="transition-colors hover:text-fg" href="/blog">
-                  Blog
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-fg">
-                {post.title}
-              </li>
-            </ol>
-          </nav>
-        }
-        intro={
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <time dateTime={post.date}>
-              {dateFormatter.format(new Date(post.date))}
-            </time>
-            <span>{readingTime(post)} min read</span>
-            <span className="rounded-full border border-line bg-bg-raised px-3 py-1 text-small text-fg">
-              {post.category}
-            </span>
-          </div>
-        }
-        showRule={false}
-        title={post.title}
-        titleClassName="max-w-[24ch]"
-      />
+      <div className="[&>section]:!pb-12 md:[&>section]:!pb-12">
+        <PageHeader
+          animateContent={false}
+          breadcrumb={
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-2 text-small text-muted">
+                <li>
+                  <Link className="transition-colors hover:text-fg" href="/blog">
+                    Blog
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-fg">
+                  {post.title}
+                </li>
+              </ol>
+            </nav>
+          }
+          intro={<PostMeta post={post} showAuthor />}
+          showRule={false}
+          title={post.title}
+          titleClassName="max-w-[24ch] text-balance"
+        />
+      </div>
 
       <script
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
@@ -282,9 +278,9 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
       />
 
       <Section aria-label="Article" tone="base">
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,65ch)_16rem] lg:justify-center">
-          <article className="w-full max-w-prose">
-            <div className="space-y-6">
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,66ch)_16rem] lg:gap-16">
+          <article className="w-full max-w-[66ch]">
+            <div>
               {post.blocks.map((block, index) =>
                 renderBlock(
                   block,
@@ -296,80 +292,44 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
           </article>
           {headings.length > 0 ? (
             <aside className="hidden self-start lg:sticky lg:top-28 lg:block">
-              <nav aria-label="On this page">
-                <h2 className="text-small font-semibold text-muted">
-                  On this page
-                </h2>
-                <ul className="mt-4 space-y-3 border-l border-line pl-4">
-                  {headings.map((heading) => (
-                    <li key={heading.id}>
-                      <a
-                        className="text-small leading-relaxed text-muted transition-colors hover:text-brand"
-                        href={`#${heading.id}`}
-                      >
-                        {heading.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+              <ActiveTableOfContents items={headings} />
             </aside>
           ) : null}
         </div>
-      </Section>
 
-      <Section aria-label="Related solution" tone="alt">
-        <Link
-          className="group block rounded-lg focus-visible:outline-offset-4"
-          href={`/services/${post.solution}`}
-        >
-          <Card className="flex items-center justify-between gap-6 p-6 transition-colors group-hover:border-brand sm:p-8">
-            <div>
-              <p className="text-small font-semibold text-muted">
-                Explore this solution
-              </p>
-              <h2 className="mt-2 font-body text-h2 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
-                {solution.name}
-              </h2>
-            </div>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="shrink-0 text-brand transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-              size={24}
-            />
-          </Card>
-        </Link>
+        <div className="mx-auto mt-16 grid max-w-5xl gap-6 rounded-[24px] bg-bg-alt p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+          <div>
+            <h2 className="font-body text-[28px] font-bold tracking-[-0.02em]">
+              {solution.name}
+            </h2>
+            <p className="mt-2 text-body leading-relaxed text-muted">
+              {solutionNavigation.tagline}
+            </p>
+            <p className="mt-4 text-body leading-relaxed text-fg">
+              See what&apos;s included, how we start and what you get.
+            </p>
+          </div>
+          <Button
+            className="w-full !rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:w-auto"
+            href={`/services/${post.solution}`}
+          >
+            See {solution.name}
+          </Button>
+        </div>
       </Section>
 
       {relatedPosts.length > 0 ? (
-        <Section aria-label="Related posts" tone="base">
-          <h2 className="mb-6 font-body text-h2 font-bold tracking-[-0.02em]">
-            Related posts
+        <Section aria-label="Keep reading" tone="alt">
+          <h2 className="mb-4 font-body text-[28px] font-bold tracking-[-0.02em]">
+            Keep reading
           </h2>
           <ul>
             {relatedPosts.map((related) => (
               <li
-                className="border-t border-line last:border-b"
+                className="last:border-b last:border-line"
                 key={related.slug}
               >
-                <Link
-                  className="group flex items-center justify-between gap-5 py-5"
-                  href={`/blog/${related.slug}`}
-                >
-                  <span>
-                    <span className="block font-body text-h3 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
-                      {related.title}
-                    </span>
-                    <span className="mt-2 block text-body leading-relaxed text-muted">
-                      {related.description}
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="shrink-0 text-brand transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                    size={22}
-                  />
-                </Link>
+                <PostRow post={related} />
               </li>
             ))}
           </ul>

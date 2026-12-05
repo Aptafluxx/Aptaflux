@@ -1,13 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import {
-  readingTime,
-  type BlogCategory,
-  type BlogPost,
-} from "@/content/blog";
+import { PostRow } from "@/components/blog/PostRow";
+import type { BlogCategory, BlogPost } from "@/content/blog";
 
 type BlogPostListProps = {
   posts: readonly BlogPost[];
@@ -20,11 +15,6 @@ const categories: ("All" | BlogCategory)[] = [
   "Apps",
   "Process",
 ];
-
-const dateFormatter = new Intl.DateTimeFormat("en", {
-  dateStyle: "long",
-  timeZone: "UTC",
-});
 
 export function BlogPostList({
   posts,
@@ -52,7 +42,7 @@ export function BlogPostList({
           {categories.map((category) => (
             <button
               aria-pressed={selectedCategory === category}
-              className={`rounded-full border px-4 py-2 text-small font-semibold transition-colors ${
+              className={`rounded-full border px-4 py-2 text-small font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${
                 selectedCategory === category
                   ? "border-brand bg-brand text-brand-fg"
                   : "border-line bg-bg-raised text-muted hover:bg-bg-alt hover:text-fg"
@@ -70,32 +60,8 @@ export function BlogPostList({
       {filteredPosts.length > 0 ? (
         <ul>
           {filteredPosts.map((post) => (
-            <li className="border-t border-line last:border-b" key={post.slug}>
-              <Link
-                className="group grid gap-4 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
-                href={`/blog/${post.slug}`}
-              >
-                <div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-muted">
-                    <span className="font-semibold text-brand">
-                      {post.category}
-                    </span>
-                    <span>{dateFormatter.format(new Date(post.date))}</span>
-                    <span>{readingTime(post)} min read</span>
-                  </div>
-                  <h3 className="mt-2 font-body text-h3 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2 max-w-[70ch] text-body leading-relaxed text-muted">
-                    {post.description}
-                  </p>
-                </div>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="text-brand transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                  size={22}
-                />
-              </Link>
+            <li className="last:border-b last:border-line" key={post.slug}>
+              <PostRow post={post} />
             </li>
           ))}
         </ul>

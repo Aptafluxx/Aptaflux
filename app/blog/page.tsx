@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { BlogArrowCircle } from "@/components/blog/BlogArrowCircle";
 import { BlogPostList } from "@/components/blog/BlogPostList";
+import { PostMeta } from "@/components/blog/PostMeta";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
-import { posts, readingTime } from "@/content/blog";
+import { posts } from "@/content/blog";
 import { createPageMetadata } from "@/lib/metadata";
 
-const dateFormatter = new Intl.DateTimeFormat("en", {
-  dateStyle: "long",
-  timeZone: "UTC",
-});
 const blogUrl = new URL(
   "/blog",
   process.env.NEXT_PUBLIC_SITE_URL || "https://aptaflux.com",
@@ -40,56 +37,46 @@ export default function BlogPage() {
         accent="websites and apps"
         accentUpright
         animateContent={false}
-        intro="Plain-language guides on websites, apps and how we work, for business owners planning a project."
+        intro={
+          <p className="max-w-[46ch] text-balance">
+            Plain-language guides on websites, apps and how we work, for
+            business owners planning a project.
+          </p>
+        }
         showRule={false}
         title="Notes on building websites and apps that work for business"
-        titleClassName="max-w-[26ch]"
+        titleClassName="max-w-[26ch] text-balance"
       />
 
       {featuredPost ? (
         <>
           <Section aria-label="Featured post" className="!pt-0" tone="base">
-            <p className="mb-4 text-small font-semibold text-brand">
-              Featured post
-            </p>
             <Link
-              className="group block rounded-lg focus-visible:outline-offset-4"
+              className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               href={`/blog/${featuredPost.slug}`}
             >
-              <Card className="p-6 transition-colors group-hover:border-brand sm:p-8">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-muted">
-                  <span className="font-semibold text-brand">
-                    {featuredPost.category}
-                  </span>
-                  <span>
-                    {dateFormatter.format(new Date(featuredPost.date))}
-                  </span>
-                  <span>{readingTime(featuredPost)} min read</span>
-                </div>
-                <h2 className="mt-4 font-body text-h2 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
+              <Card className="border p-8 transition-colors duration-150 group-hover:border-brand [[data-theme=dark]_.group:hover_&]:border-accent group-focus-visible:border-brand [[data-theme=dark]_.group:focus-visible_&]:border-accent motion-reduce:transition-none md:p-10">
+                <PostMeta post={featuredPost} />
+                <h2 className="mt-5 max-w-[60ch] font-body text-[clamp(2rem,4vw,2.5rem)] font-bold leading-tight tracking-[-0.02em] text-fg transition-colors group-hover:text-brand [[data-theme=dark]_.group:hover_&]:text-accent group-focus-visible:text-brand [[data-theme=dark]_.group:focus-visible_&]:text-accent motion-reduce:transition-none">
                   {featuredPost.title}
                 </h2>
-                <p className="mt-3 max-w-[70ch] text-body leading-relaxed text-muted">
+                <p className="mt-3 max-w-[60ch] text-body leading-relaxed text-muted">
                   {featuredPost.description}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-2 font-semibold text-brand">
-                  Read post
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                    size={18}
-                  />
+                <span className="mt-6 inline-flex items-center gap-3 font-semibold text-brand">
+                  <span>Read post</span>
+                  <BlogArrowCircle />
                 </span>
               </Card>
             </Link>
           </Section>
 
           {otherPosts.length > 0 ? (
-            <Section aria-label="All posts" tone="alt">
-              <BlogPostList
-                posts={otherPosts}
-                showCategoryFilter={posts.length >= 6}
-              />
+            <Section aria-label="More articles" tone="alt">
+              <h2 className="mb-4 font-body text-[28px] font-bold tracking-[-0.02em]">
+                More articles
+              </h2>
+              <BlogPostList posts={otherPosts} showCategoryFilter={posts.length >= 6} />
             </Section>
           ) : null}
         </>

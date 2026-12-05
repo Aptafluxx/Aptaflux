@@ -26,7 +26,7 @@ const allPosts: BlogPost[] = [
     category: "Websites",
     date: "2026-12-05",
     solution: "conversion-engine",
-    draft: true,
+    draft: false,
     blocks: [
       {
         type: "p",
@@ -114,7 +114,7 @@ const allPosts: BlogPost[] = [
     category: "Apps",
     date: "2026-12-04",
     solution: "digital-platforms",
-    draft: true,
+    draft: false,
     blocks: [
       {
         type: "p",
@@ -198,7 +198,7 @@ const allPosts: BlogPost[] = [
     category: "Process",
     date: "2026-12-03",
     solution: "conversion-engine",
-    draft: true,
+    draft: false,
     blocks: [
       {
         type: "p",
@@ -280,7 +280,7 @@ const allPosts: BlogPost[] = [
 ];
 
 export const posts = allPosts
-  .filter((post) => post.draft)
+  .filter((post) => !post.draft)
   .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
 export function getPost(slug: string) {

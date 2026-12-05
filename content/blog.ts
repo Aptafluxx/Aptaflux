@@ -277,6 +277,352 @@ const allPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "do-i-need-a-website-if-i-have-instagram",
+    title: "Do you still need a website if your business is on Instagram?",
+    description:
+      "Social media is a good start, but a website gives you something you own. Here is what each one does for a business, and when a simple site is enough.",
+    category: "Websites",
+    date: "2026-12-02",
+    solution: "conversion-engine",
+    draft: false,
+    blocks: [
+      {
+        type: "p",
+        text: "Many small businesses start on Instagram or Facebook, and for good reason: it is free, quick and full of people. So when someone suggests a website, the fair question is whether you really need one. The short answer is that social media and a website do different jobs, and the strongest setup uses both.",
+      },
+      { type: "h2", text: "What social media does well" },
+      {
+        type: "p",
+        text: "Social platforms are the easiest place to start. You can post in minutes, show your day-to-day work, answer questions and stay in front of people who already follow you. For many businesses, this is where customers first notice them.",
+      },
+      { type: "h2", text: "Where social media falls short" },
+      {
+        type: "ul",
+        items: [
+          "You don’t own the audience. The platform decides who sees your posts, and it can change its rules or limit your account at any time.",
+          "It is harder to find. Someone searching for a service in your area will often land on a website before a social profile.",
+          "Information gets buried. Prices, opening hours, the address and how to book end up scattered across old posts and comments.",
+          "Booking and inquiries are clumsy. Direct messages are easy to miss and hard to organise.",
+          "It can be a weaker first impression for careful buyers, who often want a proper place to check details before they get in touch.",
+        ],
+      },
+      { type: "h2", text: "What a website gives you" },
+      {
+        type: "p",
+        text: "A website is a place that belongs to you. It has one address that doesn’t change, shows your services and contact details clearly, and can take inquiries or bookings straight into your inbox. It is also the one place where you decide what visitors see first.",
+      },
+      { type: "h2", text: "You don’t need a big website" },
+      {
+        type: "p",
+        text: "Many businesses only need one well-built page to begin with: who you are, what you offer, where you are, and how to contact or book you. You can add pages later as the business grows. Starting small is better than waiting until everything is perfect.",
+      },
+      {
+        type: "callout",
+        title: "Use both, and connect them",
+        text: "Let social media attract attention and show your work. Let the website be the home base that everything points to, and link each one to the other.",
+      },
+      { type: "h2", text: "What to put on a first website" },
+      {
+        type: "ul",
+        items: [
+          "One clear sentence on what you do and who it is for.",
+          "Your main services, in plain words.",
+          "Where you are and when you are open, if that applies.",
+          "Real photos of your work, not generic ones.",
+          "A simple way to get in touch or book.",
+          "Links to your social profiles.",
+          "A short list of answers to the questions customers ask most.",
+        ],
+      },
+      { type: "h2", text: "Where to go from here" },
+      {
+        type: "p",
+        text: "If you are not sure what your first website should include, tell us what you sell and how customers find you today, and we will suggest a starting point. Our Conversion Engine solution is built around turning visitors into inquiries and bookings.",
+      },
+    ],
+  },
+  {
+    slug: "flutter-or-native-for-your-first-app",
+    title: "Flutter or native: which should you choose for your first app?",
+    description:
+      "Cross-platform or native? A plain-language comparison of Flutter and native iOS and Android apps, and how to choose for a first business app.",
+    category: "Apps",
+    date: "2026-12-01",
+    solution: "digital-platforms",
+    draft: false,
+    blocks: [
+      {
+        type: "p",
+        text: "If you are planning a mobile app, someone will soon ask whether you want it “native” or “cross-platform”. The words sound technical, but the decision is practical: it affects how much you build, how fast you can launch and how easy the app is to maintain.",
+      },
+      { type: "h2", text: "What the words mean" },
+      {
+        type: "p",
+        text: "A native app is written separately for each platform: one version for iPhone and iPad, another for Android. A cross-platform app is built once and runs on both. Flutter is a popular cross-platform framework from Google, and it is what we use for our mobile projects.",
+      },
+      { type: "h2", text: "When Flutter is a good fit" },
+      {
+        type: "ul",
+        items: [
+          "You want your app on both iPhone and Android.",
+          "You want to launch and learn from real users before investing more.",
+          "Your app is mostly screens, forms, lists, bookings, orders, accounts and notifications.",
+          "You would rather maintain one codebase than two.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Because the app is built once, new features and fixes reach both platforms together. That keeps the app consistent and makes later changes simpler to plan.",
+      },
+      { type: "h2", text: "When native is worth considering" },
+      {
+        type: "ul",
+        items: [
+          "Your app depends heavily on the newest features of one platform.",
+          "You need very specialised hardware or system-level access.",
+          "You are building something where the last bit of platform-specific polish is the whole point, such as a demanding game or a camera tool.",
+        ],
+      },
+      {
+        type: "p",
+        text: "For these cases, writing for one platform can give you more direct control. The cost is that supporting both platforms means building and maintaining two apps.",
+      },
+      { type: "h2", text: "What most business apps actually need" },
+      {
+        type: "p",
+        text: "Most first business apps are ordering, booking, customer account or internal tools. They need clear screens, reliable data and good notifications, not exotic hardware. For that kind of app, a cross-platform approach is usually a sensible default.",
+      },
+      {
+        type: "callout",
+        title: "Start from the user, not the tool",
+        text: "The framework is a means, not a goal. Decide what people must be able to do in the app first, then pick the approach that delivers it with the least complexity.",
+      },
+      { type: "h2", text: "A worked example: WristSync" },
+      {
+        type: "p",
+        text: "WristSync is one of our portfolio projects, built in Flutter. It is a companion app for a Bluetooth smartwatch, so it has to talk to a device over Bluetooth Low Energy. It is a portfolio project, not client work, and it shows that Flutter can handle device connections as well as ordinary screens.",
+      },
+      { type: "h2", text: "Questions to ask before you decide" },
+      {
+        type: "ul",
+        items: [
+          "Which platforms do your customers use, and do you need both from day one?",
+          "Does the app need anything beyond standard phone features?",
+          "Who will maintain the app after launch, and how often will it change?",
+          "Who owns the code and the App Store and Google Play accounts?",
+          "What happens when the platforms release new versions?",
+        ],
+      },
+      { type: "h2", text: "Where to go from here" },
+      {
+        type: "p",
+        text: "Publishing to the App Store and Google Play also involves developer accounts and review steps on both platforms. If you are weighing a first app, tell us what it needs to do and we will help you choose a starting approach. Our Digital Operations Platform solution covers apps and portals built around how your business runs.",
+      },
+    ],
+  },
+  {
+    slug: "wordpress-or-custom-website",
+    title: "WordPress or a custom-built website: how to choose",
+    description:
+      "WordPress and custom-coded websites both work well in the right situation. Here is how to decide based on your content, your team and your plans.",
+    category: "Websites",
+    date: "2026-11-30",
+    solution: "conversion-engine",
+    draft: false,
+    blocks: [
+      {
+        type: "p",
+        text: "“Should I use WordPress?” is one of the most common questions people ask before building a site. It is a fair question, because WordPress is widely used and well known. The honest answer is that it depends on what you need, and neither option is better for everyone.",
+      },
+      { type: "h2", text: "What each option is" },
+      {
+        type: "p",
+        text: "WordPress is a content management system. You install it, choose a theme, add plugins for features, and edit your pages through an admin area. A custom-built website is written in code for your specific needs, usually with a modern framework, and content is managed in whatever way is set up for you.",
+      },
+      { type: "h2", text: "When WordPress is a good choice" },
+      {
+        type: "ul",
+        items: [
+          "You publish a lot of content, such as articles, news or listings, and several people will edit it.",
+          "You want to start quickly using an existing theme.",
+          "The features you need are common ones that plugins already cover.",
+          "You have someone who is comfortable looking after updates.",
+        ],
+      },
+      { type: "h2", text: "When a custom build is a good choice" },
+      {
+        type: "ul",
+        items: [
+          "You want a specific design and behaviour that a theme would fight against.",
+          "You need features built around your own process, such as a custom booking flow or an account area.",
+          "You want to keep the site lean, with only the code it actually needs.",
+          "You would rather not manage a growing set of plugins.",
+        ],
+      },
+      { type: "h2", text: "The costs people forget" },
+      {
+        type: "p",
+        text: "With WordPress, the software, theme and plugins all need regular updates, and an out-of-date plugin is a common weak point. Someone has to own that routine. With a custom build, there are fewer moving parts to update, but changes to the design or features go through a developer, so the cost shows up there instead.",
+      },
+      {
+        type: "callout",
+        title: "Neither is better in general",
+        text: "A well-built WordPress site beats a rushed custom one, and the other way round. What matters is the fit between the tool, your content and the people who will look after the site.",
+      },
+      { type: "h2", text: "Questions that decide it" },
+      {
+        type: "ol",
+        items: [
+          "Who will edit the content, and how often?",
+          "Do you need anything a standard plugin can’t reasonably do?",
+          "Who will handle updates and backups after launch?",
+          "How important is it that the site is fast and tightly controlled?",
+          "Where do you expect the site to be in two years?",
+        ],
+      },
+      { type: "h2", text: "How we think about it" },
+      {
+        type: "p",
+        text: "We build custom-coded sites, so we are not neutral on this one. But the right answer for you is the one that fits your situation. If a content-heavy site run by a large team is what you need, say so when you contact us and we will tell you honestly whether a custom build makes sense. Our Conversion Engine solution is the one for sites built to bring in inquiries and bookings.",
+      },
+    ],
+  },
+  {
+    slug: "domain-hosting-and-dns-explained",
+    title: "Domain, hosting and DNS explained in plain language",
+    description:
+      "What a domain, hosting and DNS each do, how they fit together, and the one thing every business owner should check: who owns the domain.",
+    category: "Websites",
+    date: "2026-11-29",
+    solution: "conversion-engine",
+    draft: false,
+    blocks: [
+      {
+        type: "p",
+        text: "When you set up a website, three technical words come up almost immediately: domain, hosting and DNS. They are easy to mix up, and mixing them up can cost you control of your own website. Here is what each one means and how they fit together.",
+      },
+      { type: "h2", text: "The domain: your address" },
+      {
+        type: "p",
+        text: "A domain is the address people type to reach you, like yourbusiness.com. You don’t buy it forever. You register it through a company called a registrar, usually for a year at a time, and you renew it to keep it.",
+      },
+      { type: "h2", text: "Hosting: where the site lives" },
+      {
+        type: "p",
+        text: "Hosting is the service that stores your website’s files and delivers them to visitors. If the domain is the street address, hosting is the building. You can change your hosting without changing your domain, and the other way round.",
+      },
+      { type: "h2", text: "DNS: the directory that connects them" },
+      {
+        type: "p",
+        text: "DNS stands for Domain Name System. It is a directory that tells the internet which host to send a visitor to when they type your domain. It also holds the settings that direct your email. You usually only touch it when you connect a domain to a new host or set up business email.",
+      },
+      { type: "h2", text: "What about the padlock and https?" },
+      {
+        type: "p",
+        text: "The padlock in the browser means the connection is encrypted, which uses a certificate. Most modern hosts provide this automatically. Visitors expect it, and browsers warn people away from sites without it, so it is a basic requirement, not an extra.",
+      },
+      { type: "h2", text: "The one thing to check: who owns the domain" },
+      {
+        type: "p",
+        text: "The domain should be registered in your name, with your email address as the owner contact. If a designer or agency registers it in their own account and later disappears, getting it back can be slow and stressful. It is a simple thing to check at the start and a painful thing to fix later.",
+      },
+      {
+        type: "callout",
+        title: "Keep a list of your accounts",
+        text: "Write down where your domain is registered, where the site is hosted, and which email is on each account. Keep it somewhere safe, and make sure the logins are yours.",
+      },
+      { type: "h2", text: "A short checklist" },
+      {
+        type: "ul",
+        items: [
+          "Domain registered in your name, with your own contact email.",
+          "Auto-renew on, and a payment method that won’t expire unnoticed.",
+          "Hosting account in your name, or a clear written agreement about who owns it.",
+          "Business email set up on your domain, not a free address.",
+          "Logins stored safely, not just in one person’s head.",
+        ],
+      },
+      { type: "h2", text: "How we handle it" },
+      {
+        type: "p",
+        text: "We believe you should own your code and your accounts. When we build a site, we set things up so that the domain and hosting belong to you, and we explain each step as we go. Our Conversion Engine solution describes how a project starts, including what we need from you.",
+      },
+    ],
+  },
+  {
+    slug: "why-is-my-website-slow",
+    title: "Why is my website slow? Common causes and what to check",
+    description:
+      "A slow website loses visitors. Here are the most common causes, a free way to test your site, and what to fix first.",
+    category: "Websites",
+    date: "2026-11-28",
+    solution: "conversion-engine",
+    draft: false,
+    blocks: [
+      {
+        type: "p",
+        text: "If your website feels slow, visitors notice it too, and many won’t wait. Speed also shapes how professional the site feels. The good news is that slow sites usually have a small number of common causes, and many of them can be found with a free test.",
+      },
+      { type: "h2", text: "First, measure it" },
+      {
+        type: "p",
+        text: "Run your address through Google’s free PageSpeed Insights tool. It tests your page on a simulated phone and on desktop, and lists the specific things slowing it down. Test on your phone too, using mobile data rather than your office Wi-Fi, because that is how many of your visitors will see it.",
+      },
+      { type: "h2", text: "The most common causes" },
+      { type: "h3", text: "Images that are too large" },
+      {
+        type: "p",
+        text: "This is the most frequent cause. A photo straight from a camera or phone can be many times larger than it needs to be. Resizing images to the size they are shown at, and using a modern format such as WebP, often makes the biggest difference for the least work.",
+      },
+      { type: "h3", text: "Too many plugins or scripts" },
+      {
+        type: "p",
+        text: "Each plugin, tracking script, chat widget or font adds something the browser has to download and run. Over time, sites collect more than they need. Remove anything you no longer use, and question whether each remaining one is worth its weight.",
+      },
+      { type: "h3", text: "Slow or crowded hosting" },
+      {
+        type: "p",
+        text: "Very cheap hosting can mean your site shares limited resources with many others. If your pages respond slowly even when they are light, the host may be the bottleneck.",
+      },
+      { type: "h3", text: "No caching or content delivery" },
+      {
+        type: "p",
+        text: "Caching stores ready-made copies of pages so they don’t need to be rebuilt for every visitor. A content delivery network serves your files from locations closer to the visitor. Many hosts offer both, but they are not always switched on.",
+      },
+      { type: "h3", text: "Heavy design features" },
+      {
+        type: "p",
+        text: "Large background videos, sliders, animations and many different fonts all add weight. They are worth it only if they help your visitors do something.",
+      },
+      {
+        type: "callout",
+        title: "Fix the biggest thing first",
+        text: "PageSpeed Insights ranks what to fix. Start at the top of the list. One oversized image or script is often worth more than a dozen small tweaks.",
+      },
+      { type: "h2", text: "What speed will and won’t do" },
+      {
+        type: "p",
+        text: "A faster site is better for visitors, and search engines consider the experience a page provides as one signal among many. But speed alone won’t fix unclear content, and no one can honestly promise search rankings. Treat speed as part of doing the basics well.",
+      },
+      { type: "h2", text: "A quick checklist" },
+      {
+        type: "ol",
+        items: [
+          "Test your page in PageSpeed Insights.",
+          "Resize and compress your images.",
+          "Remove plugins and scripts you don’t use.",
+          "Check that caching is turned on.",
+          "Re-test and compare.",
+        ],
+      },
+      { type: "h2", text: "When to rebuild rather than patch" },
+      {
+        type: "p",
+        text: "Sometimes a site is slow because of how it was built, and patching only goes so far. If you have fixed the obvious problems and it is still slow, it may be time to talk about a rebuild. We treat speed and search basics as part of every build, and our Conversion Engine solution explains how we approach it.",
+      },
+    ],
+  },
 ];
 
 export const posts = allPosts

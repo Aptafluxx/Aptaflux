@@ -26,7 +26,7 @@ export function Footer() {
   const { footer } = homeContent;
   const socials = site.socials.filter(({ href }) => href.length > 0);
   const companyLinks = site.navigation.filter(
-    ({ href }) => href !== "/services",
+    ({ href }) => href !== "/services" && href !== "/blog",
   );
 
   return (

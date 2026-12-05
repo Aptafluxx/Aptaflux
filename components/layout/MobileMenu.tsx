@@ -112,7 +112,8 @@ export function MobileMenu({
   const isActive = (href: string) =>
     pathname === href ||
     (href === "/services" && pathname.startsWith("/services/")) ||
-    (href === "/portfolio" && pathname.startsWith("/portfolio/"));
+    (href === "/portfolio" && pathname.startsWith("/portfolio/")) ||
+    (href === "/blog" && pathname.startsWith("/blog/"));
 
   return (
     <>

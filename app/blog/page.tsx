@@ -5,9 +5,10 @@ import { BlogPostList } from "@/components/blog/BlogPostList";
 import { PostMeta } from "@/components/blog/PostMeta";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Card } from "@/components/ui/Card";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { CenteredPageHeader } from "@/components/ui/CenteredPageHeader";
 import { Section } from "@/components/ui/Section";
 import { posts } from "@/content/blog";
+import { workPageContent } from "@/content/work";
 import { createPageMetadata } from "@/lib/metadata";
 
 const blogUrl = new URL(
@@ -33,24 +34,16 @@ export default function BlogPage() {
 
   return (
     <>
-      <PageHeader
-        accent="websites and apps"
-        accentUpright
-        animateContent={false}
-        intro={
-          <p className="max-w-[46ch] text-balance">
-            Plain-language guides on websites, apps and how we work, for
-            business owners planning a project.
-          </p>
-        }
-        showRule={false}
-        title="Notes on building websites and apps that work for business"
-        titleClassName="max-w-[26ch] text-balance"
+      <CenteredPageHeader
+        badge="Our blog"
+        titleLineOne="Notes on building websites and apps"
+        titleLineTwo="that work for business"
+        introduction="Plain-language guides on websites, apps and how we work, for business owners planning a project."
       />
 
-      {featuredPost ? (
-        <>
-          <Section aria-label="Featured post" className="!pt-0" tone="base">
+      <Section aria-label="Blog posts" tone="alt">
+        {featuredPost ? (
+          <>
             <Link
               className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               href={`/blog/${featuredPost.slug}`}
@@ -69,28 +62,37 @@ export default function BlogPage() {
                 </span>
               </Card>
             </Link>
-          </Section>
 
-          {otherPosts.length > 0 ? (
-            <Section aria-label="More articles" tone="alt">
-              <h2 className="mb-4 font-body text-[28px] font-bold tracking-[-0.02em]">
-                More articles
-              </h2>
-              <BlogPostList posts={otherPosts} showCategoryFilter={posts.length >= 6} />
-            </Section>
-          ) : null}
-        </>
-      ) : (
-        <Section aria-label="Blog posts" tone="alt">
+            {otherPosts.length > 0 ? (
+              <div className="mt-12">
+                <h2 className="mb-4 font-body text-[28px] font-bold tracking-[-0.02em]">
+                  More articles
+                </h2>
+                <BlogPostList
+                  posts={otherPosts}
+                  showCategoryFilter={posts.length >= 6}
+                />
+              </div>
+            ) : null}
+          </>
+        ) : (
           <div className="rounded-lg border border-line bg-bg-raised p-6 sm:p-8">
             <p className="text-body leading-relaxed text-muted">
               No published posts yet.
             </p>
           </div>
-        </Section>
-      )}
+        )}
+      </Section>
 
-      <CtaBand />
+      <div className="home-page-panels">
+        <CtaBand
+          title={workPageContent.closing.title}
+          text={workPageContent.closing.text}
+          buttonLabel={workPageContent.closing.primaryLabel}
+          secondaryButtonLabel={workPageContent.closing.secondaryLabel}
+          secondaryHref={workPageContent.closing.secondaryHref}
+        />
+      </div>
     </>
   );
 }

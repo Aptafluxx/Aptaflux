@@ -16,6 +16,7 @@ import {
 } from "@/content/blog";
 import { servicesContent } from "@/content/services";
 import { serviceNavigation } from "@/content/serviceNavigation";
+import { workPageContent } from "@/content/work";
 import { createPageMetadata } from "@/lib/metadata";
 
 type BlogPostPageProps = {
@@ -336,7 +337,15 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
         </Section>
       ) : null}
 
-      <CtaBand />
+      <div className="home-page-panels">
+        <CtaBand
+          title={workPageContent.closing.title}
+          text={workPageContent.closing.text}
+          buttonLabel={workPageContent.closing.primaryLabel}
+          secondaryButtonLabel={workPageContent.closing.secondaryLabel}
+          secondaryHref={workPageContent.closing.secondaryHref}
+        />
+      </div>
     </>
   );
 }

@@ -312,7 +312,9 @@ export function Navbar() {
                   pathname === item.href ||
                   (item.href === "/services" &&
                     pathname.startsWith("/services/")) ||
-                  (item.href === "/portfolio" && pathname.startsWith("/portfolio/"));
+                  (item.href === "/portfolio" &&
+                    pathname.startsWith("/portfolio/")) ||
+                  (item.href === "/blog" && pathname.startsWith("/blog/"));
 
                 if (item.href === "/services") {
                   return (
@@ -327,7 +329,7 @@ export function Navbar() {
                     >
                       <Link
                         aria-current={isActive ? "page" : undefined}
-                        className="services-trigger-link"
+                        className="services-trigger-link min-[1024px]:max-[1280px]:!px-3"
                         href={item.href}
                         onClick={closeServices}
                         prefetch={false}
@@ -340,7 +342,7 @@ export function Navbar() {
                         aria-expanded={isServicesOpen}
                         aria-controls="services-menu"
                         aria-haspopup="menu"
-                        className="services-trigger-chevron"
+                        className="services-trigger-chevron min-[1024px]:max-[1280px]:!px-2"
                         onClick={() => {
                           if (isServicesOpen) {
                             closeServices();
@@ -369,7 +371,9 @@ export function Navbar() {
                   <Link
                     key={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`nav-link ${isActive ? "nav-link-active" : ""}`}
+                    className={`nav-link min-[1024px]:max-[1280px]:!px-3 ${
+                      isActive ? "nav-link-active" : ""
+                    }`}
                     href={item.href}
                     prefetch={false}
                   >

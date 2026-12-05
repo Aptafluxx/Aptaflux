@@ -425,7 +425,7 @@ export default async function ServicePage(props: ServicePageProps) {
 
       <div className="home-page-panels" id="solution-closing">
         <CtaBand
-          buttonLabel={servicesPage.closing.primary}
+          buttonLabel={site.callToAction}
           secondaryButtonLabel={servicesPage.closing.secondary}
           secondaryHref="/portfolio"
           stackActionsOnMobile

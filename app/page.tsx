@@ -5,6 +5,7 @@ import { HomeSections } from "@/components/sections/HomeSections";
 import { homeContent } from "@/content/home";
 import { site } from "@/content/site";
 import { createPageMetadata } from "@/lib/metadata";
+import { isRealSocialUrl } from "@/lib/social-links";
 
 export const metadata: Metadata = createPageMetadata({
   absoluteTitle: true,
@@ -21,7 +22,7 @@ export default function HomePage() {
     url: process.env.NEXT_PUBLIC_SITE_URL || "https://aptaflux.com",
     email: site.email,
     sameAs: site.socials
-      .filter(({ href }) => href.length > 0)
+      .filter(({ href }) => isRealSocialUrl(href))
       .map(({ href }) => href),
   };
 

@@ -7,6 +7,7 @@ import { IconBadge } from "@/components/ui/IconBadge";
 import { PillEyebrow } from "@/components/ui/PillEyebrow";
 import { Section } from "@/components/ui/Section";
 import { servicesPage } from "@/content/services";
+import { site } from "@/content/site";
 import { createPageMetadata } from "@/lib/metadata";
 
 const inclusionIcons = [FileText, Eye, Smartphone, Gauge, KeyRound, Mail];
@@ -178,7 +179,7 @@ export default function ServicesPage() {
 
       <div className="home-page-panels">
         <CtaBand
-          buttonLabel={servicesPage.closing.primary}
+          buttonLabel={site.callToAction}
           secondaryButtonLabel={servicesPage.closing.secondary}
           secondaryHref="/portfolio"
           stackActionsOnMobile

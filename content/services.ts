@@ -1,5 +1,5 @@
 import { homeContent } from "@/content/home";
-import { replyTimeText } from "@/content/site";
+import { replyTimeText, site } from "@/content/site";
 
 export const servicesPage = {
   header: {
@@ -382,7 +382,7 @@ export const servicesContent = {
   cta: {
     title: servicesPage.closing.title,
     text: servicesPage.closing.subtext,
-    buttonLabel: servicesPage.closing.primary,
+    buttonLabel: site.callToAction,
   },
   services: serviceDetails,
 };

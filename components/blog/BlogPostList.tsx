@@ -11,6 +11,7 @@ import {
 
 type BlogPostListProps = {
   posts: readonly BlogPost[];
+  showCategoryFilter: boolean;
 };
 
 const categories: ("All" | BlogCategory)[] = [
@@ -25,7 +26,10 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
-export function BlogPostList({ posts }: BlogPostListProps) {
+export function BlogPostList({
+  posts,
+  showCategoryFilter,
+}: BlogPostListProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<"All" | BlogCategory>("All");
   const filteredPosts =
@@ -39,27 +43,29 @@ export function BlogPostList({ posts }: BlogPostListProps) {
 
   return (
     <div>
-      <div
-        aria-label="Filter posts by category"
-        className="mb-6 flex flex-wrap gap-2"
-        role="group"
-      >
-        {categories.map((category) => (
-          <button
-            aria-pressed={selectedCategory === category}
-            className={`rounded-full border px-4 py-2 text-small font-semibold transition-colors ${
-              selectedCategory === category
-                ? "border-brand bg-brand text-brand-fg"
-                : "border-line bg-bg-raised text-muted hover:bg-bg-alt hover:text-fg"
-            }`}
-            key={category}
-            onClick={() => setSelectedCategory(category)}
-            type="button"
-          >
-            {category}
-          </button>
-        ))}
-      </div>
+      {showCategoryFilter ? (
+        <div
+          aria-label="Filter posts by category"
+          className="mb-6 flex flex-wrap gap-2"
+          role="group"
+        >
+          {categories.map((category) => (
+            <button
+              aria-pressed={selectedCategory === category}
+              className={`rounded-full border px-4 py-2 text-small font-semibold transition-colors ${
+                selectedCategory === category
+                  ? "border-brand bg-brand text-brand-fg"
+                  : "border-line bg-bg-raised text-muted hover:bg-bg-alt hover:text-fg"
+              }`}
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              type="button"
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {filteredPosts.length > 0 ? (
         <ul>

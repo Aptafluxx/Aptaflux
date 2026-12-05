@@ -37,9 +37,13 @@ export default function BlogPage() {
   return (
     <>
       <PageHeader
+        accent="websites and apps"
+        accentUpright
         animateContent={false}
+        intro="Plain-language guides on websites, apps and how we work, for business owners planning a project."
         showRule={false}
-        title="Blog"
+        title="Notes on building websites and apps that work for business"
+        titleClassName="max-w-[26ch]"
       />
 
       {featuredPost ? (
@@ -82,7 +86,10 @@ export default function BlogPage() {
 
           {otherPosts.length > 0 ? (
             <Section aria-label="All posts" tone="alt">
-              <BlogPostList posts={otherPosts} />
+              <BlogPostList
+                posts={otherPosts}
+                showCategoryFilter={posts.length >= 6}
+              />
             </Section>
           ) : null}
         </>

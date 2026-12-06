@@ -28,17 +28,17 @@ export function ContactInformation() {
 
   return (
     <>
-      <Card className="contact-information-card rounded-[20px] border-accent/30 border-t-4 border-t-accent p-5 hover:translate-y-0 hover:border-accent/30 sm:p-6">
+      <Card className="contact-information-card min-w-0 rounded-[20px] border-accent/30 border-t-4 border-t-accent p-5 hover:translate-y-0 hover:border-accent/30 sm:p-6">
         <div className="flex items-center gap-4">
           <IconBadge icon={Mail} />
           <div className="min-w-0 flex-1">
             <h2 className="text-small font-semibold">{contact.emailHeading}</h2>
-            <div className="mt-1 flex min-w-0 flex-nowrap items-center gap-x-3">
+            <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-3">
               <a
-                className="min-w-0 text-[17px] font-semibold leading-tight text-fg transition-colors hover:text-accent sm:text-[20px]"
+                className="min-w-0 flex-1 break-words text-[17px] font-semibold leading-tight text-fg transition-colors hover:text-accent sm:text-[20px]"
                 href={`mailto:${site.email}`}
               >
-                <span className="block truncate">{site.email}</span>
+                <span className="block break-words">{site.email}</span>
               </a>
               <button
                 aria-label={contact.copyEmail}

@@ -23,12 +23,12 @@ export default function ContactPage() {
         introduction={contact.introduction}
       />
       <Section aria-label={contact.informationLabel} tone="base">
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          <div className="order-2 space-y-8 lg:sticky lg:top-[calc(var(--navbar-bottom,72px)+24px)] lg:order-1 lg:col-span-5 lg:self-start">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-10 lg:grid-cols-12">
+          <div className="order-2 min-w-0 space-y-8 lg:sticky lg:top-[calc(var(--navbar-bottom,72px)+24px)] lg:order-1 lg:col-span-5 lg:self-start">
             <ContactInformation />
           </div>
 
-          <div className="order-1 lg:order-2 lg:col-span-7">
+          <div className="order-1 min-w-0 lg:order-2 lg:col-span-7">
             <Card className="contact-form-card rounded-[24px] border-accent/30 border-t-4 border-t-accent p-5 hover:translate-y-0 hover:border-accent/30 md:p-8">
               <h2 className="font-body text-[28px] font-extrabold leading-tight tracking-[-0.02em]">
                 {contact.formTitle}

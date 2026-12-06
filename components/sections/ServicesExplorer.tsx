@@ -102,7 +102,7 @@ export function ServicesExplorer() {
 
   return (
     <>
-      <div className="-mx-5 mb-6 overflow-x-auto snap-x snap-mandatory px-5 sm:mx-0 sm:flex sm:justify-start sm:overflow-visible sm:px-0">
+      <div className="-mx-5 mb-6 min-w-0 overflow-x-auto snap-x snap-mandatory px-5 sm:mx-0 sm:flex sm:justify-start sm:px-0 md:overflow-visible">
         <div
           aria-label={servicesPage.solutionsIntro.title}
           aria-orientation="horizontal"
@@ -113,7 +113,7 @@ export function ServicesExplorer() {
             <button
               aria-controls={`services-panel-${solutionHashes[index]}`}
               aria-selected={activeIndex === index}
-              className={`shrink-0 snap-center whitespace-nowrap rounded-full px-4 py-2.5 text-small font-semibold transition-colors motion-reduce:transition-none ${
+              className={`shrink-0 snap-center whitespace-nowrap rounded-full px-4 py-2.5 text-small font-semibold transition-colors motion-reduce:transition-none md:px-3 ${
                 activeIndex === index
                   ? "bg-brand text-brand-fg"
                   : "text-fg hover:bg-bg"

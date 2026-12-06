@@ -16,16 +16,22 @@ export function StickySolutionCta() {
     }
 
     const visibleSections = new Map<string, boolean>();
+    let closingHasEnteredViewport = false;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           visibleSections.set(entry.target.id, entry.isIntersecting);
+          if (
+            entry.target.id === "solution-closing" &&
+            entry.isIntersecting &&
+            entry.intersectionRatio > 0
+          ) {
+            closingHasEnteredViewport = true;
+          }
         });
 
         const heroIsVisible = visibleSections.get("solution-hero") ?? true;
-        const closingIsVisible =
-          visibleSections.get("solution-closing") ?? false;
-        setIsVisible(!heroIsVisible && !closingIsVisible);
+        setIsVisible(!heroIsVisible && !closingHasEnteredViewport);
       },
       { threshold: 0 },
     );

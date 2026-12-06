@@ -194,7 +194,7 @@ export const work: WorkProject[] = [
     stack: ["Flutter", "GetX", "Firebase Auth", "Cloud Firestore"],
     summary: "A restaurant app for ordering food and booking tables.",
     challenge: "Restaurant guests want to browse the menu, order, and reserve a table without calling or queuing.",
-    approach: "Email sign-in, onboarding and profiles, categories, recommendations and search, a cart with quantities, checkout with multiple payment options, order history and confirmation, and table browsing and booking. Local preferences and cached images keep it fast.",
+    approach: "Email sign-in, onboarding and profiles, categories, recommendations and search, a cart with quantities, checkout with multiple payment options, order history and confirmation, and table browsing and booking. On-device preferences and cached images keep it fast.",
     results: ["A full ordering and table-booking journey for Android and iOS from one codebase, set up for signed Android release builds.", "A portfolio project. Ordering and table booking work end to end; payment is simulated because no payment gateway is connected."],
     story: {
       challenge: {

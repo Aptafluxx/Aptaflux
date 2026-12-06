@@ -872,12 +872,6 @@ section[data-tone="brand"] {
   border-top: 1px solid rgba(245, 241, 232, 0.1);
 }
 
-@media (max-width: 767px) {
-  body:has(.solution-sticky-cta) .site-footer {
-    padding-bottom: calc(4.625rem + env(safe-area-inset-bottom));
-  }
-}
-
 .home-page-panels {
   display: flex;
   flex-direction: column;

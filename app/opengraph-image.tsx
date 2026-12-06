@@ -1,56 +1,110 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { site } from "@/content/site";
 
-export const alt = "Aptaflux";
+export const alt =
+  "Aptaflux: websites, business automation and custom apps";
 export const size = {
   width: 1200,
   height: 630,
 };
 export const contentType = "image/png";
 
+const plusJakartaSansBold = await readFile(
+  join(process.cwd(), "app/fonts-og/PlusJakartaSans-Bold.ttf"),
+);
+const plusJakartaSansMedium = await readFile(
+  join(process.cwd(), "app/fonts-og/PlusJakartaSans-Medium.ttf"),
+);
+
+const siteUrl = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL || "https://aptaflux.com",
+);
+
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
       <div
         style={{
-          alignItems: "center",
-          backgroundColor: "#F5F1E8",
-          color: "#0A0A0A",
+          alignItems: "flex-start",
+          backgroundColor: "#013B46",
+          color: "#F5F1E8",
           display: "flex",
+          flexDirection: "column",
           height: "100%",
-          gap: 24,
-          justifyContent: "center",
-          position: "relative",
+          justifyContent: "space-between",
+          padding: "76px 88px",
           width: "100%",
         }}
       >
-        <svg height="112" viewBox="0 0 112 112" width="112">
-          <path d="M56 10 98 96H80l-8-17H40l-8 17H14L56 10Z" fill="#013B46" />
-          <path d="m46 61 10-22 10 22H46Z" fill="#0A0A0A" />
-        </svg>
         <div
           style={{
-            display: "flex",
-            fontFamily: "Arial, sans-serif",
-            fontSize: 112,
+            color: "#F5F1E8",
+            fontFamily: "Plus Jakarta Sans",
+            fontSize: 36,
             fontWeight: 700,
-            letterSpacing: "-0.05em",
+            lineHeight: 1,
           }}
         >
-          <span style={{ color: "#0A0A0A" }}>{site.brand}</span>
+          Aptaflux
         </div>
         <div
           style={{
-            backgroundColor: "#013B46",
-            bottom: 96,
-            height: 5,
-            left: 96,
-            position: "absolute",
-            width: 104,
+            display: "flex",
+            flexDirection: "column",
+            fontFamily: "Plus Jakarta Sans",
+            fontSize: 66,
+            fontWeight: 700,
+            letterSpacing: "-2px",
+            lineHeight: 1.12,
           }}
-        />
+        >
+          <span>Websites, business</span>
+          <span>automation and</span>
+          <span>custom apps</span>
+          <span
+            style={{
+              color: "#5ACFD9",
+              fontFamily: "Plus Jakarta Sans",
+              fontSize: 28,
+              fontWeight: 500,
+              letterSpacing: "0",
+              lineHeight: 1.2,
+              marginTop: 22,
+            }}
+          >
+            For growing businesses
+          </span>
+        </div>
+        <div
+          style={{
+            color: "#F5F1E8",
+            fontFamily: "Plus Jakarta Sans",
+            fontSize: 18,
+            fontWeight: 500,
+            lineHeight: 1,
+          }}
+        >
+          {siteUrl.hostname}
+        </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        {
+          name: "Plus Jakarta Sans",
+          data: plusJakartaSansBold,
+          style: "normal",
+          weight: 700,
+        },
+        {
+          name: "Plus Jakarta Sans",
+          data: plusJakartaSansMedium,
+          style: "normal",
+          weight: 500,
+        },
+      ],
+    },
   );
 }

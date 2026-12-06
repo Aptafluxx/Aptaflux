@@ -49,7 +49,7 @@ export function createPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/opengraph-image"],
+      images: ["/twitter-image"],
     },
   };
 }

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.brand,
     description: site.description,
-    images: ["/opengraph-image"],
+    images: ["/twitter-image"],
   },
 };
 

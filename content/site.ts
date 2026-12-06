@@ -113,7 +113,7 @@ export const site = {
   },
   socials: [
     { href: "https://www.linkedin.com/company/aptaflux/", label: "LinkedIn" },
-    { href: "https://www.instagram.com/m_saadjamal/", label: "Instagram" },
+    { href: "https://www.instagram.com/aptaflux/", label: "Instagram" },
     { href: "", label: "GitHub" },
   ],
   whatsapp: { href: "", label: "WhatsApp" },

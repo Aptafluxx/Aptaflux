@@ -20,7 +20,7 @@ export default function NotFound() {
 
       <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)] lg:gap-16">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1.5 text-small font-semibold text-accent">
+          <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1.5 text-small font-semibold text-accent-text">
             <Compass aria-hidden="true" size={15} />
             <span>ERROR 404 <span className="px-1 text-accent/50">/</span> OFF THE MAP</span>
           </div>

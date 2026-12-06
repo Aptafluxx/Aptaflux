@@ -19,6 +19,7 @@ module.exports = {
         "brand-fg": "rgb(var(--brand-fg) / <alpha-value>)",
         "brand-hover": "rgb(var(--brand-hover) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
+        "accent-text": "rgb(var(--accent-text) / <alpha-value>)",
         band: "rgb(var(--band) / <alpha-value>)",
         "band-fg": "rgb(var(--band-fg) / <alpha-value>)",
         "band-button-bg": "rgb(var(--band-button-bg) / <alpha-value>)",

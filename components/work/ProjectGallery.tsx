@@ -211,12 +211,14 @@ export function ProjectGallery({
               {carouselPosition.maxScroll > 1 ? (
                 <button
                   aria-label="Previous screen"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-card text-fg transition-colors hover:border-accent hover:text-accent disabled:opacity-40"
+                  className="group relative flex size-11 shrink-0 items-center justify-center rounded-full disabled:opacity-40 min-[1025px]:size-10"
                   disabled={carouselPosition.scrollLeft <= 1}
                   onClick={() => scrollCarousel(-1)}
                   type="button"
                 >
-                  <ArrowLeft aria-hidden="true" size={17} />
+                  <span className="flex size-10 items-center justify-center rounded-full border border-line bg-card text-fg transition-colors group-hover:border-accent group-hover:text-accent">
+                    <ArrowLeft aria-hidden="true" size={17} />
+                  </span>
                 </button>
               ) : null}
               <div
@@ -253,7 +255,7 @@ export function ProjectGallery({
               {carouselPosition.maxScroll > 1 ? (
                 <button
                   aria-label="Next screen"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-card text-fg transition-colors hover:border-accent hover:text-accent disabled:opacity-40"
+                  className="group relative flex size-11 shrink-0 items-center justify-center rounded-full disabled:opacity-40 min-[1025px]:size-10"
                   disabled={
                     carouselPosition.scrollLeft >=
                     carouselPosition.maxScroll - 1
@@ -261,7 +263,9 @@ export function ProjectGallery({
                   onClick={() => scrollCarousel(1)}
                   type="button"
                 >
-                  <ArrowRight aria-hidden="true" size={17} />
+                  <span className="flex size-10 items-center justify-center rounded-full border border-line bg-card text-fg transition-colors group-hover:border-accent group-hover:text-accent">
+                    <ArrowRight aria-hidden="true" size={17} />
+                  </span>
                 </button>
               ) : null}
             </div>
@@ -326,7 +330,7 @@ export function ProjectGallery({
                   <span className="size-2 rounded-full bg-fg/30" />
                   <span className="size-2 rounded-full bg-fg/30" />
                   <span className="size-2 rounded-full bg-fg/30" />
-                  <span className="mx-auto max-w-[55%] truncate rounded-full bg-fg/5 px-4 py-1 text-[11px] text-muted">
+                  <span className="mx-auto max-w-[55%] truncate rounded-full bg-fg/5 px-4 py-1 text-[12px] text-band">
                     {liveUrl ? new URL(liveUrl).host : projectName}
                   </span>
                 </div>
@@ -369,12 +373,16 @@ export function ProjectGallery({
                     <span className="project-gallery-zoom-touch">Tap to enlarge</span>
                   </button>
                   <div className="order-2 flex items-center gap-2 lg:contents">
-                    <button aria-label="Previous screen" className="flex size-10 items-center justify-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent lg:order-1" onClick={() => move(-1)} type="button">
-                      <ArrowLeft aria-hidden="true" size={17} />
+                    <button aria-label="Previous screen" className="group relative flex size-11 items-center justify-center rounded-full min-[1025px]:size-10 lg:order-1" onClick={() => move(-1)} type="button">
+                      <span className="flex size-10 items-center justify-center rounded-full border border-line transition-colors group-hover:border-accent group-hover:text-accent">
+                        <ArrowLeft aria-hidden="true" size={17} />
+                      </span>
                     </button>
                     <span className="hidden text-small text-muted sm:inline lg:order-3">{activeIndex + 1} / {items.length}</span>
-                    <button aria-label="Next screen" className="flex size-10 items-center justify-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent lg:order-4" onClick={() => move(1)} type="button">
-                      <ArrowRight aria-hidden="true" size={17} />
+                    <button aria-label="Next screen" className="group relative flex size-11 items-center justify-center rounded-full min-[1025px]:size-10 lg:order-4" onClick={() => move(1)} type="button">
+                      <span className="flex size-10 items-center justify-center rounded-full border border-line transition-colors group-hover:border-accent group-hover:text-accent">
+                        <ArrowRight aria-hidden="true" size={17} />
+                      </span>
                     </button>
                   </div>
                 </div>

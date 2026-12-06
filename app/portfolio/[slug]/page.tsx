@@ -324,7 +324,7 @@ export default async function ProjectPage(props: WorkPageProps) {
                   className="relative z-10 flex min-w-0 items-center gap-3"
                   key={item.number}
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-[rgb(var(--section-background))] text-small font-bold text-accent lg:border-accent/40 lg:bg-card lg:text-[13px]">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-[rgb(var(--section-background))] text-small font-bold text-accent-text lg:border-accent/40 lg:bg-card lg:text-[13px]">
                     {item.number}
                   </span>
                   <span className="font-body text-[16px] font-bold lg:shrink-0 lg:whitespace-nowrap lg:text-[15px] lg:font-semibold">
@@ -365,7 +365,7 @@ export default async function ProjectPage(props: WorkPageProps) {
                   <ol className="mt-4 space-y-4">
                     {project.story.approach.steps.map((step, index) => (
                       <li className="flex items-start gap-3" key={step.title}>
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-small font-bold text-accent">
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-small font-bold text-accent-text">
                           {index + 1}
                         </span>
                         <span className="min-w-0">

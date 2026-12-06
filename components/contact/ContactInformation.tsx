@@ -33,7 +33,7 @@ export function ContactInformation() {
           <IconBadge icon={Mail} />
           <div className="min-w-0 flex-1">
             <h2 className="text-small font-semibold">{contact.emailHeading}</h2>
-            <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-3">
+            <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
               <a
                 className="min-w-0 flex-1 break-words text-[17px] font-semibold leading-tight text-fg transition-colors hover:text-accent sm:text-[20px]"
                 href={`mailto:${site.email}`}
@@ -42,7 +42,7 @@ export function ContactInformation() {
               </a>
               <button
                 aria-label={contact.copyEmail}
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg min-[1025px]:size-9"
                 onClick={copyEmail}
                 type="button"
               >

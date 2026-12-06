@@ -71,12 +71,14 @@ export function Footer() {
                     <a
                       key={social.label}
                       aria-label={social.label}
-                      className="flex size-10 items-center justify-center rounded-full border border-band-fg/18 text-band-fg transition-colors hover:border-brand hover:text-brand"
+                      className="group flex size-11 items-center justify-center rounded-full min-[1025px]:size-10"
                       href={social.href}
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      <SocialIcon label={social.label} />
+                      <span className="flex size-10 items-center justify-center rounded-full border border-band-fg/18 text-band-fg transition-colors group-hover:border-brand group-hover:text-brand">
+                        <SocialIcon label={social.label} />
+                      </span>
                     </a>
                   );
                 })}

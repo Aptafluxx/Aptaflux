@@ -20,6 +20,7 @@
   --brand-hover: 2 79 89;
   --highlight: var(--brand);
   --accent: 11 115 128;
+  --accent-text: var(--brand);
   --band: 1 59 70;
   --band-fg: 245 241 232;
   --band-button-bg: 245 241 232;
@@ -54,6 +55,7 @@
   --brand-hover: 245 241 232;
   --highlight: var(--brand);
   --accent: 90 207 217;
+  --accent-text: var(--accent);
   --band: 1 59 70;
   --band-fg: 245 241 232;
   --band-button-bg: 90 207 217;

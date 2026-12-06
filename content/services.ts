@@ -32,13 +32,13 @@ export const servicesPage = {
         "A website or landing pages built around one goal: inquiries or bookings",
         "Search-ready foundations: page structure, metadata and fast loading",
         "Inquiry and booking flows that reach your inbox, with spam protection",
-        "Analytics, so you can see what is working",
+        "Website code and accounts handed over",
       ],
       includesTitle: [
         "Focused pages",
         "Search-ready foundations",
         "Inquiry and booking flows",
-        "Analytics",
+        "Code and accounts",
       ],
       bestFor: "Businesses that want more inquiries and bookings from their website.",
       firstStep: "A discovery call and a review of your current website.",
@@ -53,7 +53,7 @@ export const servicesPage = {
         "Every page leads to one action: send an inquiry or book. We cut what distracts from it.",
         "Clear page structure, proper metadata and fast loading, so people and search engines can find you.",
         "Forms and booking requests land in your inbox, with spam protection so you only see real messages.",
-        "A simple view of where visitors come from and what they do.",
+        "Your website code and accounts are handed over to you.",
       ],
       firstStepDetail: {
         we: ["Review your current website and talk through your goals."],
@@ -99,7 +99,7 @@ export const servicesPage = {
         "Every page points to one clear action.",
         "Contact and booking sit where visitors expect them.",
         "Fast and comfortable on a phone.",
-        "Analytics show which pages bring people in.",
+        "You keep the website code and accounts after handover.",
       ],
     },
     {
@@ -114,13 +114,13 @@ export const servicesPage = {
       includes: [
         "A workflow review to find the tasks worth automating",
         "Integrations between the tools you already use, through their APIs",
-        "Dashboards for the numbers you check every week",
+        "A written scope for the agreed automation work",
         "Notifications and handover documentation, so your team can run it",
       ],
       includesTitle: [
         "Workflow review",
         "Tool integrations",
-        "Dashboards",
+        "Written scope",
         "Alerts and documentation",
       ],
       bestFor: "Teams spending too much time on repetitive work.",
@@ -150,7 +150,7 @@ export const servicesPage = {
       faqExtra: [
         {
           q: "What can be automated?",
-          a: "Repetitive, rule-based work such as moving data between tools, sending reminders and building reports. The workflow review shows what is worth it.",
+          a: "Repetitive, rule-based work such as moving data between tools and sending reminders. The workflow review shows what is worth it.",
         },
         {
           q: "Do I need to change my tools?",
@@ -182,7 +182,7 @@ export const servicesPage = {
       ],
       after: [
         "Data moves between tools without retyping.",
-        "Reports build from your own data.",
+        "Automations connect the tools you already use.",
         "The right person is notified when something needs attention.",
         "It is documented, so it does not depend on one person's memory.",
       ],

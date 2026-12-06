@@ -870,6 +870,12 @@ section[data-tone="brand"] {
   border-top: 1px solid rgba(245, 241, 232, 0.1);
 }
 
+@media (max-width: 767px) {
+  body:has(.solution-sticky-cta) .site-footer {
+    padding-bottom: calc(4.625rem + env(safe-area-inset-bottom));
+  }
+}
+
 .home-page-panels {
   display: flex;
   flex-direction: column;
@@ -1220,11 +1226,9 @@ section[data-tone="raised"] .ui-icon-badge {
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -1280,6 +1284,10 @@ section[data-tone="raised"] .ui-icon-badge {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .page-transition {
+    animation: none;
   }
 
   .scroll-indicator {

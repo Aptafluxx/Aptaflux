@@ -39,7 +39,7 @@ export function StickySolutionCta() {
   return (
     <div
       aria-hidden={!isVisible}
-      className={`fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg/95 px-3 pt-3 pb-[calc(env(safe-area-inset-bottom)_+_0.75rem)] backdrop-blur transition-none md:hidden ${
+      className={`solution-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg/95 px-3 pt-3 pb-[calc(env(safe-area-inset-bottom)_+_0.75rem)] backdrop-blur transition-none md:hidden ${
         isVisible
           ? "opacity-100"
           : "pointer-events-none opacity-0"

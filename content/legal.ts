@@ -46,8 +46,8 @@ export const privacyContent = {
         {
           before:
             "You can ask us about the personal information you have sent or request that we update or delete it by emailing ",
-          linkLabel: "aptaflux@gmail.com",
-          href: "mailto:aptaflux@gmail.com",
+          linkLabel: "hello@aptaflux.com",
+          href: "mailto:hello@aptaflux.com",
           after: ".",
         },
       ],
@@ -63,8 +63,8 @@ export const privacyContent = {
       paragraphs: [
         {
           before: "For questions about this policy or your information, email ",
-          linkLabel: "aptaflux@gmail.com",
-          href: "mailto:aptaflux@gmail.com",
+          linkLabel: "hello@aptaflux.com",
+          href: "mailto:hello@aptaflux.com",
           after: ".",
         },
       ],
@@ -129,8 +129,8 @@ export const termsContent = {
       paragraphs: [
         {
           before: "For questions about these terms, email ",
-          linkLabel: "aptaflux@gmail.com",
-          href: "mailto:aptaflux@gmail.com",
+          linkLabel: "hello@aptaflux.com",
+          href: "mailto:hello@aptaflux.com",
           after: ".",
         },
       ],

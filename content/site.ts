@@ -27,7 +27,7 @@ export const site = {
   closeMenu: "Close",
   mobileNavigation: "Mobile navigation",
   socialNavigation: "Social links",
-  email: "aptaflux@gmail.com",
+  email: "hello@aptaflux.com",
   contact: {
     metadataTitle: "Contact",
     metadataDescription:

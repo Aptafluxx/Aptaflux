@@ -13,7 +13,7 @@ export const metadata: Metadata = createPageMetadata({
   absoluteTitle: true,
   title: "Aptaflux | Websites, mobile apps and business platforms",
   description:
-    "Aptaflux is a multi-service agency that builds custom websites, mobile apps and business platforms for clients worldwide that help win more customers and run operations with less effort.",
+    "Aptaflux is a multi-service agency building custom websites, mobile apps and business platforms for clients worldwide, to win more customers and work smarter.",
   path: "/",
 });
 

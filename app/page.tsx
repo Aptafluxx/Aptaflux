@@ -11,8 +11,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aptaflux.com";
 
 export const metadata: Metadata = createPageMetadata({
   absoluteTitle: true,
-  title: site.brand,
-  description: homeContent.metadataDescription,
+  title: "Aptaflux | Websites, mobile apps and business platforms",
+  description:
+    "Aptaflux is a multi-service agency that builds custom websites, mobile apps and business platforms for clients worldwide that help win more customers and run operations with less effort.",
   path: "/",
 });
 

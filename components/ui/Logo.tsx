@@ -1,22 +1,15 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
 
-export function LogoMark(props: SVGProps<SVGSVGElement>) {
+export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      overflow="visible"
-      preserveAspectRatio="xMidYMid meet"
-      style={{ display: "block", overflow: "visible" }}
-      viewBox="0 0 32 32"
-      {...props}
-    >
-      <path
-        d="M16 3 28 27h-5.2l-2.2-4.8H11.4L9.2 27H4L16 3Z"
-        fill="currentColor"
-      />
-      <path d="m13.3 17.8 2.7-6 2.7 6h-5.4Z" fill="rgb(var(--logo-ink))" />
-    </svg>
+    <Image
+      alt=""
+      className={className}
+      height={32}
+      src="/brand/favicon-source.png"
+      width={32}
+    />
   );
 }
 

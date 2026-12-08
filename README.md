@@ -1,67 +1,55 @@
 # Aptaflux
 
-A multi-page Next.js foundation using the App Router, TypeScript, Tailwind CSS,
-Framer Motion, and Lenis.
+**Digital solutions. Measurable business progress.**
 
-## Development
+Aptaflux is a digital agency helping businesses turn challenges into websites,
+mobile apps, and connected business systems. We work with businesses worldwide
+to attract more customers, simplify day-to-day work, and build digital products
+around the way they operate.
 
-```bash
-npm install
-npm run dev
-npm run build
-```
+## What we do
 
-The project uses the root-level `app/` directory, with shared UI in
-`components/`, site data in `content/`, and font/motion setup in `lib/`.
+- **Websites that bring in customers** — purposeful websites and landing pages
+  with clear inquiry or booking journeys.
+- **Business automation** — workflow reviews and integrations that reduce
+  repetitive work and connect the tools a team already uses.
+- **Digital operations platforms** — custom mobile apps, web portals, admin
+  dashboards, and connected systems for running business operations.
+- **Product design** — clear, practical experiences shaped around the people
+  who use them.
 
-## Content to replace
+## How we work
 
-The following content modules contain placeholder copy marked with
-`// PLACEHOLDER: replace later`. Review and replace it before launch:
+We start by understanding the business, its customers, and the problem to solve.
+Then we agree on a clear scope and priorities, design and build the solution in
+visible milestones, and test and launch it together. Clients receive a written
+scope, previews along the way, and ownership of their work and accounts at
+handover. Ongoing support can be arranged after launch.
 
-- `content/about.ts` — About story, principles, and page CTA.
-- `content/services.ts` — service deliverables, process descriptions, FAQs, and comparison content.
-- `content/work.ts` — portfolio project challenges, approaches, and outcomes.
-- `content/site.ts` — contact follow-up steps.
-- `content/legal.ts` — privacy policy and terms, which require legal review.
+Our work is guided by three principles: focus on business outcomes, keep
+communication and plans clear, and build solutions that can grow with the
+business.
 
-### Adding project images
+## Selected portfolio
 
-Real project images go in `public/work/<slug>/` (`cover.webp` plus gallery files).
-Enable them by setting `images` on the project in `content/work.ts`.
+Our portfolio includes projects such as:
 
-## Deploy
+- **Ember & Fig** — restaurant website and reservation experience.
+- **Madang** — restaurant ordering and table-booking app.
+- **WristSync** — smartwatch companion app.
+- **Silver & Cedar** — barbershop website and booking experience.
+- **Travel** — travel website.
+- **Gymnestic** — fitness app.
 
-Deploy the project to Vercel using the repository's standard Next.js build
-settings. Set `NEXT_PUBLIC_SITE_URL` to the canonical HTTPS domain before
-deployment so metadata, sitemap, robots, and structured data use the correct
-origin.
+These are portfolio projects that demonstrate our approach; they are not
+presented as client results.
 
-Indexing is disabled by default: `NEXT_PUBLIC_ALLOW_INDEXING=false` adds
-`noindex`/`nofollow`, blocks all crawlers in `robots.txt`, and keeps the sitemap
-empty. Set `NEXT_PUBLIC_ALLOW_INDEXING=true` in the deployment environment when
-you are ready to launch; this restores indexing and publishes the sitemap.
+## Contact
 
-For contact form delivery, configure `RESEND_API_KEY`, `CONTACT_TO`, and
-`CONTACT_FROM` in the Vercel project environment. Verify the sending domain in
-Resend and use an address on that verified domain for `CONTACT_FROM`. Add the
-domain to Vercel and configure its DNS records before making it the canonical
-`NEXT_PUBLIC_SITE_URL`.
+Tell us what you want to achieve, and we'll recommend a useful starting point.
+We typically reply within one business day.
 
-We reply within one business day.
-
-## Routes
-
-- `/`
-- `/portfolio` and `/portfolio/[slug]`
-- `/services`
-- `/about`
-- `/contact`
-- `/privacy`
-- `/terms`
-
-## License
-
-This repository is proprietary to Aptaflux. Unless explicitly authorized, the
-source code, design, branding, assets, and other materials contained in this
-repository may not be copied, modified, distributed, or commercially used.
+- Email: [hello@aptaflux.com](mailto:hello@aptaflux.com)
+- Website: [aptaflux.com](https://aptaflux.com)
+- [LinkedIn](https://www.linkedin.com/company/aptaflux/)
+- [Instagram](https://www.instagram.com/aptaflux/)

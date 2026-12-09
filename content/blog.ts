@@ -283,9 +283,9 @@ const allPosts: BlogPost[] = [
     description:
       "Social media is a good start, but a website gives you something you own. Here is what each one does for a business, and when a simple site is enough.",
     category: "Websites",
-    date: "2026-12-02",
+    date: "2026-12-09",
     solution: "conversion-engine",
-    draft: true,
+    draft: false,
     blocks: [
       {
         type: "p",

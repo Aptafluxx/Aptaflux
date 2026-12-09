@@ -14,6 +14,9 @@ type CtaBandProps = {
   stackActionsOnMobile?: boolean;
 };
 
+const mobileActionClass =
+  "max-[639px]:!h-12 max-[639px]:!min-h-12 max-[639px]:w-full max-[639px]:justify-between max-[639px]:whitespace-nowrap max-[639px]:text-left";
+
 export function CtaBand({
   title,
   text,
@@ -47,7 +50,7 @@ export function CtaBand({
             {text ?? cta.intro}
           </p>
           <div
-            className={`mt-6 ${
+            className={`mt-6 max-[639px]:flex max-[639px]:w-full max-[639px]:flex-col max-[639px]:gap-3 ${
               stackActionsOnMobile
                 ? "flex flex-col gap-3 md:flex-row md:items-baseline"
                 : ""
@@ -58,7 +61,7 @@ export function CtaBand({
                 stackActionsOnMobile
                   ? "!h-12 !min-h-12 w-full justify-between whitespace-nowrap md:w-auto"
                   : ""
-              } !border-band-button-bg !bg-band-button-bg !text-band-button-fg hover:!-translate-y-px hover:!border-band-button-bg hover:!bg-band-button-bg hover:!text-band-button-fg`}
+              } ${mobileActionClass} !border-band-button-bg !bg-band-button-bg !text-band-button-fg hover:!-translate-y-px hover:!border-band-button-bg hover:!bg-band-button-bg hover:!text-band-button-fg`}
               circleClassName="!bg-band-button-fg/15 !text-band-button-fg"
               href="/contact"
             >
@@ -68,8 +71,8 @@ export function CtaBand({
               className={`${
                 stackActionsOnMobile
                   ? "!h-12 !min-h-12 w-full justify-between whitespace-nowrap md:w-auto"
-                  : "ml-2"
-              } !border-band-fg/40 !bg-transparent !text-band-fg hover:!border-band-fg hover:!bg-band-fg/10`}
+                  : "ml-2 max-[639px]:ml-0"
+              } ${mobileActionClass} !border-band-fg/40 !bg-transparent !text-band-fg hover:!border-band-fg hover:!bg-band-fg/10`}
               circleClassName="!bg-band-fg/10 !text-band-fg"
               href={secondaryHref ?? "/services"}
               variant="ghost"

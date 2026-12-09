@@ -23,7 +23,7 @@ export default function HomePage() {
     "@type": "Organization",
     name: site.brand,
     url: siteUrl,
-    logo: new URL("/brand/logo-mark.svg", siteUrl).toString(),
+    logo: new URL("/icon.png", siteUrl).toString(),
     email: site.email,
     sameAs: site.socials
       .filter(({ href }) => isRealSocialUrl(href))

@@ -11,22 +11,30 @@ const processIcons = [Search, Compass, Code2, Rocket] as const;
 
 export function ProcessSteps({ steps }: { steps: readonly ProcessStep[] }) {
   return (
-    <div className="relative grid gap-8 before:absolute before:left-5 before:top-5 before:h-[calc(100%-2.5rem)] before:w-px before:bg-line sm:grid-cols-2 sm:before:hidden lg:grid-cols-4">
+    <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step, index) => {
         const Icon = processIcons[index];
 
         return (
-          <Reveal className="relative z-10" delay={index * 0.06} key={step.number}>
-            <p className="font-body text-small font-bold text-brand">
+          <Reveal
+            className={`relative z-10 max-[639px]:grid max-[639px]:grid-cols-[44px_minmax(0,1fr)] max-[639px]:items-start max-[639px]:gap-x-4 ${
+              index < steps.length - 1
+                ? "max-[639px]:before:absolute max-[639px]:before:left-[21.5px] max-[639px]:before:top-[22px] max-[639px]:before:bottom-[-54px] max-[639px]:before:w-px max-[639px]:before:bg-line sm:before:hidden"
+                : ""
+            }`}
+            delay={index * 0.06}
+            key={step.number}
+          >
+            <p className="font-body text-small font-bold text-brand max-[639px]:col-start-2 max-[639px]:row-start-1">
               {step.number}
             </p>
-            <div className="mt-3 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg-raised text-brand">
+            <div className="relative z-10 mt-3 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg-raised text-brand max-[639px]:col-start-1 max-[639px]:row-span-3 max-[639px]:row-start-1 max-[639px]:mt-0 max-[639px]:justify-self-center">
               <Icon aria-hidden="true" size={20} />
             </div>
-            <h3 className="mt-4 font-body text-h3 font-bold tracking-[-0.02em]">
+            <h3 className="mt-4 font-body text-h3 font-bold tracking-[-0.02em] max-[639px]:col-start-2 max-[639px]:row-start-2">
               {step.title}
             </h3>
-            <p className="mt-2 text-body leading-relaxed text-muted">
+            <p className="mt-2 text-body leading-relaxed text-muted max-[639px]:col-start-2 max-[639px]:row-start-3">
               {step.text}
             </p>
           </Reveal>

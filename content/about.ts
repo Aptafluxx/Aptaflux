@@ -7,7 +7,7 @@ export const aboutContent = {
     titleLineOne: "Websites and apps for businesses",
     titleLineTwo: "ready to move ahead.",
     introduction:
-      "Aptaflux is a digital agency that designs and builds websites and mobile apps, from restaurant booking to Bluetooth wearables.",
+      "Aptaflux is a multi-service agency building custom websites, mobile apps and business platforms. See how we work and what we build.",
   },
   story: {
     eyebrow: "Our story",

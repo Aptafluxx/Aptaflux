@@ -47,11 +47,11 @@ export type WorkProject = {
 };
 
 export const workPageContent = {
-  metadataTitle: "Portfolio",
+  metadataTitle: "Portfolio: websites and mobile apps",
   introduction:
     "Websites and mobile apps we've designed and built, from restaurant reservations to Bluetooth wearables.",
   metadataDescription:
-    "Websites and mobile apps we've designed and built, from restaurant reservations to Bluetooth wearables.",
+    "Websites and mobile apps we've designed and built, from restaurant ordering to Bluetooth wearables.",
   cta: {
     eyebrow: "LET'S BUILD SOMETHING",
     title: "Ready to make your business work smarter?",

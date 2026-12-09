@@ -1,7 +1,7 @@
 export const aboutContent = {
-  metadataTitle: "About",
+  metadataTitle: "About Aptaflux: websites and apps agency",
   metadataDescription:
-    "Aptaflux is a digital agency that designs and builds websites and mobile apps. Learn how we work.",
+    "Aptaflux designs and builds custom websites, mobile apps and business platforms. See how we work and what we build.",
   header: {
     badge: "About Aptaflux",
     titleLineOne: "Websites and apps for businesses",

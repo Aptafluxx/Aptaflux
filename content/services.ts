@@ -4,7 +4,7 @@ import { replyTimeText, site } from "@/content/site";
 export const servicesPage = {
   header: {
     eyebrow: "Solutions built around your business",
-    metaTitle: "Services",
+    metaTitle: "Services: websites, automation and apps",
     metaDescription:
       "Websites, business automation and custom apps for growing businesses. Explore our three solutions and see how we work from first call to launch.",
     titlePlain: "Solutions for",

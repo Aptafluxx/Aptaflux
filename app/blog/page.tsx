@@ -19,8 +19,9 @@ const blogUrl = new URL(
 export function generateMetadata(): Metadata {
   return {
     ...createPageMetadata({
-      title: "Blog",
-      description: "Aptaflux blog posts.",
+      title: "Blog: guides on websites and apps",
+      description:
+        "Plain-language guides on websites, apps and how we work, for business owners planning a project.",
       path: blogUrl,
     }),
     alternates: {

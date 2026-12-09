@@ -29,9 +29,9 @@ export const site = {
   socialNavigation: "Social links",
   email: "hello@aptaflux.com",
   contact: {
-    metadataTitle: "Contact",
+    metadataTitle: "Contact: start a project",
     metadataDescription:
-      "Contact Aptaflux to discuss a digital product, website or brand project.",
+      "Tell us about your website, app or platform project. We reply within one business day.",
     header: {
       badge: "Contact",
       titleLineOne: "Let's talk about",

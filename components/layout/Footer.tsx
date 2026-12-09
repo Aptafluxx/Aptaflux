@@ -48,22 +48,24 @@ export function Footer() {
             <p className="mt-4 text-[17px] leading-relaxed lg:whitespace-nowrap">
               {site.footerDescription}
             </p>
-            <a
-              className="group mt-5 inline-flex items-center gap-2 text-xl font-semibold text-band-fg/80 transition-colors hover:text-band-fg"
-              href={`mailto:${site.email}`}
-            >
-              <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-brand">
-                {site.email}
-              </span>
-              <ArrowUpRight aria-hidden="true" size={20} />
-            </a>
-            <Link
-              className="mt-6 inline-flex h-12 items-center justify-center gap-3 rounded-full bg-band-button-bg px-6 text-[15px] font-semibold text-band-button-fg transition-colors hover:bg-brand-hover"
-              href="/contact"
-            >
-              {site.callToAction}
-              <ArrowRight aria-hidden="true" size={18} />
-            </Link>
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+              <a
+                className="group inline-flex items-center gap-2 text-xl font-semibold text-band-fg/80 transition-colors hover:text-band-fg"
+                href={`mailto:${site.email}`}
+              >
+                <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-brand">
+                  {site.email}
+                </span>
+                <ArrowUpRight aria-hidden="true" size={20} />
+              </a>
+              <Link
+                className="inline-flex h-12 items-center justify-center gap-3 rounded-full bg-band-button-bg px-6 text-[15px] font-semibold text-band-button-fg transition-colors hover:bg-brand-hover"
+                href="/contact"
+              >
+                {site.callToAction}
+                <ArrowRight aria-hidden="true" size={18} />
+              </Link>
+            </div>
             {socials.length > 0 ? (
               <div className="mt-6 flex items-center gap-3">
                 {socials.map((social) => {

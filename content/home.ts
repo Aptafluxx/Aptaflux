@@ -24,7 +24,7 @@ export const homeContent = {
   },
   services: {
     eyebrow: "SOLUTIONS BUILT AROUND YOUR BUSINESS",
-    title: "Different challenges. One digital partner.",
+    title: "Start with the problem you need solved",
     intro:
       "Whether you need to win more customers, simplify operations, or build a complete digital product, we bring the strategy, design, and technology together.",
     solutions: [
@@ -74,12 +74,12 @@ export const homeContent = {
   },
   work: {
     eyebrow: "IDEAS TURNED INTO DIGITAL PRODUCTS",
-    title: "Real projects. Practical thinking. Purposeful execution.",
+    title: "Websites and apps we've built",
     projectLink: "Explore project →",
   },
   process: {
     eyebrow: "FROM FIRST CONVERSATION TO LAUNCH",
-    title: "A clear process. No unnecessary complexity.",
+    title: "How a project runs, start to finish",
     steps: [
       {
         number: "01",

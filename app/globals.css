@@ -1187,10 +1187,6 @@ section[data-tone="raised"] .ui-icon-badge {
   text-shadow: 0 0 22px rgb(var(--accent) / 0.14);
 }
 
-[data-theme="dark"] .hero-primary-cta {
-  box-shadow: 0 0 26px rgb(var(--accent) / 0.2);
-}
-
 .hero-mockup-float {
   animation: hero-float 6s ease-in-out -1s infinite;
 }

@@ -1,4 +1,3 @@
-import { HeroBackdrop } from "@/components/art/HeroBackdrop";
 import { LazyMarquee } from "@/components/ui/LazyMarquee";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { Button } from "@/components/ui/Button";
@@ -16,10 +15,9 @@ export function Hero() {
 
   return (
     <Section className="relative overflow-hidden !pt-24 md:!pt-28" tone="base">
-      <HeroBackdrop />
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center pt-2.5 text-center">
         <Reveal delay={0}>
-          <PillEyebrow>{hero.eyebrow}</PillEyebrow>
+          <PillEyebrow className="!bg-card">{hero.eyebrow}</PillEyebrow>
         </Reveal>
         <Reveal className="mt-4 w-full" delay={0.06}>
           <h1 className="mx-auto w-full font-body text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.04em]">
@@ -56,7 +54,7 @@ export function Hero() {
 
               return (
                 <li
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-card/70 px-3 py-2 text-small text-muted"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-card px-3 py-2 text-small text-muted"
                   key={capability}
                 >
                   <Icon aria-hidden="true" className="text-brand" size={16} />
@@ -66,7 +64,7 @@ export function Hero() {
             })}
           </ul>
         </Reveal>
-        <div className="mt-9 w-full max-w-4xl rounded-3xl border border-line bg-card/60 px-5 py-4 backdrop-blur-md">
+        <div className="mt-9 w-full max-w-4xl rounded-3xl border border-line bg-card px-5 py-4">
           <p className="mb-3 text-small text-muted">Technologies we work with</p>
           <LazyMarquee className="hero-tech-marquee opacity-65" />
         </div>

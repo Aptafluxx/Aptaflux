@@ -124,8 +124,7 @@ export function HeroDiagram() {
           One connected system
         </h2>
         <p className="mt-1 text-[16px] leading-relaxed text-muted">
-          Websites and mobile apps connect to one system for business logic,
-          APIs, integrations, and business data.
+          Websites and apps work together through one connected business system.
         </p>
       </header>
 

@@ -1406,3 +1406,122 @@ section[data-tone="raised"] .ui-icon-badge {
     transform: none;
   }
 }
+
+.hero-diagram-header,
+.hero-diagram-node {
+  animation: aptaflux-diagram-enter 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-iteration-count: 1;
+}
+
+.hero-diagram-header {
+  animation-delay: 0ms;
+}
+
+.hero-diagram-node {
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.hero-diagram-node[data-node="customers"] {
+  animation-delay: 100ms;
+}
+
+.hero-diagram-node[data-node="website"],
+.hero-diagram-node[data-node="mobile-app"] {
+  animation-delay: 400ms;
+}
+
+.hero-diagram-node[data-node="connected-system"] {
+  animation-delay: 650ms;
+}
+
+.hero-diagram-node[data-node="integrations"],
+.hero-diagram-node[data-node="business-data"] {
+  animation-delay: 900ms;
+}
+
+.hero-diagram-connector path,
+.hero-diagram-mobile-connector path {
+  animation-name: aptaflux-diagram-draw;
+  animation-duration: 160ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+  animation-iteration-count: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.hero-diagram-flow [data-sequence="platforms"] {
+  animation-delay: 250ms;
+}
+
+.hero-diagram-flow [data-sequence="system"] {
+  animation-delay: 550ms;
+}
+
+.hero-diagram-flow [data-sequence="infrastructure"] {
+  animation-delay: 800ms;
+}
+
+.hero-diagram-flow:has([data-node="customers"]:hover, [data-node="customers"]:focus-visible)
+  [data-connects~="customers"],
+.hero-diagram-flow:has([data-node="website"]:hover, [data-node="website"]:focus-visible)
+  [data-connects~="website"],
+.hero-diagram-flow:has([data-node="mobile-app"]:hover, [data-node="mobile-app"]:focus-visible)
+  [data-connects~="mobile-app"],
+.hero-diagram-flow:has([data-node="connected-system"]:hover, [data-node="connected-system"]:focus-visible)
+  [data-connects~="connected-system"],
+.hero-diagram-flow:has([data-node="integrations"]:hover, [data-node="integrations"]:focus-visible)
+  [data-connects~="integrations"],
+.hero-diagram-flow:has([data-node="business-data"]:hover, [data-node="business-data"]:focus-visible)
+  [data-connects~="business-data"] {
+  stroke: rgb(var(--accent));
+}
+
+.hero-diagram-node:hover,
+.hero-diagram-node:focus-visible {
+  border-color: rgb(var(--accent));
+}
+
+.hero-diagram-node:hover:not([data-node="connected-system"]),
+.hero-diagram-node:focus-visible:not([data-node="connected-system"]) {
+  background-color: rgb(var(--bg-alt));
+}
+
+.hero-diagram-node:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+}
+
+@keyframes aptaflux-diagram-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aptaflux-diagram-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-diagram-header,
+  .hero-diagram-node,
+  .hero-diagram-connector path,
+  .hero-diagram-mobile-connector path {
+    animation: none;
+    transition: none;
+  }
+}

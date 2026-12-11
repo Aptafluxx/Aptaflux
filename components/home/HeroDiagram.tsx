@@ -16,6 +16,7 @@ type DiagramCardProps = {
   title: string;
   subtitle: string;
   emphasized?: boolean;
+  keepSubtitleOnOneLine?: boolean;
 };
 
 function DiagramCard({
@@ -23,13 +24,14 @@ function DiagramCard({
   title,
   subtitle,
   emphasized = false,
+  keepSubtitleOnOneLine = false,
 }: DiagramCardProps) {
   return (
     <div
-      className={`flex min-h-[88px] items-center gap-3 rounded-2xl border px-4 py-3 ${
+      className={`flex items-center gap-3 rounded-2xl border px-4 ${
         emphasized
-          ? "border-band bg-band text-band-fg"
-          : "border-line bg-card text-fg"
+          ? "min-h-[88px] border-band bg-band py-3 text-band-fg"
+          : "min-h-[80px] border-line bg-card py-2.5 text-fg"
       }`}
     >
       <Icon
@@ -44,7 +46,7 @@ function DiagramCard({
         <p
           className={`mt-0.5 text-small leading-snug ${
             emphasized ? "text-band-fg/80" : "text-muted"
-          }`}
+          } ${keepSubtitleOnOneLine ? "xl:whitespace-nowrap" : ""}`}
         >
           {subtitle}
         </p>
@@ -63,7 +65,7 @@ function DiagramConnector({ direction }: { direction: "split" | "merge" }) {
     <>
       <svg
         aria-hidden="true"
-        className="hidden h-7 w-full sm:block"
+        className="hidden h-6 w-[calc(100%+8px)] -mx-1 sm:block"
         fill="none"
         focusable="false"
         preserveAspectRatio="none"
@@ -71,25 +73,25 @@ function DiagramConnector({ direction }: { direction: "split" | "merge" }) {
       >
         <path
           d={paths}
-          stroke="rgb(var(--line))"
+          stroke="rgb(var(--line) / 0.7)"
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeWidth="1.5"
+          strokeWidth="1"
         />
       </svg>
       <svg
         aria-hidden="true"
-        className="h-6 w-full sm:hidden"
+        className="h-5 w-full sm:hidden"
         fill="none"
         focusable="false"
         viewBox="0 0 320 24"
       >
         <path
           d="M160 0V18M156 14L160 18L164 14"
-          stroke="rgb(var(--line))"
+          stroke="rgb(var(--line) / 0.7)"
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeWidth="1.5"
+          strokeWidth="1"
         />
       </svg>
     </>
@@ -100,17 +102,17 @@ function MobileConnector() {
   return (
     <svg
       aria-hidden="true"
-      className="h-6 w-full sm:hidden"
+      className="h-5 w-full sm:hidden"
       fill="none"
       focusable="false"
       viewBox="0 0 320 24"
     >
       <path
         d="M160 0V18M156 14L160 18L164 14"
-        stroke="rgb(var(--line))"
+        stroke="rgb(var(--line) / 0.7)"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeWidth="1"
       />
     </svg>
   );
@@ -143,7 +145,7 @@ export function HeroDiagram() {
 
         <DiagramConnector direction="split" />
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <DiagramCard
             icon={Globe}
             subtitle="Browse and enquire"
@@ -152,7 +154,7 @@ export function HeroDiagram() {
           <MobileConnector />
           <DiagramCard
             icon={Smartphone}
-            subtitle="Book and manage"
+            subtitle="Access services on the go"
             title="Mobile app"
           />
         </div>
@@ -168,8 +170,9 @@ export function HeroDiagram() {
 
         <DiagramConnector direction="split" />
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <DiagramCard
+            keepSubtitleOnOneLine
             icon={Plug}
             subtitle="Payments, email, CRM"
             title="Integrations"

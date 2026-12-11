@@ -1,71 +1,47 @@
-import { LazyMarquee } from "@/components/ui/LazyMarquee";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { Button } from "@/components/ui/Button";
-import { PillEyebrow } from "@/components/ui/PillEyebrow";
-import { Reveal } from "@/components/ui/Reveal";
+import { HeroDiagram } from "@/components/home/HeroDiagram";
+import { LazyMarquee } from "@/components/ui/LazyMarquee";
 import { Section } from "@/components/ui/Section";
 import { homeContent } from "@/content/home";
-import { Globe, PenTool, Server, Smartphone } from "lucide-react";
-
-const capabilityIcons = [Globe, Smartphone, PenTool, Server] as const;
 
 export function Hero() {
   const { hero } = homeContent;
-  const titleParts = hero.title.split(/(digital opportunities\.)/i);
+  const [titleText, highlightedText] = hero.title.split(
+    /(digital opportunities\.)/,
+  );
 
   return (
-    <Section className="relative overflow-hidden !pt-24 md:!pt-28" tone="base">
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center pt-2.5 text-center">
-        <Reveal delay={0}>
-          <PillEyebrow className="!bg-card">{hero.eyebrow}</PillEyebrow>
-        </Reveal>
-        <Reveal className="mt-4 w-full" delay={0.06}>
-          <h1 className="mx-auto w-full font-body text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.04em]">
-            {titleParts.map((part, index) =>
-              /digital opportunities\./i.test(part) ? (
-                <span className="hero-accent-text block not-italic text-highlight lg:whitespace-nowrap" key={index}>
-                  {part}
-                </span>
-              ) : (
-                <span key={index}>{part}</span>
-              ),
-            )}
+    <Section className="!pt-[104px] lg:!pt-[120px]" tone="base">
+      <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-12">
+        <div className="min-w-0">
+          <h1 className="w-full text-balance font-body text-[clamp(2.25rem,4.2vw,3.75rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-fg">
+            {titleText}
+            <span className="text-highlight">{highlightedText}</span>
           </h1>
-        </Reveal>
-        <Reveal className="mt-5 w-full" delay={0.12}>
-          <p className="mx-auto max-w-2xl text-balance text-body leading-relaxed text-muted">
+          <p className="mt-5 max-w-[60ch] text-body leading-relaxed text-muted">
             {hero.intro}
           </p>
-        </Reveal>
-        <Reveal className="mt-7" delay={0.18}>
-          <div className="flex flex-wrap justify-center gap-3">
-            <ArrowButton className="hero-primary-cta" href="/contact">
+          <div className="mt-7 flex w-full flex-col gap-3 lg:flex-row">
+            <ArrowButton className="w-full lg:w-auto" href="/contact">
               {hero.primaryAction}
             </ArrowButton>
-            <Button className="!rounded-full" href="/services" variant="ghost">
+            <Button
+              className="w-full !rounded-full lg:w-auto"
+              href="/services"
+              variant="ghost"
+            >
               {hero.secondaryAction}
             </Button>
           </div>
-        </Reveal>
-        <Reveal className="mt-7 w-full" delay={0.24}>
-          <ul className="flex flex-wrap justify-center gap-2">
-            {hero.capabilities.map((capability, index) => {
-              const Icon = capabilityIcons[index];
-
-              return (
-                <li
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-card px-3 py-2 text-small text-muted"
-                  key={capability}
-                >
-                  <Icon aria-hidden="true" className="text-brand" size={16} />
-                  {capability}
-                </li>
-              );
-            })}
-          </ul>
-        </Reveal>
-        <div className="mt-9 w-full max-w-4xl rounded-3xl border border-line bg-card px-5 py-4">
-          <p className="mb-3 text-small text-muted">Technologies we work with</p>
+        </div>
+        <div className="w-full lg:max-w-[520px] lg:justify-self-end">
+          <HeroDiagram />
+        </div>
+        <div className="w-full rounded-3xl border border-line bg-raised px-5 py-4 lg:col-span-2">
+          <p className="mb-3 text-center text-small text-muted">
+            Technologies we work with
+          </p>
           <LazyMarquee className="hero-tech-marquee opacity-65" />
         </div>
       </div>

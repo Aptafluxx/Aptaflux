@@ -7,7 +7,8 @@ export type ProjectSlug =
   | "wristsync"
   | "silver-cedar"
   | "travel"
-  | "gymnestic";
+  | "gymnestic"
+  | "leadflow";
 
 type ProjectType = "portfolio" | "client";
 
@@ -18,10 +19,19 @@ export type WorkProject = {
   client: string;
   featured: boolean;
   year?: string;
+  typeLine?: string;
   platform: string;
+  overview?: string;
+  metadataTitle?: string;
+  metadataDescription?: string;
+  openGraphTitle?: string;
+  sidebarCategory?: string;
+  liveLinkLabel?: string;
   spotlight?: boolean;
   facts?: { value: string; label: string }[];
+  sidebarFacts?: { value: string; label: string }[];
   kind: "website" | "mobile";
+  solutionSlug?: "conversion-engine" | "business-automation" | "digital-platforms";
   liveUrl?: string;
   services: string[];
   stack: string[];
@@ -40,8 +50,23 @@ export type WorkProject = {
     note?: string;
   };
   features?: string[];
+  storyTimeline?: { label: string; text?: string }[];
+  storyCards?: (
+    | { kind: "info"; headline: string; points: string[] }
+    | {
+        kind: "numbered";
+        headline: string;
+        items: { title: string; text: string }[];
+      }
+    | { kind: "check"; headline: string; points: string[] }
+  )[];
   cover: WorkArtKey;
-  images?: { cover?: string; mobile?: string; gallery?: string[] };
+  images?: {
+    cover?: string;
+    mobile?: string;
+    gallery?: string[];
+    alt?: { cover: string; mobile?: string; gallery?: string[] };
+  };
   galleryCaptions?: { title: string; text: string; description?: string }[];
   next: ProjectSlug;
 };
@@ -653,6 +678,146 @@ export const work: WorkProject[] = [
       {
         title: "Building progress",
         text: "Track activity completion, calories, and weekly monitoring metrics.",
+      },
+    ],
+  },
+  {
+    slug: "leadflow",
+    name: "LeadFlow",
+    type: "portfolio",
+    client: "Portfolio project",
+    featured: false,
+    platform: "Web",
+    kind: "website",
+    solutionSlug: "business-automation",
+    liveUrl: "https://aptaflux-lead-flow.vercel.app",
+    liveLinkLabel: "Live demo",
+    category: "Automation",
+    sidebarCategory: "Business automation",
+    services: [
+      "Workflow automation",
+      "Email notifications",
+      "Pipeline dashboard",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Resend", "Vercel"],
+    summary:
+      "A business automation system that saves, routes and follows up every customer inquiry.",
+    overview:
+      "LeadFlow shows how a service business can stop losing inquiries. A customer sends a request through a simple form, and the system saves it, assigns it to the right person, emails them and follows up when nothing happens. We built it around a cleaning company to show the full flow.",
+    challenge:
+      "Small service businesses lose work in the gaps. An inquiry arrives, nobody owns it, and a quote goes unanswered.",
+    approach:
+      "Every inquiry gets an owner, a stage and a deadline, and the system watches the deadlines.",
+    results: [
+      "The form is live to try. The dashboard is private, so this page shows it in screenshots.",
+    ],
+    storyTimeline: [
+      {
+        label: "Problem",
+      },
+      {
+        label: "Approach",
+      },
+      {
+        label: "Build",
+      },
+      {
+        label: "Outcome",
+      },
+    ],
+    storyCards: [
+      {
+        kind: "info",
+        headline: "Inquiries get lost between people.",
+        points: [
+          "Nobody is sure who owns an inquiry",
+          "Quotes go unanswered",
+          "Follow-ups depend on someone remembering",
+        ],
+      },
+      {
+        kind: "numbered",
+        headline: "Every inquiry gets an owner and a deadline.",
+        items: [
+          { title: "Owner", text: "Each service has a named person" },
+          { title: "Stage", text: "Five stages from New to Booked" },
+          { title: "Deadline", text: "The system watches the clock" },
+          {
+            title: "Record",
+            text: "Every email is logged, so nothing is sent twice",
+          },
+        ],
+      },
+      {
+        kind: "numbered",
+        headline: "A form, a pipeline and automatic emails.",
+        items: [
+          { title: "Public form", text: "Validated, with spam protection" },
+          {
+            title: "Private dashboard",
+            text: "Password-protected pipeline board",
+          },
+          { title: "Database", text: "Supabase stores every inquiry" },
+          {
+            title: "Emails",
+            text: "Resend sends them, a daily job follows up",
+          },
+        ],
+      },
+      {
+        kind: "check",
+        headline: "A working system you can try.",
+        points: [
+          "Live form anyone can submit",
+          "Private dashboard, shown in screenshots",
+          "Reminders and follow-ups sent only once",
+        ],
+      },
+    ],
+    features: [
+      "Inquiry form with clear validation and spam protection",
+      "Every inquiry saved and assigned to the right person",
+      "Instant email to the team with a link to the inquiry",
+      "Pipeline board from New to Booked",
+      "Reminder when an inquiry waits more than 24 hours",
+      "Automatic quote follow-up after 3 days",
+    ],
+    metadataTitle: "LeadFlow | Aptaflux",
+    metadataDescription:
+      "A business automation system that saves, routes and follows up every customer inquiry.",
+    openGraphTitle: "LeadFlow",
+    cover: "ProjectCover",
+    next: "ember-fig",
+    images: {
+      cover: "/work/leadflow/cover.webp",
+      mobile: "/work/leadflow/mobile.webp",
+      gallery: [
+        "/work/leadflow/gallery-1.webp",
+        "/work/leadflow/gallery-2.webp",
+        "/work/leadflow/gallery-3.webp",
+      ],
+      alt: {
+        cover: "LeadFlow pipeline board showing inquiries by stage.",
+        mobile: "LeadFlow inquiry form displayed on a mobile phone.",
+        gallery: [
+          "LeadFlow inquiry form for submitting a cleaning request.",
+          "LeadFlow inquiry activity showing updates to a cleaning inquiry.",
+          "LeadFlow confirmation screen after an inquiry is submitted.",
+        ],
+      },
+    },
+    galleryCaptions: [
+      {
+        title: "Inquiry form",
+        text: "A customer inquiry form for Cedar & Co.",
+      },
+      {
+        title: "Inquiry activity",
+        text: "Activity history for an inquiry in the pipeline.",
+      },
+      {
+        title: "Confirmation",
+        text: "Confirmation after an inquiry is submitted.",
       },
     ],
   },

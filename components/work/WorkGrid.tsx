@@ -4,11 +4,13 @@ import { useMemo, useState } from "react";
 import { ProjectCard, SpotlightProjectCard } from "@/components/work/ProjectCard";
 import { work } from "@/content/work";
 
-const filters = ["All", "Websites", "Mobile apps"] as const;
+const filters = ["All", "Websites", "Mobile apps", "Automation"] as const;
 type ProjectFilter = (typeof filters)[number];
 
 function matchesFilter(filter: Exclude<ProjectFilter, "All">, project: (typeof work)[number]) {
-  return filter === "Websites" ? project.kind === "website" : project.kind === "mobile";
+  if (filter === "Websites") return project.kind === "website";
+  if (filter === "Mobile apps") return project.kind === "mobile";
+  return project.category === filter;
 }
 
 export function WorkGrid() {

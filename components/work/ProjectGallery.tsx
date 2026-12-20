@@ -13,6 +13,7 @@ type GalleryItem = {
   title: string;
   text: string;
   description?: string;
+  alt?: string;
 };
 
 type ProjectGalleryProps = {
@@ -152,7 +153,9 @@ export function ProjectGallery({
                 const hasGenericTitle = /^screen\s+\d+$/i.test(item.title);
                 const captionTitle = hasGenericTitle ? undefined : item.title;
                 const description = item.description ?? item.text;
-                const alt = [captionTitle, description].filter(Boolean).join(". ");
+                const alt =
+                  item.alt ??
+                  [captionTitle, description].filter(Boolean).join(". ");
 
                 return (
                   <motion.figure
@@ -343,7 +346,10 @@ export function ProjectGallery({
                       {...motionProps}
                     >
                       <Image
-                        alt={`${projectName}: ${activeItem.title}`}
+                        alt={
+                          activeItem.alt ??
+                          `${projectName}: ${activeItem.title}`
+                        }
                         className="object-cover object-top"
                         fill
                         sizes="(min-width:1024px) 60vw, 100vw"

@@ -35,13 +35,15 @@ function ProjectCover({
         {project.images?.cover ? (
           <DeviceFrame
             device={project.kind === "mobile" ? "phone" : "laptop"}
-            mobileAlt={`${project.name} on mobile`}
+            mobileAlt={
+              project.images.alt?.mobile ?? `${project.name} on mobile`
+            }
             mobileImage={
               project.kind === "website" ? project.images.mobile : undefined
             }
           >
             <Image
-              alt={`${project.name} cover`}
+              alt={project.images.alt?.cover ?? `${project.name} cover`}
               className="h-full w-full object-cover object-top"
               fill
               priority={priority}

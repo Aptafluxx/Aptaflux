@@ -11,6 +11,7 @@ export type LightboxItem = {
   title: string;
   text?: string;
   description?: string;
+  alt?: string;
 };
 
 type LightboxProps = {
@@ -92,7 +93,8 @@ export function Lightbox({
     ? undefined
     : item.title;
   const description = item.description ?? item.text;
-  const alt = [captionTitle, description].filter(Boolean).join(". ");
+  const alt =
+    item.alt ?? [captionTitle, description].filter(Boolean).join(". ");
 
   return createPortal(
     <div

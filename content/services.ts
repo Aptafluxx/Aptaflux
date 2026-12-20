@@ -125,7 +125,7 @@ export const servicesPage = {
       ],
       bestFor: "Teams spending too much time on repetitive work.",
       firstStep: "A workflow review to find the tasks worth automating.",
-      proofTitles: [],
+      proofTitles: ["LeadFlow"],
       signs: [
         "Someone copies the same data between tools every week.",
         "Reports are built by hand in spreadsheets.",
@@ -135,7 +135,7 @@ export const servicesPage = {
       includesDetail: [
         "We map how work moves through your team and pick the tasks worth automating first.",
         "We connect the tools you already use through their APIs, so data stops being copied by hand.",
-        "One screen for the numbers you check every week, fed from your own data.",
+        "Before we build, you get a written scope of what is included and what is not.",
         "Alerts when something needs attention, and written documentation so your team can run it.",
       ],
       firstStepDetail: {

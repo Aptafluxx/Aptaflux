@@ -381,7 +381,11 @@ export default async function ServicePage(props: ServicePageProps) {
       </Section>
 
       {proofProjects.length > 0 ? (
-        <Section aria-label={servicesPage.proofLabel} tone="alt">
+        <Section
+          aria-label={servicesPage.proofLabel}
+          className={proofProjects.length === 1 ? "!py-8 md:!py-10" : ""}
+          tone="alt"
+        >
           <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
               {servicesPage.proofLabel}
@@ -398,7 +402,8 @@ export default async function ServicePage(props: ServicePageProps) {
             {proofProjects.map((project, index) => (
               <div
                 className={
-                  proofProjects.length === 3 && index === 0
+                  proofProjects.length === 1 ||
+                  (proofProjects.length === 3 && index === 0)
                     ? "md:col-span-2"
                     : ""
                 }

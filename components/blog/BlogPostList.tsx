@@ -58,7 +58,7 @@ export function BlogPostList({
       ) : null}
 
       {filteredPosts.length > 0 ? (
-        <ul>
+        <ul className="post-list" key={selectedCategory}>
           {filteredPosts.map((post) => (
             <li className="last:border-b last:border-line" key={post.slug}>
               <PostRow post={post} />

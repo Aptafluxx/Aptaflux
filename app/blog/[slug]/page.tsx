@@ -1,3 +1,4 @@
+import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -242,6 +243,7 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
 
   return (
     <>
+      <ReadingProgress />
       <div className="[&>section]:!pb-12 md:[&>section]:!pb-12">
         <PageHeader
           animateContent={false}

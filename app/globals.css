@@ -1527,3 +1527,46 @@ section[data-tone="raised"] .ui-icon-badge {
     transition: none;
   }
 }
+
+/* Clip reveal (components/providers/ClipReveal.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition {
+    background: rgb(var(--band));
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    animation: clip-reveal-old 800ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: clip-reveal-new 800ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+}
+
+@keyframes clip-reveal-old {
+  to {
+    opacity: 0.4;
+    transform: translateY(-30%);
+  }
+}
+
+@keyframes clip-reveal-new {
+  from {
+    clip-path: inset(42% 38% round 24px);
+  }
+  to {
+    clip-path: inset(0 round 0);
+  }
+}
+
+/* The reveal replaces the older fade where view transitions are supported. */
+@supports (view-transition-name: none) {
+  .page-transition {
+    animation: none;
+  }
+}

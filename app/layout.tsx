@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ClipReveal } from "@/components/providers/ClipReveal";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { PageTransition } from "@/components/providers/PageTransition";
 import { site } from "@/content/site";
@@ -65,6 +66,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <LenisProvider>
+          <ClipReveal />
           <Navbar />
           <main className="flex-1" id="main-content" tabIndex={-1}>
             <PageTransition>{children}</PageTransition>

@@ -7,14 +7,18 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
+  from?: "left" | "right";
 };
 
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
+export function Reveal({ children, className, delay = 0, from }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = ref.current;
     if (!element || !("IntersectionObserver" in window)) return;
+
+    // Slide-ins wait off to the side; set here so content shows without JS.
+    if (from) element.dataset.revealed ??= "false";
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -27,12 +31,12 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [from]);
 
   const style = { "--reveal-delay": `${delay}s` } as CSSProperties;
 
   return (
-    <div className={`scroll-reveal ${className ?? ""}`} ref={ref} style={style}>
+    <div className={`scroll-reveal ${className ?? ""}`} data-from={from} ref={ref} style={style}>
       {children}
     </div>
   );

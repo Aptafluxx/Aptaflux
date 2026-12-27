@@ -26,7 +26,7 @@ export function WorkGrid() {
   const gridProjects = filteredProjects.filter((project) => !project.spotlight);
 
   return (
-    <>
+    <div className="overflow-x-clip">
       <div aria-label="Filter portfolio projects" className="flex flex-wrap gap-2" role="group">
         {filters.map((filter) => (
           <button
@@ -63,9 +63,13 @@ export function WorkGrid() {
         }`}
       >
         {gridProjects.map((project, index) => (
-          <ProjectCard index={index} key={project.slug} project={project} />
+          <ProjectCard
+            from={index % 2 === 0 ? "right" : "left"}
+            index={index}
+            key={project.slug} project={project}
+          />
         ))}
       </div>
-    </>
+    </div>
   );
 }

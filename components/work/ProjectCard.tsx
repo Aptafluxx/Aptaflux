@@ -13,6 +13,7 @@ import { workPageContent, type WorkProject } from "@/content/work";
 type ProjectCardProps = {
   reveal?: boolean;
   index?: number;
+  from?: "left" | "right";
   project: WorkProject;
   summaryClamp?: boolean;
   variant?: "default" | "compact" | "feature";
@@ -65,6 +66,7 @@ function ProjectCover({
 
 export function ProjectCard({
   index = 0,
+  from,
   project,
   reveal = true,
   summaryClamp = true,
@@ -135,7 +137,7 @@ export function ProjectCard({
   );
 
   return reveal ? (
-    <Reveal className="h-full" delay={index * 0.06}>
+    <Reveal className="h-full" delay={from ? 0 : index * 0.06} from={from}>
       {card}
     </Reveal>
   ) : (
@@ -145,7 +147,7 @@ export function ProjectCard({
 
 export function SpotlightProjectCard({ project }: { project: WorkProject }) {
   return (
-    <Reveal>
+    <Reveal from="left">
       <Link
         className="group grid overflow-hidden rounded-lg border border-line bg-card md:grid-cols-[1.1fr_0.9fr]"
         href={`/portfolio/${project.slug}`}

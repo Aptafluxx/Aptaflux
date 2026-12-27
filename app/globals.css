@@ -1570,3 +1570,32 @@ section[data-tone="raised"] .ui-icon-badge {
     animation: none;
   }
 }
+
+/* Zigzag slide-in (Portfolio cards) */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal[data-from][data-revealed="false"] {
+    opacity: 0;
+  }
+
+  .scroll-reveal[data-from="left"][data-revealed="true"] {
+    animation: slide-from-left 700ms var(--ease-standard) both;
+  }
+
+  .scroll-reveal[data-from="right"][data-revealed="true"] {
+    animation: slide-from-right 700ms var(--ease-standard) both;
+  }
+}
+
+@keyframes slide-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-64px);
+  }
+}
+
+@keyframes slide-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(64px);
+  }
+}

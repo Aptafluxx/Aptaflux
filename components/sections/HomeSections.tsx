@@ -5,9 +5,9 @@ import { ServiceAutomation } from "@/components/art/ServiceAutomation";
 import { ServiceConversion } from "@/components/art/ServiceConversion";
 import { ServicePlatform } from "@/components/art/ServicePlatform";
 import { FAQSection } from "@/components/sections/FAQSection";
+import { HomeScrollReveal } from "@/components/sections/HomeScrollReveal";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Card } from "@/components/ui/Card";
-import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { homeContent } from "@/content/home";
 
@@ -35,6 +35,9 @@ export function HomeSections() {
         eyebrow={services.eyebrow}
         intro={services.intro}
         title={services.title}
+        titleContent={
+          <HomeScrollReveal as="span">{services.title}</HomeScrollReveal>
+        }
         tone="alt"
       >
         <div className="grid auto-rows-fr items-stretch gap-5 lg:grid-cols-3">
@@ -42,7 +45,11 @@ export function HomeSections() {
             const Illustration = serviceArt[solution.slug];
 
             return (
-              <Reveal className="h-full" delay={index * 0.06} key={solution.slug}>
+              <HomeScrollReveal
+                className="h-full"
+                delay={0.5 + index * 0.08}
+                key={solution.slug}
+              >
                 <Link
                   aria-label={`Explore ${solution.name}`}
                   className="group block h-full rounded-lg focus-visible:outline-offset-4"
@@ -72,7 +79,7 @@ export function HomeSections() {
                     </span>
                   </Card>
                 </Link>
-              </Reveal>
+              </HomeScrollReveal>
             );
           })}
         </div>

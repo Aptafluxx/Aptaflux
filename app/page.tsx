@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Hero } from "@/components/sections/Hero";
+import { HomeScrollReveal } from "@/components/sections/HomeScrollReveal";
 import { HomeSections } from "@/components/sections/HomeSections";
 import { homeContent } from "@/content/home";
 import { site } from "@/content/site";
@@ -58,12 +59,14 @@ export default function HomePage() {
       <Hero />
       <div className="home-page-panels">
         <HomeSections />
-        <CtaBand
-          title={homeContent.cta.title}
-          text={homeContent.cta.intro}
-          buttonLabel={homeContent.cta.action}
-          secondaryButtonLabel={homeContent.cta.secondaryAction}
-        />
+        <HomeScrollReveal className="home-cta-reveal">
+          <CtaBand
+            title={homeContent.cta.title}
+            text={homeContent.cta.intro}
+            buttonLabel={homeContent.cta.action}
+            secondaryButtonLabel={homeContent.cta.secondaryAction}
+          />
+        </HomeScrollReveal>
       </div>
     </>
   );

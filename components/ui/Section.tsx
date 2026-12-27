@@ -3,14 +3,18 @@ import { Container } from "@/components/ui/Container";
 import { PillEyebrow } from "@/components/ui/PillEyebrow";
 import { Rule } from "@/components/ui/Rule";
 
-type SectionProps = Omit<ComponentPropsWithoutRef<"section">, "children"> & {
+type SectionProps = Omit<
+  ComponentPropsWithoutRef<"section">,
+  "children" | "title"
+> & {
   children: ReactNode;
   containerClassName?: string;
   fullBleedContent?: boolean;
   eyebrow?: ReactNode;
   eyebrowPill?: boolean;
   intro?: ReactNode;
-  title?: ReactNode;
+  title?: string;
+  titleContent?: ReactNode;
   tone?: "base" | "alt" | "raised" | "brand";
   topRule?: boolean;
 };
@@ -24,6 +28,7 @@ export function Section({
   eyebrowPill = false,
   intro,
   title,
+  titleContent,
   tone = "base",
   topRule = false,
   ...sectionProps
@@ -70,7 +75,7 @@ export function Section({
                 className="font-body text-h2 font-bold tracking-[-0.02em]"
                 data-theme={tone === "brand" ? "dark" : undefined}
               >
-                {title}
+                {titleContent ?? title}
               </h2>
             ) : null}
             {intro ? <div className="mt-4 max-w-[60ch] text-body text-[rgb(var(--section-muted))]">{intro}</div> : null}

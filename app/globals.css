@@ -880,7 +880,8 @@ section[data-tone="brand"] {
   padding: clamp(0.75rem, 2vw, 1.5rem);
 }
 
-.home-page-panels > section {
+.home-page-panels > section,
+.home-page-panels > .home-cta-reveal > section {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--home-panel-border);
@@ -898,7 +899,8 @@ section[data-tone="brand"] {
   background-color: rgb(var(--bg-alt));
 }
 
-.home-page-panels > section.cta-band {
+.home-page-panels > section.cta-band,
+.home-page-panels > .home-cta-reveal > section.cta-band {
   background-color: rgb(var(--band));
 }
 

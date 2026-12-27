@@ -10,7 +10,7 @@ type PostRowProps = {
 export function PostRow({ post }: PostRowProps) {
   return (
     <Link
-      className="group grid grid-cols-1 items-center gap-y-3 border-t border-line py-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:grid-cols-[200px_minmax(0,1fr)_36px] md:gap-x-6"
+      className="row-tint group grid grid-cols-1 items-center gap-y-3 border-t border-line py-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:grid-cols-[200px_minmax(0,1fr)_36px] md:gap-x-6"
       href={`/blog/${post.slug}`}
     >
       <div className="flex min-w-0 items-center justify-between gap-3 md:contents">

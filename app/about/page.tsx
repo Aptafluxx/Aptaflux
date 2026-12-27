@@ -166,8 +166,10 @@ export default function AboutPage() {
                     <p className="mt-3 text-body leading-relaxed text-muted">
                       {service.promise}
                     </p>
-                    <span className="mt-auto pt-6 text-small font-semibold text-brand transition-colors group-hover:text-fg">
-                      {aboutContent.services.linkLabel}
+                    <span className="mt-auto block overflow-hidden pt-6 text-small font-semibold text-brand">
+                      <span className="text-reveal block">
+                        {aboutContent.services.linkLabel}
+                      </span>
                     </span>
                   </Card>
                 </Link>

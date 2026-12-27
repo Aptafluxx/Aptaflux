@@ -56,7 +56,7 @@ export function HomeSections() {
                   href={`/services/${solution.slug}`}
                 >
                   <Card className="flex h-full flex-col p-5 sm:p-6">
-                    <div className="mb-6 flex h-[180px] items-center justify-center overflow-hidden rounded-md bg-bg px-4">
+                    <div className="solution-shape mb-6 flex h-[180px] items-center justify-center overflow-hidden rounded-md bg-bg px-4">
                       <Illustration className="!h-full max-h-[180px] w-full" />
                     </div>
                     <p className="text-small font-semibold text-brand">

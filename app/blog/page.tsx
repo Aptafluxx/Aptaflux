@@ -51,7 +51,7 @@ export default function BlogPage() {
               className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               href={`/blog/${featuredPost.slug}`}
             >
-              <Card className="border p-8 transition-colors duration-150 group-hover:border-brand [[data-theme=dark]_.group:hover_&]:border-accent group-focus-visible:border-brand [[data-theme=dark]_.group:focus-visible_&]:border-accent motion-reduce:transition-none md:p-10">
+              <Card className="card-tint border p-8 transition-colors duration-150 group-hover:border-brand [[data-theme=dark]_.group:hover_&]:border-accent group-focus-visible:border-brand [[data-theme=dark]_.group:focus-visible_&]:border-accent motion-reduce:transition-none md:p-10">
                 <PostMeta post={featuredPost} />
                 <h2 className="mt-5 max-w-[60ch] font-body text-[clamp(2rem,4vw,2.5rem)] font-bold leading-tight tracking-[-0.02em] text-fg transition-colors group-hover:text-brand [[data-theme=dark]_.group:hover_&]:text-accent group-focus-visible:text-brand [[data-theme=dark]_.group:focus-visible_&]:text-accent motion-reduce:transition-none">
                   {featuredPost.title}

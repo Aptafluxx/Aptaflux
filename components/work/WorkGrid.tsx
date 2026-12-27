@@ -31,7 +31,7 @@ export function WorkGrid() {
         {filters.map((filter) => (
           <button
             aria-pressed={activeFilter === filter}
-            className={`min-h-11 rounded-full border px-4 py-2 text-small transition-colors ${
+            className={`min-h-11 rounded-full border px-4 py-2 text-small transition-[color,background-color,border-color,transform] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 ${
               activeFilter === filter
                 ? "border-brand bg-brand text-brand-fg"
                 : "border-fg/30 text-fg/85 hover:border-brand hover:text-fg"

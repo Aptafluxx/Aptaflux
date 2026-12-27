@@ -31,7 +31,7 @@ export function FAQAccordion({
 
         return (
           <Card
-            className={`p-5 sm:p-6 ${cardClassName}`}
+            className={`p-5 hover:-translate-y-1 hover:border-brand sm:p-6 ${cardClassName}`}
             key={`${item.question}-${index}`}
           >
             <h3>

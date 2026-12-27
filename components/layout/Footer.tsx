@@ -78,7 +78,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      <span className="flex size-10 items-center justify-center rounded-full border border-band-fg/18 text-band-fg transition-colors group-hover:border-brand group-hover:text-brand">
+                      <span className="flex size-10 items-center justify-center rounded-full border border-band-fg/18 text-band-fg transition-[color,border-color,transform] motion-safe:group-hover:-translate-y-1 group-hover:border-brand group-hover:text-brand">
                         <SocialIcon label={social.label} />
                       </span>
                     </a>

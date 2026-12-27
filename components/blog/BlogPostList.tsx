@@ -42,7 +42,7 @@ export function BlogPostList({
           {categories.map((category) => (
             <button
               aria-pressed={selectedCategory === category}
-              className={`rounded-full border px-4 py-2 text-small font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${
+              className={`rounded-full border px-4 py-2 text-small font-semibold transition-[color,background-color,border-color,transform] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${
                 selectedCategory === category
                   ? "border-brand bg-brand text-brand-fg"
                   : "border-line bg-bg-raised text-muted hover:bg-bg-alt hover:text-fg"

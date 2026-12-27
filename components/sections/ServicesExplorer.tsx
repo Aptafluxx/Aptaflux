@@ -7,6 +7,7 @@ import { ArrowButton } from "@/components/ui/ArrowButton";
 import { Button } from "@/components/ui/Button";
 import { ServiceStage } from "@/components/sections/ServiceStage";
 import { servicesContent, servicesPage } from "@/content/services";
+import { LinkPreview } from "@/components/ui/LinkPreview";
 import { work } from "@/content/work";
 
 const solutionHashes = [
@@ -58,7 +59,14 @@ const solutions = servicesPage.solutions.map((solution) => {
     slug: service.slug,
     proofProjects: solution.proofTitles.flatMap((title) => {
       const project = work.find((item) => item.name === title);
-      return project ? [{ title, slug: project.slug }] : [];
+      return project
+        ? [{
+            title,
+            slug: project.slug,
+            image: project.images?.cover,
+            portrait: project.kind === "mobile",
+          }]
+        : [];
     }),
   };
 });
@@ -224,13 +232,18 @@ export function ServicesExplorer() {
                         <ul className="mt-3 flex flex-wrap gap-2">
                           {solution.proofProjects.map((project) => (
                             <li key={project.slug}>
-                              <Button
-                                className="!min-h-9 !rounded-full !px-3 !py-1.5"
-                                href={`/portfolio/${project.slug}`}
-                                variant="ghost"
+                              <LinkPreview
+                                image={project.image}
+                                portrait={project.portrait}
                               >
-                                {project.title}
-                              </Button>
+                                <Button
+                                  className="!min-h-9 !rounded-full !px-3 !py-1.5"
+                                  href={`/portfolio/${project.slug}`}
+                                  variant="ghost"
+                                >
+                                  {project.title}
+                                </Button>
+                              </LinkPreview>
                             </li>
                           ))}
                         </ul>

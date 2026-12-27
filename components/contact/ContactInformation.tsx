@@ -47,7 +47,7 @@ export function ContactInformation() {
                 type="button"
               >
                 {copied ? (
-                  <Check aria-hidden="true" size={18} />
+                  <Check aria-hidden="true" className="copy-tick" size={18} />
                 ) : (
                   <Copy aria-hidden="true" size={18} />
                 )}
@@ -80,7 +80,7 @@ export function ContactInformation() {
                   {socials.map((social) => (
                     <a
                       aria-label={social.label}
-                      className="inline-flex size-11 items-center justify-center rounded-full border border-fg/20 text-fg transition-colors hover:border-accent hover:text-accent"
+                      className="inline-flex size-11 items-center justify-center rounded-full border border-fg/20 text-fg transition-[color,border-color,transform] motion-safe:hover:-translate-y-1 hover:border-accent hover:text-accent"
                       href={social.href}
                       key={social.label}
                       rel="noreferrer"

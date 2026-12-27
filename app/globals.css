@@ -1599,3 +1599,67 @@ section[data-tone="raised"] .ui-icon-badge {
     transform: translateX(64px);
   }
 }
+
+/* Project card hover: UI overlay and image reveal (mouse and keyboard only) */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: rgb(var(--band) / 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms var(--ease-standard);
+}
+
+.card-overlay-pill {
+  border-radius: 9999px;
+  background: rgb(var(--band-button-bg));
+  color: rgb(var(--band-button-fg));
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(8px);
+  transition: transform 250ms var(--ease-standard);
+}
+
+/* Not loaded or shown on touch screens. */
+.card-reveal {
+  display: none;
+}
+
+@media (hover: hover) {
+  .card-reveal {
+    display: block;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 600ms var(--ease-standard);
+  }
+
+  .group:hover .card-reveal {
+    clip-path: inset(0);
+  }
+
+  .group:hover .card-overlay {
+    opacity: 1;
+  }
+
+  .group:hover .card-overlay-pill {
+    transform: none;
+  }
+}
+
+.group:focus-visible .card-reveal {
+  display: block;
+  clip-path: inset(0);
+}
+
+.group:focus-visible .card-overlay {
+  opacity: 1;
+}
+
+.group:focus-visible .card-overlay-pill {
+  transform: none;
+}

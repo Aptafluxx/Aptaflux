@@ -65,6 +65,7 @@ export function WorkGrid() {
         {gridProjects.map((project, index) => (
           <ProjectCard
             from={index % 2 === 0 ? "right" : "left"}
+            hover="reveal"
             index={index}
             key={project.slug} project={project}
           />

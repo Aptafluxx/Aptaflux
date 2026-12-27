@@ -10,7 +10,10 @@ import { CategoryLabel, TechnologyChip } from "@/components/work/ProjectMeta";
 import { homeContent } from "@/content/home";
 import { workPageContent, type WorkProject } from "@/content/work";
 
+type HoverEffect = "overlay" | "reveal";
+
 type ProjectCardProps = {
+  hover?: HoverEffect;
   reveal?: boolean;
   index?: number;
   from?: "left" | "right";
@@ -22,10 +25,27 @@ type ProjectCardProps = {
 function ProjectCover({
   project,
   priority = false,
+  hover = "overlay",
 }: {
+  hover?: HoverEffect;
   project: WorkProject;
   priority?: boolean;
 }) {
+  const cover = project.images?.cover;
+  const secondImage =
+    hover === "reveal" && cover
+      ? project.images?.gallery?.find((src) => src !== cover)
+      : undefined;
+  const reveal = secondImage ? (
+    <Image
+      alt=""
+      className="card-reveal object-cover object-top"
+      fill
+      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+      src={secondImage}
+    />
+  ) : null;
+
   return (
     <div className="relative aspect-[16/10] overflow-visible rounded-lg bg-[rgb(var(--bg))] [container-type:size]">
       <div
@@ -51,6 +71,7 @@ function ProjectCover({
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
               src={project.images.cover}
             />
+            {reveal}
           </DeviceFrame>
         ) : project.cover === "ProjectCover" ? (
           <artComponents.ProjectCover project={project} />
@@ -60,11 +81,19 @@ function ProjectCover({
           </DeviceFrame>
         )}
       </div>
+      {hover === "overlay" ? (
+        <div aria-hidden="true" className="card-overlay">
+          <span className="card-overlay-pill">
+            {workPageContent.projectLabels.readCaseStudy}
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }
 
 export function ProjectCard({
+  hover = "overlay",
   index = 0,
   from,
   project,
@@ -83,7 +112,11 @@ export function ProjectCard({
     >
       <Card className="flex h-full flex-col p-5 sm:p-6">
         {variant !== "compact" ? (
-          <ProjectCover priority={index === 0} project={project} />
+          <ProjectCover
+            hover={hover}
+            priority={index === 0}
+            project={project}
+          />
         ) : null}
         {variant === "feature" ? (
           <>
@@ -154,7 +187,7 @@ export function SpotlightProjectCard({ project }: { project: WorkProject }) {
         prefetch={false}
       >
         <div className="min-h-[260px] p-4 sm:p-6">
-          <ProjectCover project={project} />
+          <ProjectCover hover="reveal" project={project} />
         </div>
         <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
           <div className="flex flex-wrap gap-2 text-small text-muted">

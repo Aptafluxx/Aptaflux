@@ -100,7 +100,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "Where to go from here" },
       {
         type: "p",
-        text: "If you are weighing a website against an app for your own restaurant or business, tell us what your customers do most and we will talk through a sensible starting point. Our Digital Operations Platform solution covers apps and portals built around how your business runs.",
+        text: "If you are weighing a website against an app for your own restaurant or business, tell us what your customers do most and we will talk through a sensible starting point. Our Mobile Apps & Web Applications solution covers apps and portals built around how your business runs.",
       },
     ],
   },
@@ -187,7 +187,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "Ready to talk?" },
       {
         type: "p",
-        text: "When you have even half of this ready, get in touch and we will take it from there. Everything in the list above is how we work. To see how an engagement runs, read about our Conversion Engine solution, which is built for businesses that want a website that brings in more inquiries and bookings.",
+        text: "When you have even half of this ready, get in touch and we will take it from there. Everything in the list above is how we work. To see how an engagement runs, read about our Website Design & Development solution, which is built for businesses that want a website that brings in more inquiries and bookings.",
       },
     ],
   },
@@ -275,7 +275,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "How we handle it" },
       {
         type: "p",
-        text: "We start with a written scope, so you know what is included before work begins. Anything outside it is agreed in writing before we do it. You get preview links while we build, and you keep the code and accounts when we hand over. To see how an engagement runs from the first call, read about our Conversion Engine solution.",
+        text: "We start with a written scope, so you know what is included before work begins. Anything outside it is agreed in writing before we do it. You get preview links while we build, and you keep the code and accounts when we hand over. To see how an engagement runs from the first call, read about our Website Design & Development solution.",
       },
     ],
   },
@@ -340,7 +340,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "Where to go from here" },
       {
         type: "p",
-        text: "If you are not sure what your first website should include, tell us what you sell and how customers find you today, and we will suggest a starting point. Our Conversion Engine solution is built around turning visitors into inquiries and bookings.",
+        text: "If you are not sure what your first website should include, tell us what you sell and how customers find you today, and we will suggest a starting point. Our Website Design & Development solution is built around turning visitors into inquiries and bookings.",
       },
     ],
   },
@@ -419,7 +419,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "Where to go from here" },
       {
         type: "p",
-        text: "Publishing to the App Store and Google Play also involves developer accounts and review steps on both platforms. If you are weighing a first app, tell us what it needs to do and we will help you choose a starting approach. Our Digital Operations Platform solution covers apps and portals built around how your business runs.",
+        text: "Publishing to the App Store and Google Play also involves developer accounts and review steps on both platforms. If you are weighing a first app, tell us what it needs to do and we will help you choose a starting approach. Our Mobile Apps & Web Applications solution covers apps and portals built around how your business runs.",
       },
     ],
   },
@@ -486,7 +486,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "How we think about it" },
       {
         type: "p",
-        text: "We build custom-coded sites, so we are not neutral on this one. But the right answer for you is the one that fits your situation. If a content-heavy site run by a large team is what you need, say so when you contact us and we will tell you honestly whether a custom build makes sense. Our Conversion Engine solution is the one for sites built to bring in inquiries and bookings.",
+        text: "We build custom-coded sites, so we are not neutral on this one. But the right answer for you is the one that fits your situation. If a content-heavy site run by a large team is what you need, say so when you contact us and we will tell you honestly whether a custom build makes sense. Our Website Design & Development solution is the one for sites built to bring in inquiries and bookings.",
       },
     ],
   },
@@ -548,7 +548,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "How we handle it" },
       {
         type: "p",
-        text: "We believe you should own your code and your accounts. When we build a site, we set things up so that the domain and hosting belong to you, and we explain each step as we go. Our Conversion Engine solution describes how a project starts, including what we need from you.",
+        text: "We believe you should own your code and your accounts. When we build a site, we set things up so that the domain and hosting belong to you, and we explain each step as we go. Our Website Design & Development solution describes how a project starts, including what we need from you.",
       },
     ],
   },
@@ -621,7 +621,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "When to rebuild rather than patch" },
       {
         type: "p",
-        text: "Sometimes a site is slow because of how it was built, and patching only goes so far. If you have fixed the obvious problems and it is still slow, it may be time to talk about a rebuild. We treat speed and search basics as part of every build, and our Conversion Engine solution explains how we approach it.",
+        text: "Sometimes a site is slow because of how it was built, and patching only goes so far. If you have fixed the obvious problems and it is still slow, it may be time to talk about a rebuild. We treat speed and search basics as part of every build, and our Website Design & Development solution explains how we approach it.",
       },
     ],
   },

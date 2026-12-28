@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { KeyboardEvent } from "react";
 import { Check } from "lucide-react";
 import { ArrowButton } from "@/components/ui/ArrowButton";
@@ -67,6 +67,31 @@ export function ServicesExplorer() {
     getServerActiveIndex,
   );
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const tabStripRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const strip = tabStripRef.current;
+    const tab = tabRefs.current[activeIndex];
+
+    if (!strip || !tab) {
+      return;
+    }
+
+    const stripRect = strip.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+
+    if (tabRect.left < stripRect.left) {
+      strip.scrollBy({
+        left: tabRect.left - stripRect.left,
+        behavior: "smooth",
+      });
+    } else if (tabRect.right > stripRect.right) {
+      strip.scrollBy({
+        left: tabRect.right - stripRect.right,
+        behavior: "smooth",
+      });
+    }
+  }, [activeIndex]);
 
   const activateTab = (index: number) => {
     const hash = `#${solutions[index].hubHash}`;
@@ -99,7 +124,10 @@ export function ServicesExplorer() {
 
   return (
     <>
-      <div className="-mx-5 mb-6 min-w-0 overflow-x-auto snap-x snap-mandatory px-5 sm:mx-0 sm:flex sm:justify-start sm:px-0 md:overflow-visible">
+      <div
+        className="-mx-5 mb-6 min-w-0 overflow-x-auto snap-x snap-mandatory px-5 sm:mx-0 sm:flex sm:justify-start sm:px-0 lg:overflow-visible"
+        ref={tabStripRef}
+      >
         <div
           aria-label={servicesPage.solutionsIntro.title}
           aria-orientation="horizontal"

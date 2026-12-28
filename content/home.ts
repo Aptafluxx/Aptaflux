@@ -8,14 +8,14 @@ export const homeContent = {
   },
   metadataTitle: "Aptaflux",
   metadataDescription:
-    "From high-converting websites to mobile applications and connected business systems, we build solutions that help your business attract customers, work smarter, and grow confidently.",
+    "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
   hero: {
     eyebrow: "DIGITAL PARTNER FOR AMBITIOUS BUSINESSES",
     title: "We turn business challenges into digital opportunities.",
     intro:
-      "From high-converting websites to mobile apps and connected business systems, we build solutions that help your business attract customers, work smarter and grow confidently.",
+      "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
     primaryAction: site.callToAction,
-    secondaryAction: "Explore our solutions",
+    secondaryAction: "Explore our services",
     capabilities: [
       "Web development",
       "Mobile apps",
@@ -24,37 +24,37 @@ export const homeContent = {
     ],
   },
   services: {
-    eyebrow: "SOLUTIONS BUILT AROUND YOUR BUSINESS",
+    eyebrow: "SERVICES BUILT AROUND YOUR BUSINESS",
     title: "Start with the problem you need solved",
     intro:
-      "Whether you need to win more customers, simplify operations, or build a complete digital product, we bring the strategy, design, and technology together.",
+      "Whether you need a website, less manual work or a custom application, we bring strategy, design and technology together.",
     solutions: [
       {
         ...serviceCatalog["conversion-engine"],
         number: "01 /",
-        promise: "Turn your online presence into a customer acquisition channel.",
-        shortDescription: "Turn website visits into more enquiries.",
+        promise: "Websites that turn visitors into customers.",
+        shortDescription: "Professional websites that bring inquiries and bookings.",
         scope:
-          "Websites, landing pages, SEO foundations, inquiry systems, and booking integrations.",
-        bestFor: "Businesses that want more inquiries and bookings from their website.",
+          "Business sites, landing pages, e-commerce, booking sites, redesigns and UI/UX design.",
+        bestFor: "Businesses that want a credible website.",
       },
       {
         ...serviceCatalog["business-automation"],
         number: "02 /",
-        promise: "Spend less time on repetitive tasks and more time growing your business.",
-        shortDescription: "Automate repetitive work.",
+        promise: "Automate repetitive work. Save valuable time.",
+        shortDescription: "Connect your tools and cut manual tasks.",
         scope:
-          "Workflow automation, API integrations, dashboards, and notifications.",
+          "Workflows, inquiry management, email follow-ups, integrations and limited AI features.",
         bestFor: "Teams spending too much time on repetitive work.",
       },
       {
         ...serviceCatalog["digital-platforms"],
         number: "03 /",
-        promise: "Bring your business operations into one connected digital ecosystem.",
-        shortDescription: "Connect operations in one platform.",
+        promise: "Custom applications built around your business.",
+        shortDescription: "Mobile and web apps for customers and teams.",
         scope:
-          "Mobile applications, web portals, admin dashboards, backend systems, and integrations.",
-        bestFor: "Businesses ready to run operations through their own app or portal.",
+          "Android and iOS apps, web applications, portals, dashboards, backend and UI/UX design.",
+        bestFor: "Businesses that need an app for customers or staff.",
       },
     ],
     bestForLabel: "Best for",
@@ -87,7 +87,7 @@ export const homeContent = {
       {
         number: "02",
         title: "Strategize",
-        text: "We define the right solution, deliverables, timeline, and success measures.",
+        text: "We define the right solution, deliverables and timeline.",
       },
       {
         number: "03",
@@ -97,7 +97,7 @@ export const homeContent = {
       {
         number: "04",
         title: "Launch & Optimize",
-        text: "We test, deploy, measure performance, and support continued improvements.",
+        text: "We test, deploy and support continued improvements.",
       },
     ],
   },

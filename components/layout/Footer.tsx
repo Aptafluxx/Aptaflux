@@ -106,9 +106,9 @@ export function Footer() {
               </ul>
             </nav>
 
-            <nav aria-label="Footer solutions">
+            <nav aria-label="Footer services">
               <h2 className="text-[13px] font-semibold text-band-fg/60">
-                Solutions
+                Services
               </h2>
               <ul className="mt-4 space-y-2.5">
                 {serviceNavigation.map((solution) => (

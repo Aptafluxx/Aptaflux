@@ -320,7 +320,7 @@ export const work: WorkProject[] = [
     name: "WristSync",
     type: "portfolio",
     client: "Portfolio project",
-    featured: true,
+    featured: false,
     platform: "Android",
     facts: [
       { value: "3", label: "Architecture layers" },
@@ -687,7 +687,7 @@ export const work: WorkProject[] = [
     name: "LeadFlow",
     type: "portfolio",
     client: "Portfolio project",
-    featured: false,
+    featured: true,
     platform: "Web",
     kind: "website",
     solutionSlug: "business-automation",

@@ -1,13 +1,13 @@
 export const aboutContent = {
   metadataTitle: "About Aptaflux: websites and apps agency",
   metadataDescription:
-    "Aptaflux designs and builds custom websites, mobile apps and business platforms. See how we work and what we build.",
+    "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
   header: {
     badge: "About Aptaflux",
     titleLineOne: "Websites and apps for businesses",
     titleLineTwo: "ready to move ahead.",
     introduction:
-      "Aptaflux is a multi-service agency building custom websites, mobile apps and business platforms. See how we work and what we build.",
+      "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
   },
   story: {
     eyebrow: "Our story",
@@ -26,8 +26,8 @@ export const aboutContent = {
     mobileApps: "mobile apps",
     solutions: {
       value: "3",
-      label: "Solutions",
-      sub: "Conversion, automation, platforms",
+      label: "Services",
+      sub: "Websites, automation, applications",
     },
     toolkit: {
       value: "Flutter · Next.js · Firebase",

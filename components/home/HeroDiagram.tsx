@@ -1,12 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import {
-  Database,
-  Globe,
-  Plug,
-  Server,
-  Smartphone,
-  Users,
-} from "lucide-react";
+import { Database, Globe, Plug, Server, Smartphone, Users } from "lucide-react";
 
 type DiagramNode =
   | "customers"
@@ -53,9 +46,7 @@ function DiagramCard({
         strokeWidth={1.75}
       />
       <div className="min-w-0">
-        <p className="font-body text-[17px] font-semibold leading-6">
-          {title}
-        </p>
+        <p className="font-body text-[17px] font-semibold leading-6">{title}</p>
         <p
           className={`mt-0.5 text-small leading-snug ${
             emphasized ? "text-band-fg/80" : "text-muted"
@@ -220,15 +211,12 @@ export function HeroDiagram() {
             subtitle="Browse and enquire"
             title="Website"
           />
-          <MobileConnector
-            connects="website mobile-app"
-            sequence="platforms"
-          />
+          <MobileConnector connects="website mobile-app" sequence="platforms" />
           <DiagramCard
             icon={Smartphone}
             node="mobile-app"
             subtitle="Access services on the go"
-            title="Mobile app"
+            title="Web and mobile apps"
           />
         </div>
 
@@ -263,7 +251,7 @@ export function HeroDiagram() {
             keepSubtitleOnOneLine
             icon={Plug}
             node="integrations"
-            subtitle="Payments, email, CRM"
+            subtitle="Automation, email, CRM"
             title="Integrations"
           />
           <MobileConnector

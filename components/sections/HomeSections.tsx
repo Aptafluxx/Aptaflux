@@ -47,7 +47,7 @@ export function HomeSections() {
             return (
               <HomeScrollReveal
                 className="h-full"
-                delay={0.5 + index * 0.08}
+                delay={index * 0.08}
                 key={solution.slug}
               >
                 <Link

@@ -23,7 +23,7 @@ export function FeaturedWork() {
           .map((project, index) => (
             <HomeScrollReveal
               className="h-full"
-              delay={0.5 + index * 0.08}
+              delay={index * 0.08}
               key={project.slug}
             >
               <ProjectCard

@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  motion,
-  useAnimationControls,
-  useReducedMotion,
-  type Variants,
-} from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type HomeScrollRevealProps = {
   children: ReactNode;
@@ -20,58 +14,48 @@ export function HomeScrollReveal({
   children,
   className,
   delay = 0,
-  as = "div",
+  as: Tag = "div",
 }: HomeScrollRevealProps) {
   const ref = useRef<HTMLElement>(null);
-  const controls = useAnimationControls();
-  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (shouldReduceMotion) {
-      controls.set("visible");
+    const element = ref.current;
+    if (
+      !element ||
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      // Never hide something the reader can already see.
+      element.getBoundingClientRect().top < window.innerHeight
+    ) {
       return;
     }
 
-    const element = ref.current;
-    if (!element || !("IntersectionObserver" in window)) return;
-
-    controls.set("hidden");
+    element.dataset.homeReveal = "waiting";
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        void controls.start("visible");
-        observer.unobserve(element);
+        element.dataset.homeReveal = "shown";
+        observer.disconnect();
       },
-      { rootMargin: "-80px 0px" },
+      { rootMargin: "0px 0px -40px" },
     );
 
     observer.observe(element);
-    return () => observer.disconnect();
-  }, [controls, shouldReduceMotion]);
+    return () => {
+      observer.disconnect();
+      delete element.dataset.homeReveal;
+    };
+  }, []);
 
-  const variants: Variants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut", delay },
-    },
-  };
-  const setRef = (element: HTMLElement | null) => {
-    ref.current = element;
-  };
-  const elementProps = {
-    animate: controls,
-    className,
-    initial: "visible" as const,
-    ref: setRef,
-    style: as === "span" ? { display: "inline-block" } : undefined,
-    variants,
-  };
-
-  return as === "span" ? (
-    <motion.span {...elementProps}>{children}</motion.span>
-  ) : (
-    <motion.div {...elementProps}>{children}</motion.div>
+  return (
+    <Tag
+      className={`${Tag === "span" ? "inline-block" : ""} ${className ?? ""}`}
+      ref={(element: HTMLElement | null) => {
+        ref.current = element;
+      }}
+      style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
+    >
+      {children}
+    </Tag>
   );
 }

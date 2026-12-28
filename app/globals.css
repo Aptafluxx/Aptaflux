@@ -1791,3 +1791,15 @@ section[data-tone="raised"] .ui-icon-badge {
     transform: translateY(10px);
   }
 }
+
+/* Home scroll reveal (components/sections/HomeScrollReveal.tsx) */
+[data-home-reveal="waiting"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+[data-home-reveal="shown"] {
+  transition:
+    opacity 500ms ease-out var(--reveal-delay),
+    transform 500ms ease-out var(--reveal-delay);
+}

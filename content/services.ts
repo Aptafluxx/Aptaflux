@@ -4,14 +4,14 @@ import { replyTimeText, site } from "@/content/site";
 
 export const servicesPage = {
   header: {
-    eyebrow: "Solutions built around your business",
+    eyebrow: "Services built around your business",
     metaTitle: "Services: websites, automation and apps",
     metaDescription:
-      "Websites, business automation and custom apps for growing businesses. Explore our three solutions and see how we work from first call to launch.",
-    titlePlain: "Solutions for",
+      "Website design and development, business automation, and mobile and web applications. See what each includes and how we work.",
+    titlePlain: "Services for",
     titleHighlight: "ambitious businesses",
     subtext:
-      "Whether you need to win more customers, simplify operations, or build a complete digital product, we bring strategy, design and technology together.",
+      "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
   },
 
   solutionsIntro: {
@@ -24,36 +24,35 @@ export const servicesPage = {
       ...serviceCatalog["conversion-engine"],
       number: "01",
       metaDescription:
-        "A website built to turn visitors into inquiries and bookings. See what is included, how we start and the projects we have built.",
-      headline: "Turn your online presence into a customer acquisition channel.",
-      problem:
-        "Your website looks fine, but visitors leave without sending an inquiry or booking.",
+        "Business websites, landing pages, online stores and booking sites designed to present your business clearly and bring in inquiries.",
+      headline: "Websites that turn visitors into customers.",
+      problem: "Your website doesn't show what you offer or make it easy to get in touch.",
       includes: [
-        "A website or landing pages built around one goal: inquiries or bookings",
-        "Search-ready foundations: page structure, metadata and fast loading",
-        "Inquiry and booking flows that reach your inbox, with spam protection",
-        "Website code and accounts handed over",
+        "Business websites, landing pages, and restaurant and hospitality sites",
+        "E-commerce, booking and inquiry websites",
+        "UI/UX design and responsive development",
+        "Redesigns and custom website integrations",
       ],
       includesTitle: [
-        "Focused pages",
-        "Search-ready foundations",
-        "Inquiry and booking flows",
-        "Code and accounts",
+        "Websites and landing pages",
+        "Selling and booking",
+        "Design and development",
+        "Redesigns and integrations",
       ],
-      bestFor: "Businesses that want more inquiries and bookings from their website.",
+      bestFor: "Businesses that want a credible website that brings in inquiries or bookings.",
       firstStep: "A discovery call and a review of your current website.",
       proofSlugs: ["ember-fig", "silver-cedar", "travel"],
       signs: [
         "Visitors browse but few send an inquiry or booking request.",
         "Your contact form or booking link is hard to find.",
         "The site is slow or awkward on a phone.",
-        "You cannot tell which pages bring people in.",
+        "The site no longer reflects what your business offers today.",
       ],
       includesDetail: [
-        "Every page leads to one action: send an inquiry or book. We cut what distracts from it.",
-        "Clear page structure, proper metadata and fast loading, so people and search engines can find you.",
-        "Forms and booking requests land in your inbox, with spam protection so you only see real messages.",
-        "Your website code and accounts are handed over to you.",
+        "Sites that build credibility and present what you offer, for businesses including restaurants and hospitality.",
+        "Online stores, booking requests and inquiry forms shaped around how you sell.",
+        "User flows, wireframes and interface design, built to work on phones and desktops.",
+        "We improve an existing site or connect it to the tools you use.",
       ],
       firstStepDetail: {
         we: ["Review your current website and talk through your goals."],
@@ -74,6 +73,10 @@ export const servicesPage = {
         {
           q: "Can visitors book online?",
           a: "We build booking request flows that reach your inbox. Payments and live calendars can be scoped if you need them.",
+        },
+        {
+          q: "Can I hire you for the design only?",
+          a: "Yes. UI/UX design is available on its own: user flows, wireframes, interface design, responsive layouts, prototypes and design handoff.",
         },
       ],
       journeyTitle: "How a visitor becomes an inquiry",
@@ -99,43 +102,43 @@ export const servicesPage = {
         "Every page points to one clear action.",
         "Contact and booking sit where visitors expect them.",
         "Fast and comfortable on a phone.",
-        "You keep the website code and accounts after handover.",
+        "Your offer is current and clearly presented.",
       ],
     },
     {
       ...serviceCatalog["business-automation"],
       number: "02",
       metaDescription:
-        "Cut repetitive work by connecting your forms, messages and tools. See what is included and how we start.",
-      headline: "Spend less time on repetitive tasks and more time growing your business.",
+        "Workflow automation, inquiry management, email follow-ups and integrations that reduce manual work. See what is included and how we start.",
+      headline: "Automate repetitive work. Save valuable time.",
       problem:
-        "Your team repeats the same manual steps: copying data between tools, chasing updates, building reports by hand.",
+        "Your team repeats the same manual steps: copying data between tools, chasing updates and following up from memory.",
       includes: [
-        "A workflow review to find the tasks worth automating",
-        "Integrations between the tools you already use, through their APIs",
-        "A written scope for the agreed automation work",
-        "Notifications and handover documentation, so your team can run it",
+        "Workflow automation and custom business workflows",
+        "Lead and inquiry management, email notifications, follow-ups and reminders",
+        "Third-party integrations and automated data processing",
+        "AI chat assistants where they fit, scoped case by case",
       ],
       includesTitle: [
-        "Workflow review",
-        "Tool integrations",
-        "Written scope",
-        "Alerts and documentation",
+        "Workflows",
+        "Inquiries and follow-ups",
+        "Integrations and data",
+        "AI assistance",
       ],
       bestFor: "Teams spending too much time on repetitive work.",
       firstStep: "A workflow review to find the tasks worth automating.",
       proofSlugs: ["leadflow"],
       signs: [
         "Someone copies the same data between tools every week.",
-        "Reports are built by hand in spreadsheets.",
+        "New inquiries sit unanswered or get lost.",
         "Updates are chased by message or email.",
         "Tasks wait until one person remembers them.",
       ],
       includesDetail: [
-        "We map how work moves through your team and pick the tasks worth automating first.",
-        "We connect the tools you already use through their APIs, so data stops being copied by hand.",
-        "Before we build, you get a written scope of what is included and what is not.",
-        "Alerts when something needs attention, and written documentation so your team can run it.",
+        "We map how work moves and automate the steps worth automating.",
+        "Inquiries are saved, assigned and followed up with notifications and reminders.",
+        "Your tools pass data to each other, so it isn't retyped.",
+        "A limited AI feature, such as a chat assistant, only where it suits the task.",
       ],
       firstStepDetail: {
         we: [
@@ -159,6 +162,10 @@ export const servicesPage = {
           q: "What if a tool has no API?",
           a: "We tell you during the review and suggest alternatives where they exist.",
         },
+        {
+          q: "Do you build AI chatbots?",
+          a: "We offer limited AI integrations, such as a chat assistant, when it suits the task. We confirm what is possible before agreeing the scope.",
+        },
       ],
       journeyTitle: "How the work moves without you",
       journey: [
@@ -175,13 +182,13 @@ export const servicesPage = {
           text: "Rules handle the repetitive step: update, notify, create.",
         },
         {
-          label: "Report",
-          text: "The result shows on a dashboard your team checks.",
+          label: "Record",
+          text: "The result is logged where your team can check it.",
         },
       ],
       after: [
         "Data moves between tools without retyping.",
-        "Automations connect the tools you already use.",
+        "Every inquiry has an owner and a next step.",
         "The right person is notified when something needs attention.",
         "It is documented, so it does not depend on one person's memory.",
       ],
@@ -190,36 +197,36 @@ export const servicesPage = {
       ...serviceCatalog["digital-platforms"],
       number: "03",
       metaDescription:
-        "One app or portal to run your daily operations, built for web and mobile. See what is included and how we start.",
-      headline: "Bring your business operations into one connected digital ecosystem.",
+        "Android, iOS and web applications for customers and teams: booking, ordering, portals, dashboards and the backend behind them.",
+      headline: "Custom applications built around your business.",
       problem:
-        "Orders, bookings, customers and staff live in different places, and you want one app or portal to run it all.",
+        "Your customers or team need to book, order, track or manage things, and off-the-shelf tools don't fit.",
       includes: [
-        "A mobile app (Flutter, for iOS and Android) and/or a web portal",
-        "An admin dashboard so your team can manage everything",
-        "Backend and database, with integrations to the services you rely on",
-        "A maintenance plan, so the product keeps working after launch",
+        "Android and iOS apps and custom web applications",
+        "Customer and employee portals, booking, ordering and tracking apps",
+        "UI/UX design and admin dashboards",
+        "Backend, APIs and third-party integrations",
       ],
       includesTitle: [
-        "App or portal",
-        "Admin dashboard",
+        "Apps and web applications",
+        "Portals and tools",
+        "Design and dashboards",
         "Backend and integrations",
-        "Maintenance plan",
       ],
-      bestFor: "Businesses ready to run operations through their own app or portal.",
+      bestFor: "Businesses that need an app for customers, staff or their own operations.",
       firstStep: "A scoping session to map users, features and priorities.",
       proofSlugs: ["madang", "wristsync", "gymnestic"],
       signs: [
-        "Operations run on spreadsheets, chat threads and memory.",
+        "Customers have no easy way to book or order.",
         "Off-the-shelf tools do not fit your process.",
         "Your tools do not talk to each other.",
-        "A manual process limits how many customers you can serve.",
+        "Information is spread across spreadsheets and chats.",
       ],
       includesDetail: [
-        "A Flutter mobile app for iOS and Android, a web portal, or both, shaped around how your users work.",
-        "A back office where your team manages content, bookings or users without calling a developer.",
-        "The server, data and integrations behind the product, connected to the services you already rely on.",
-        "Agreed support after launch, so fixes and updates do not depend on luck.",
+        "Mobile apps, web applications or both, shaped around how people use them.",
+        "Booking, ordering, tracking, monitoring and business management.",
+        "User flows, interfaces and prototypes, plus a back office for your team.",
+        "The server, data and APIs behind the product, with agreed support after launch.",
       ],
       firstStepDetail: {
         we: ["Map users, features and priorities in a scoping session."],
@@ -240,6 +247,10 @@ export const servicesPage = {
         {
           q: "What happens after launch?",
           a: "A maintenance plan covers fixes and updates, agreed before launch.",
+        },
+        {
+          q: "Can I hire you for the design only?",
+          a: "Yes. UI/UX design is available on its own: user flows, wireframes, interface design, responsive layouts, prototypes and design handoff.",
         },
       ],
       journeyTitle: "How the pieces fit together",
@@ -262,10 +273,10 @@ export const servicesPage = {
         },
       ],
       after: [
-        "One place for your process, not spreadsheets and chat threads.",
+        "Customers can book or order in one place.",
         "Built around your workflow, not a generic tool's.",
-        "Your systems connected instead of separate.",
-        "Room to grow without adding manual steps.",
+        "Your systems are connected.",
+        "Information is managed in one application.",
       ],
     },
   ],
@@ -314,7 +325,7 @@ export const servicesPage = {
 
   includes: {
     eyebrow: "Every project",
-    title: "What you can count on, whichever solution you choose",
+    title: "What you can count on, whichever service you choose",
     items: [
       { title: "Written scope first", text: "You see deliverables, timeline and investment in writing before any work starts." },
       { title: "Previews as we build", text: "You review working builds along the way, not just a finished product at the end." },
@@ -340,12 +351,12 @@ export const servicesPage = {
         a: "It depends on the scope. A focused website is quicker than a mobile app or a connected platform. The proposal breaks the timeline down by stage, so you know what to expect before you commit.",
       },
       {
-        q: "Which solution should I start with?",
+        q: "Which service should I start with?",
         id: "solution-selection",
-        a: "Start with the problem. If you need more inquiries, begin with a Conversion Engine. If your team loses time to manual work, begin with a workflow review. If you want your own app or portal, begin with a scoping session. Tell us your goal and we will recommend the starting point.",
+        a: "Start with the problem. For a website that brings inquiries, choose Website Design & Development. To cut manual work, choose Business Automation. For an app or portal, choose Mobile Apps & Web Applications. If you're unsure, tell us your goal.",
       },
       {
-        q: "Can I combine solutions?",
+        q: "Can I combine services?",
         id: "combine-solutions",
         a: "Yes. Many projects start with one, such as a website, and add another later, such as a portal or integrations. We plan the first stage so the next one can build on it without starting over.",
       },
@@ -359,11 +370,16 @@ export const servicesPage = {
         id: "code-ownership",
         a: "You do. Where possible, hosting, domains and services are set up in your name, and we hand over the code with notes at launch.",
       },
+      {
+        q: "Can I hire you for the design only?",
+        id: "design-only",
+        a: "Yes. UI/UX design is available on its own: user flows, wireframes, interface design, responsive layouts, prototypes and design handoff.",
+      },
     ],
   },
 
   closing: {
-    title: "Not sure which solution fits?",
+    title: "Not sure which service fits?",
     subtext: "Tell us what you are trying to achieve and we will recommend the right starting point.",
     primary: "Talk to us",
     secondary: "See our portfolio",

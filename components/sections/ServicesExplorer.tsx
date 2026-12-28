@@ -201,7 +201,7 @@ export function ServicesExplorer() {
                     className="whitespace-nowrap"
                     href={`/services/${solution.slug}`}
                   >
-                    <span className="md:hidden">Explore solution</span>
+                    <span className="md:hidden">Explore service</span>
                     <span className="hidden md:inline">
                       Explore {solution.name}
                     </span>

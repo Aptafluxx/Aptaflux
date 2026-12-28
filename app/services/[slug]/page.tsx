@@ -404,8 +404,8 @@ export default async function ServicePage(props: ServicePageProps) {
       ) : null}
 
       <Section
-        aria-label="Related solutions"
-        title="Related solutions"
+        aria-label="Related services"
+        title="Related services"
         tone="base"
       >
         <div className="overflow-hidden rounded-lg border border-line bg-bg-raised">

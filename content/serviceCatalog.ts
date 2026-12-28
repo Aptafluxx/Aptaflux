@@ -1,20 +1,20 @@
 export const serviceCatalog = {
   "conversion-engine": {
     slug: "conversion-engine",
-    name: "Conversion Engine",
-    tagline: "More inquiries and bookings",
+    name: "Website Design & Development",
+    tagline: "Websites that bring inquiries",
     hubHash: "conversion-engine",
   },
   "business-automation": {
     slug: "business-automation",
-    name: "Business Automation System",
+    name: "Business Automation",
     tagline: "Less repetitive work",
     hubHash: "business-automation",
   },
   "digital-platforms": {
     slug: "digital-platforms",
-    name: "Digital Operations Platform",
-    tagline: "One app or portal for operations",
+    name: "Mobile Apps & Web Applications",
+    tagline: "Apps built around your business",
     hubHash: "digital-operations",
   },
 } as const;

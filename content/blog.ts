@@ -348,9 +348,9 @@ const allPosts: BlogPost[] = [
     description:
       "Cross-platform or native? A plain-language comparison of Flutter and native iOS and Android apps, and how to choose for a first business app.",
     category: "Apps",
-    date: "2026-12-01",
+    date: "2026-12-28",
     solution: "digital-platforms",
-    draft: true,
+    draft: false,
     blocks: [
       {
         type: "p",

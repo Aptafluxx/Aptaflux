@@ -10,6 +10,8 @@ import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { homeContent } from "@/content/home";
+import type { ComponentType } from "react";
+import type { ServiceSlug } from "@/content/serviceCatalog";
 
 const FeaturedWork = dynamic(
   () =>
@@ -19,7 +21,7 @@ const FeaturedWork = dynamic(
   { loading: () => <div aria-hidden="true" className="min-h-24 bg-card" /> },
 );
 
-const serviceArt = {
+const serviceArt: Record<ServiceSlug, ComponentType<{ className?: string }>> = {
   "conversion-engine": ServiceConversion,
   "business-automation": ServiceAutomation,
   "digital-platforms": ServicePlatform,
@@ -62,7 +64,9 @@ export function HomeSections() {
                     <p className="text-small font-semibold text-brand">
                       {solution.number}
                     </p>
-                    <p className="mt-2 text-body font-semibold">{solution.name}</p>
+                    <p className="mt-2 text-body font-semibold">
+                      {solution.name}
+                    </p>
                     <h3 className="mt-3 font-body text-h3 font-bold tracking-[-0.02em]">
                       {solution.promise}
                     </h3>

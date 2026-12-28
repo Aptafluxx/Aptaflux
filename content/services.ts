@@ -1,4 +1,5 @@
 import { homeContent } from "@/content/home";
+import { serviceCatalog } from "@/content/serviceCatalog";
 import { replyTimeText, site } from "@/content/site";
 
 export const servicesPage = {
@@ -20,9 +21,8 @@ export const servicesPage = {
 
   solutions: [
     {
+      ...serviceCatalog["conversion-engine"],
       number: "01",
-      name: "Conversion Engine",
-      metaTitle: "Conversion Engine",
       metaDescription:
         "A website built to turn visitors into inquiries and bookings. See what is included, how we start and the projects we have built.",
       headline: "Turn your online presence into a customer acquisition channel.",
@@ -42,7 +42,7 @@ export const servicesPage = {
       ],
       bestFor: "Businesses that want more inquiries and bookings from their website.",
       firstStep: "A discovery call and a review of your current website.",
-      proofTitles: ["Ember & Fig", "Silver & Cedar", "Travel"],
+      proofSlugs: ["ember-fig", "silver-cedar", "travel"],
       signs: [
         "Visitors browse but few send an inquiry or booking request.",
         "Your contact form or booking link is hard to find.",
@@ -103,9 +103,8 @@ export const servicesPage = {
       ],
     },
     {
+      ...serviceCatalog["business-automation"],
       number: "02",
-      name: "Business Automation System",
-      metaTitle: "Business Automation System",
       metaDescription:
         "Cut repetitive work by connecting your forms, messages and tools. See what is included and how we start.",
       headline: "Spend less time on repetitive tasks and more time growing your business.",
@@ -125,7 +124,7 @@ export const servicesPage = {
       ],
       bestFor: "Teams spending too much time on repetitive work.",
       firstStep: "A workflow review to find the tasks worth automating.",
-      proofTitles: ["LeadFlow"],
+      proofSlugs: ["leadflow"],
       signs: [
         "Someone copies the same data between tools every week.",
         "Reports are built by hand in spreadsheets.",
@@ -188,9 +187,8 @@ export const servicesPage = {
       ],
     },
     {
+      ...serviceCatalog["digital-platforms"],
       number: "03",
-      name: "Digital Operations Platform",
-      metaTitle: "Digital Operations Platform",
       metaDescription:
         "One app or portal to run your daily operations, built for web and mobile. See what is included and how we start.",
       headline: "Bring your business operations into one connected digital ecosystem.",
@@ -210,7 +208,7 @@ export const servicesPage = {
       ],
       bestFor: "Businesses ready to run operations through their own app or portal.",
       firstStep: "A scoping session to map users, features and priorities.",
-      proofTitles: ["Madang", "WristSync", "Gymnestic"],
+      proofSlugs: ["madang", "wristsync", "gymnestic"],
       signs: [
         "Operations run on spreadsheets, chat threads and memory.",
         "Off-the-shelf tools do not fit your process.",
@@ -333,26 +331,32 @@ export const servicesPage = {
     items: [
       {
         q: "How is a project priced?",
+        id: "project-pricing",
         a: "Every project is different, so we scope it after a discovery call and send a proposal with deliverables, timeline and investment. We don't publish a price list because two projects with the same name can differ a lot in scope. There is no obligation to proceed.",
       },
       {
         q: "How long does a project take?",
+        id: "project-timeline",
         a: "It depends on the scope. A focused website is quicker than a mobile app or a connected platform. The proposal breaks the timeline down by stage, so you know what to expect before you commit.",
       },
       {
         q: "Which solution should I start with?",
+        id: "solution-selection",
         a: "Start with the problem. If you need more inquiries, begin with a Conversion Engine. If your team loses time to manual work, begin with a workflow review. If you want your own app or portal, begin with a scoping session. Tell us your goal and we will recommend the starting point.",
       },
       {
         q: "Can I combine solutions?",
+        id: "combine-solutions",
         a: "Yes. Many projects start with one, such as a website, and add another later, such as a portal or integrations. We plan the first stage so the next one can build on it without starting over.",
       },
       {
         q: "What do you need from me to get started?",
+        id: "getting-started",
         a: "A short description of what you want to achieve, who your customers are, and anything that already exists: a current website, brand assets, or examples you like. A message is enough. We cover the rest in the discovery call.",
       },
       {
         q: "Who owns the code and accounts?",
+        id: "code-ownership",
         a: "You do. Where possible, hosting, domains and services are set up in your name, and we hand over the code with notes at launch.",
       },
     ],
@@ -368,11 +372,11 @@ export const servicesPage = {
 
 const serviceDetails = homeContent.services.solutions.map((service) => {
   const solution = servicesPage.solutions.find(
-    (item) => item.name === service.name,
+    (item) => item.slug === service.slug,
   );
 
   if (!solution) {
-    throw new Error(`Missing services page content for "${service.name}".`);
+    throw new Error(`Missing services page content for "${service.slug}".`);
   }
 
   return {

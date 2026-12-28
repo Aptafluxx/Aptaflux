@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { serviceCatalog } from "@/content/serviceCatalog";
 
 export const homeContent = {
   positioning: {
@@ -29,9 +30,8 @@ export const homeContent = {
       "Whether you need to win more customers, simplify operations, or build a complete digital product, we bring the strategy, design, and technology together.",
     solutions: [
       {
-        slug: "conversion-engine",
+        ...serviceCatalog["conversion-engine"],
         number: "01 /",
-        name: "Conversion Engine",
         promise: "Turn your online presence into a customer acquisition channel.",
         shortDescription: "Turn website visits into more enquiries.",
         scope:
@@ -39,9 +39,8 @@ export const homeContent = {
         bestFor: "Businesses that want more inquiries and bookings from their website.",
       },
       {
-        slug: "business-automation",
+        ...serviceCatalog["business-automation"],
         number: "02 /",
-        name: "Business Automation System",
         promise: "Spend less time on repetitive tasks and more time growing your business.",
         shortDescription: "Automate repetitive work.",
         scope:
@@ -49,9 +48,8 @@ export const homeContent = {
         bestFor: "Teams spending too much time on repetitive work.",
       },
       {
-        slug: "digital-platforms",
+        ...serviceCatalog["digital-platforms"],
         number: "03 /",
-        name: "Digital Operations Platform",
         promise: "Bring your business operations into one connected digital ecosystem.",
         shortDescription: "Connect operations in one platform.",
         scope:
@@ -143,11 +141,6 @@ export const homeContent = {
     explore: "Explore",
     services: "Services",
     contact: "Contact",
-    serviceLinks: [
-      "Conversion Engine",
-      "Business Automation System",
-      "Digital Operations Platform",
-    ],
     legalLinks: [
       { label: "Privacy policy", href: "/privacy" },
       { label: "Terms of use", href: "/terms" },

@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import type { ServiceSlug } from "@/content/serviceCatalog";
 
 export type WorkArtKey = "EmberFig" | "ProjectCover";
 export type ProjectSlug =
@@ -31,7 +32,7 @@ export type WorkProject = {
   facts?: { value: string; label: string }[];
   sidebarFacts?: { value: string; label: string }[];
   kind: "website" | "mobile";
-  solutionSlug?: "conversion-engine" | "business-automation" | "digital-platforms";
+  solutionSlug?: ServiceSlug;
   liveUrl?: string;
   services: string[];
   stack: string[];
@@ -54,10 +55,10 @@ export type WorkProject = {
   storyCards?: (
     | { kind: "info"; headline: string; points: string[] }
     | {
-        kind: "numbered";
-        headline: string;
-        items: { title: string; text: string }[];
-      }
+      kind: "numbered";
+      headline: string;
+      items: { title: string; text: string }[];
+    }
     | { kind: "check"; headline: string; points: string[] }
   )[];
   cover: WorkArtKey;

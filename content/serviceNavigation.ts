@@ -4,30 +4,26 @@ import {
   Workflow,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { servicesContent } from "@/content/services";
+import { serviceCatalogItems } from "@/content/serviceCatalog";
+import type { ServiceSlug } from "@/content/serviceCatalog";
 
-type ServiceNavigationSlug =
-  (typeof servicesContent.services)[number]["slug"];
-
-const serviceNavigationDetails = {
+const serviceNavigationDetails: Record<ServiceSlug, { icon: LucideIcon }> = {
   "conversion-engine": {
-    tagline: "More inquiries and bookings",
     icon: MousePointerClick,
   },
   "business-automation": {
-    tagline: "Less repetitive work",
     icon: Workflow,
   },
   "digital-platforms": {
-    tagline: "One app or portal for operations",
     icon: LayoutDashboard,
   },
-} satisfies Record<ServiceNavigationSlug, { tagline: string; icon: LucideIcon }>;
+};
 
-export const serviceNavigation = servicesContent.services.map(
-  ({ name, slug }) => ({
+export const serviceNavigation = serviceCatalogItems.map(
+  ({ name, slug, tagline }) => ({
+    slug,
     title: name,
-    tagline: serviceNavigationDetails[slug].tagline,
+    tagline,
     href: `/services/${slug}`,
     icon: serviceNavigationDetails[slug].icon,
   }),

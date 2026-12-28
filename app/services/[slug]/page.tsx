@@ -29,6 +29,7 @@ import { Card } from "@/components/ui/Card";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { Section } from "@/components/ui/Section";
 import { servicesContent, servicesPage } from "@/content/services";
+import type { ServiceSlug } from "@/content/serviceCatalog";
 import { site } from "@/content/site";
 import { serviceNavigation } from "@/content/serviceNavigation";
 import { work } from "@/content/work";
@@ -40,24 +41,17 @@ type ServicePageProps = {
   params: Promise<{ slug: string }>;
 };
 
-type ServiceSlug = (typeof servicesContent.services)[number]["slug"];
-
 const deliverableIcons: Record<ServiceSlug, readonly LucideIcon[]> = {
-  "conversion-engine": [
-    MousePointerClick,
-    Search,
-    CalendarCheck,
-    BarChart3,
-  ],
+  "conversion-engine": [MousePointerClick, Search, CalendarCheck, BarChart3],
   "business-automation": [ClipboardCheck, Plug, BarChart3, Bell],
   "digital-platforms": [Smartphone, LayoutDashboard, Plug, Gauge],
 };
 
-function getSolution(name: string) {
-  const solution = servicesPage.solutions.find((item) => item.name === name);
+function getSolution(slug: string) {
+  const solution = servicesPage.solutions.find((item) => item.slug === slug);
 
   if (!solution) {
-    throw new Error(`Missing service page content for "${name}".`);
+    throw new Error(`Missing service page content for "${slug}".`);
   }
 
   return solution;
@@ -77,10 +71,10 @@ export async function generateMetadata(
     notFound();
   }
 
-  const solution = getSolution(service.name);
+  const solution = getSolution(service.slug);
 
   return createPageMetadata({
-    title: solution.metaTitle,
+    title: solution.name,
     description: solution.metaDescription,
     path: `/services/${service.slug}`,
     canonical: true,
@@ -96,12 +90,12 @@ export default async function ServicePage(props: ServicePageProps) {
     notFound();
   }
 
-  const solution = getSolution(service.name);
+  const solution = getSolution(service.slug);
   const relatedServices = servicesContent.services
     .filter((item) => item.slug !== service.slug)
     .map((related) => {
       const navigation = serviceNavigation.find(
-        (item) => item.href === `/services/${related.slug}`,
+        (item) => item.slug === related.slug,
       );
 
       if (!navigation) {
@@ -112,8 +106,8 @@ export default async function ServicePage(props: ServicePageProps) {
 
       return { ...related, tagline: navigation.tagline };
     });
-  const proofProjects = solution.proofTitles.flatMap((title) => {
-    const project = work.find((item) => item.name === title);
+  const proofProjects = solution.proofSlugs.flatMap((slug) => {
+    const project = work.find((item) => item.slug === slug);
     return project ? [project] : [];
   });
   const faqItems = [
@@ -122,11 +116,7 @@ export default async function ServicePage(props: ServicePageProps) {
       answer: a,
     })),
     ...servicesPage.faq.items
-      .filter(
-        ({ q }) =>
-          q === "How is a project priced?" ||
-          q === "Who owns the code and accounts?",
-      )
+      .filter(({ id }) => id === "project-pricing" || id === "code-ownership")
       .map(({ q, a }) => ({
         question: q,
         answer: a,
@@ -172,7 +162,10 @@ export default async function ServicePage(props: ServicePageProps) {
         id="solution-hero"
         tone="alt"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 opacity-40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 opacity-40"
+        >
           <HeroBackdrop />
         </div>
         <div className="relative z-10">
@@ -221,14 +214,8 @@ export default async function ServicePage(props: ServicePageProps) {
         </div>
       </Section>
 
-      <Section
-        aria-label="The problem"
-        className="!pb-6 md:!pb-8"
-        tone="base"
-      >
-        <p className="text-small font-semibold text-brand">
-          The problem
-        </p>
+      <Section aria-label="The problem" className="!pb-6 md:!pb-8" tone="base">
+        <p className="text-small font-semibold text-brand">The problem</p>
         <h2 className="mt-4 max-w-[30ch] font-body text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight tracking-[-0.03em]">
           {solution.problem}
         </h2>
@@ -274,10 +261,7 @@ export default async function ServicePage(props: ServicePageProps) {
         </div>
       </Section>
 
-      <Section
-        aria-label="How it works"
-        tone="base"
-      >
+      <Section aria-label="How it works" tone="base">
         <div
           className="rounded-[clamp(1.5rem,3vw,2.5rem)] bg-band px-5 py-10 text-band-fg sm:px-8 sm:py-14 lg:px-10 lg:py-20"
           data-theme="dark"
@@ -364,10 +348,7 @@ export default async function ServicePage(props: ServicePageProps) {
             ))}
           </div>
           <div className="mt-7 flex flex-col gap-3 md:flex-row md:items-center">
-            <Button
-              className="w-full !rounded-full md:w-auto"
-              href="/contact"
-            >
+            <Button className="w-full !rounded-full md:w-auto" href="/contact">
               {site.callToAction}
             </Button>
             <Link

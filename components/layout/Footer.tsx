@@ -7,12 +7,7 @@ import { site } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { isRealSocialUrl } from "@/lib/social-links";
-
-const solutions = [
-  { label: "Conversion Engine", slug: "conversion-engine" },
-  { label: "Business Automation System", slug: "business-automation" },
-  { label: "Digital Operations Platform", slug: "digital-platforms" },
-];
+import { serviceNavigation } from "@/content/serviceNavigation";
 
 function scrollToTop() {
   window.scrollTo({
@@ -38,11 +33,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-7xl px-6 pb-6 pt-12 lg:pt-14">
         <div className="grid gap-y-12 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-5">
-            <Link
-              aria-label={site.brand}
-              className="inline-flex"
-              href="/"
-            >
+            <Link aria-label={site.brand} className="inline-flex" href="/">
               <Logo />
             </Link>
             <p className="mt-4 text-[17px] leading-relaxed lg:whitespace-nowrap">
@@ -120,19 +111,18 @@ export function Footer() {
                 Solutions
               </h2>
               <ul className="mt-4 space-y-2.5">
-                {solutions.map((solution) => (
+                {serviceNavigation.map((solution) => (
                   <li key={solution.slug}>
                     <Link
                       className="text-[15px] text-band-fg/78 transition-colors hover:text-band-fg hover:underline hover:decoration-brand hover:underline-offset-4"
-                      href={`/services/${solution.slug}`}
+                      href={solution.href}
                     >
-                      {solution.label}
+                      {solution.title}
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
-
           </div>
         </div>
 

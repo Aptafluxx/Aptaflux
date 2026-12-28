@@ -5,11 +5,12 @@ import type { ComponentType, ReactNode } from "react";
 import { ServiceAutomation } from "@/components/art/ServiceAutomation";
 import { ServiceConversion } from "@/components/art/ServiceConversion";
 import { ServicePlatform } from "@/components/art/ServicePlatform";
+import type { ServiceSlug } from "@/content/serviceCatalog";
 
-const serviceArt: Record<string, ComponentType<{ className?: string }>> = {
-  "Conversion Engine": ServiceConversion,
-  "Business Automation System": ServiceAutomation,
-  "Digital Operations Platform": ServicePlatform,
+const serviceArt: Record<ServiceSlug, ComponentType<{ className?: string }>> = {
+  "conversion-engine": ServiceConversion,
+  "business-automation": ServiceAutomation,
+  "digital-platforms": ServicePlatform,
 };
 
 type ServiceStageProps = {
@@ -17,7 +18,7 @@ type ServiceStageProps = {
   className?: string;
   footer?: ReactNode;
   isActive?: boolean;
-  serviceName: string;
+  serviceSlug: ServiceSlug;
 };
 
 export function ServiceStage({
@@ -25,13 +26,13 @@ export function ServiceStage({
   className = "",
   footer,
   isActive = true,
-  serviceName,
+  serviceSlug,
 }: ServiceStageProps) {
   const shouldReduceMotion = useReducedMotion();
-  const Illustration = serviceArt[serviceName];
+  const Illustration = serviceArt[serviceSlug];
 
   if (!Illustration) {
-    throw new Error(`Missing service illustration for "${serviceName}".`);
+    throw new Error(`Missing service illustration for "${serviceSlug}".`);
   }
 
   return (

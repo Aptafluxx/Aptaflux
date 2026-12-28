@@ -29,6 +29,7 @@ import { ProjectCard } from "@/components/work/ProjectCard";
 import { ProjectGallery } from "@/components/work/ProjectGallery";
 import { TechnologyChip } from "@/components/work/ProjectMeta";
 import { work, workPageContent } from "@/content/work";
+import { serviceCatalog } from "@/content/serviceCatalog";
 import { createPageMetadata } from "@/lib/metadata";
 
 type WorkPageProps = {
@@ -224,8 +225,8 @@ export default async function ProjectPage(props: WorkPageProps) {
                       href={`/services/${
                         project.solutionSlug ??
                         (project.kind === "website"
-                          ? "conversion-engine"
-                          : "digital-platforms")
+                          ? serviceCatalog["conversion-engine"].slug
+                          : serviceCatalog["digital-platforms"].slug)
                       }`}
                       key={service}
                     >
@@ -361,7 +362,9 @@ export default async function ProjectPage(props: WorkPageProps) {
             {project.storyCards ? (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {project.storyCards.map((storyCard, index) => {
-                  const StoryIcon = [Target, Compass, Layers3, TrendingUp][index];
+                  const StoryIcon = [Target, Compass, Layers3, TrendingUp][
+                    index
+                  ];
                   return (
                     <Reveal
                       className="h-full"
@@ -437,9 +440,15 @@ export default async function ProjectPage(props: WorkPageProps) {
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {storyTimeline.map((step, index) => {
-                  const StoryIcon = [Target, Compass, Layers3, TrendingUp][index];
+                  const StoryIcon = [Target, Compass, Layers3, TrendingUp][
+                    index
+                  ];
                   return (
-                    <Reveal className="h-full" delay={index * 0.06} key={step.label}>
+                    <Reveal
+                      className="h-full"
+                      delay={index * 0.06}
+                      key={step.label}
+                    >
                       <Card className="h-full border-accent/30 border-t-4 border-t-accent p-5 sm:p-6">
                         <IconBadge icon={StoryIcon} />
                         <h2 className="mt-5 text-[20px] font-bold leading-tight">
@@ -497,8 +506,15 @@ export default async function ProjectPage(props: WorkPageProps) {
                   </h2>
                   <ul className="mt-4 space-y-3">
                     {project.story.challenge.points.map((point) => (
-                      <li className="flex items-start gap-2 text-[15px] leading-relaxed" key={point}>
-                        <CircleAlert aria-hidden="true" className="mt-0.5 shrink-0 text-accent/70" size={17} />
+                      <li
+                        className="flex items-start gap-2 text-[15px] leading-relaxed"
+                        key={point}
+                      >
+                        <CircleAlert
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0 text-accent/70"
+                          size={17}
+                        />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -518,7 +534,9 @@ export default async function ProjectPage(props: WorkPageProps) {
                           {index + 1}
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-[15px] font-bold">{step.title}</span>
+                          <span className="block text-[15px] font-bold">
+                            {step.title}
+                          </span>
                           <span className="mt-0.5 block text-[14px] leading-relaxed text-muted">
                             {step.text}
                           </span>
@@ -536,9 +554,16 @@ export default async function ProjectPage(props: WorkPageProps) {
                   </h2>
                   <ul className="mt-4 space-y-3">
                     {project.story.outcome.points.map((point) => (
-                      <li className="flex items-start gap-2 text-[15px] leading-relaxed" key={point}>
+                      <li
+                        className="flex items-start gap-2 text-[15px] leading-relaxed"
+                        key={point}
+                      >
                         <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-brand-fg">
-                          <Check aria-hidden="true" size={13} strokeWidth={2.5} />
+                          <Check
+                            aria-hidden="true"
+                            size={13}
+                            strokeWidth={2.5}
+                          />
                         </span>
                         <span>{point}</span>
                       </li>
@@ -553,7 +578,11 @@ export default async function ProjectPage(props: WorkPageProps) {
             {storyItems.map((item, index) => {
               const Icon = item.icon;
               return (
-                <Reveal className="h-full" delay={index * 0.06} key={item.label}>
+                <Reveal
+                  className="h-full"
+                  delay={index * 0.06}
+                  key={item.label}
+                >
                   <Card className="h-full border-accent/30 border-t-4 border-t-accent p-5 sm:p-6">
                     <IconBadge icon={Icon} />
                     <h2 className="mt-5 font-body text-h3 font-bold tracking-[-0.02em]">

@@ -1,3 +1,5 @@
+import type { ServiceSlug } from "@/content/serviceCatalog";
+
 export type BlogCategory = "Websites" | "Apps" | "Process";
 
 export type BlogBlock =
@@ -12,7 +14,7 @@ export type BlogPost = {
   category: BlogCategory;
   date: string;
   updated?: string;
-  solution: "conversion-engine" | "business-automation" | "digital-platforms";
+  solution: ServiceSlug;
   draft: boolean;
   blocks: BlogBlock[];
 };

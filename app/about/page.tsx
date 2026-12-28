@@ -24,6 +24,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { aboutContent } from "@/content/about";
 import { servicesContent } from "@/content/services";
+import type { ServiceSlug } from "@/content/serviceCatalog";
 import { work, workPageContent } from "@/content/work";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -33,10 +34,7 @@ export const metadata: Metadata = createPageMetadata({
   path: "/about",
 });
 
-const serviceIcons: Record<
-  (typeof servicesContent.services)[number]["slug"],
-  LucideIcon
-> = {
+const serviceIcons: Record<ServiceSlug, LucideIcon> = {
   "conversion-engine": Globe,
   "business-automation": Workflow,
   "digital-platforms": Smartphone,
@@ -48,8 +46,12 @@ const toolkitIcons = [Smartphone, Globe, Database, Bluetooth] as const;
 
 export default function AboutPage() {
   const projectCount = work.length;
-  const websiteCount = work.filter((project) => project.kind === "website").length;
-  const mobileAppCount = work.filter((project) => project.kind === "mobile").length;
+  const websiteCount = work.filter(
+    (project) => project.kind === "website",
+  ).length;
+  const mobileAppCount = work.filter(
+    (project) => project.kind === "mobile",
+  ).length;
   const glanceItems = [
     {
       value: String(projectCount),
@@ -111,7 +113,10 @@ export default function AboutPage() {
                   const Icon = glanceIcons[index];
 
                   return (
-                    <div className="flex gap-4 py-5 first:pt-0 last:pb-0" key={item.label}>
+                    <div
+                      className="flex gap-4 py-5 first:pt-0 last:pb-0"
+                      key={item.label}
+                    >
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
                         <Icon aria-hidden="true" size={20} />
                       </span>
@@ -152,7 +157,11 @@ export default function AboutPage() {
             const Icon = serviceIcons[service.slug];
 
             return (
-              <Reveal className="h-full" delay={index * 0.06} key={service.slug}>
+              <Reveal
+                className="h-full"
+                delay={index * 0.06}
+                key={service.slug}
+              >
                 <Link
                   aria-label={`${aboutContent.services.linkLabel}: ${service.name}`}
                   className="group block h-full rounded-lg focus-visible:outline-offset-4"
@@ -206,10 +215,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section
-        aria-label={aboutContent.processSummary.heading}
-        tone="alt"
-      >
+      <Section aria-label={aboutContent.processSummary.heading} tone="alt">
         <div className="max-w-3xl">
           <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
             {aboutContent.processSummary.heading}

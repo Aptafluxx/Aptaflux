@@ -6,15 +6,10 @@ import { Check } from "lucide-react";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { Button } from "@/components/ui/Button";
 import { ServiceStage } from "@/components/sections/ServiceStage";
-import { servicesContent, servicesPage } from "@/content/services";
+import { servicesPage } from "@/content/services";
+import { serviceCatalog } from "@/content/serviceCatalog";
 import { LinkPreview } from "@/components/ui/LinkPreview";
 import { work } from "@/content/work";
-
-const solutionHashes = [
-  "conversion-engine",
-  "business-automation",
-  "digital-operations",
-] as const;
 
 const hashListeners = new Set<() => void>();
 
@@ -31,8 +26,8 @@ function subscribeToHash(listener: () => void) {
 }
 
 function getActiveIndexFromHash() {
-  const hashIndex = solutionHashes.findIndex(
-    (hash) => hash === window.location.hash.slice(1),
+  const hashIndex = solutions.findIndex(
+    (solution) => solution.hubHash === window.location.hash.slice(1),
   );
   return hashIndex >= 0 ? hashIndex : 0;
 }
@@ -46,26 +41,20 @@ function notifyHashListeners() {
 }
 
 const solutions = servicesPage.solutions.map((solution) => {
-  const service = servicesContent.services.find(
-    (item) => item.name === solution.name,
-  );
-
-  if (!service) {
-    throw new Error(`Missing service page route for "${solution.name}".`);
-  }
-
   return {
     ...solution,
-    slug: service.slug,
-    proofProjects: solution.proofTitles.flatMap((title) => {
-      const project = work.find((item) => item.name === title);
+    hubHash: serviceCatalog[solution.slug].hubHash,
+    proofProjects: solution.proofSlugs.flatMap((slug) => {
+      const project = work.find((item) => item.slug === slug);
       return project
-        ? [{
-            title,
-            slug: project.slug,
-            image: project.images?.cover,
-            portrait: project.kind === "mobile",
-          }]
+        ? [
+            {
+              title: project.name,
+              slug: project.slug,
+              image: project.images?.cover,
+              portrait: project.kind === "mobile",
+            },
+          ]
         : [];
     }),
   };
@@ -80,7 +69,7 @@ export function ServicesExplorer() {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activateTab = (index: number) => {
-    const hash = `#${solutionHashes[index]}`;
+    const hash = `#${solutions[index].hubHash}`;
     window.history.replaceState(
       window.history.state,
       "",
@@ -117,16 +106,16 @@ export function ServicesExplorer() {
           className="glass flex w-max min-w-full gap-1 rounded-full border border-line bg-bg-raised p-1 sm:w-fit sm:min-w-0"
           role="tablist"
         >
-          {servicesPage.solutions.map((solution, index) => (
+          {solutions.map((solution, index) => (
             <button
-              aria-controls={`services-panel-${solutionHashes[index]}`}
+              aria-controls={`services-panel-${solution.hubHash}`}
               aria-selected={activeIndex === index}
               className={`shrink-0 snap-center whitespace-nowrap rounded-full px-4 py-2.5 text-small font-semibold transition-colors motion-reduce:transition-none md:px-3 ${
                 activeIndex === index
                   ? "bg-brand text-brand-fg"
                   : "text-fg hover:bg-bg"
               }`}
-              id={`services-tab-${solutionHashes[index]}`}
+              id={`services-tab-${solution.hubHash}`}
               key={solution.number}
               onClick={() => activateTab(index)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
@@ -150,13 +139,13 @@ export function ServicesExplorer() {
           return (
             <div
               aria-hidden={!isActive}
-              aria-labelledby={`services-tab-${solutionHashes[index]}`}
+              aria-labelledby={`services-tab-${solution.hubHash}`}
               className={`min-w-0 gap-6 rounded-lg border border-line bg-bg-raised p-5 transition-[opacity,visibility] duration-200 motion-reduce:transition-none sm:gap-8 sm:p-8 lg:grid-cols-[1.16fr_0.84fr] lg:gap-10 lg:p-10 ${
                 isActive
                   ? "grid visible opacity-100 md:col-start-1 md:row-start-1"
                   : "hidden md:col-start-1 md:row-start-1 md:grid md:invisible md:opacity-0"
               }`}
-              id={`services-panel-${solutionHashes[index]}`}
+              id={`services-panel-${solution.hubHash}`}
               inert={!isActive}
               key={solution.number}
               role="tabpanel"
@@ -251,7 +240,7 @@ export function ServicesExplorer() {
                     ) : null
                   }
                   isActive={isActive}
-                  serviceName={solution.name}
+                  serviceSlug={solution.slug}
                 />
               </div>
             </div>

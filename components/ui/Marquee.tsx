@@ -8,7 +8,6 @@ import {
   siReact,
   siTypescript,
 } from "simple-icons";
-import { useReducedMotion } from "framer-motion";
 import { homeContent } from "@/content/home";
 
 const icons = [
@@ -48,20 +47,17 @@ export function Marquee({
   className?: string;
   static?: boolean;
 }) {
-  const reducedMotion = useReducedMotion();
-  const isStatic = staticLayout || reducedMotion;
-
   return (
     <div
       aria-label={technologies.map(({ name }) => name).join(", ")}
-      className={`tech-marquee-viewport ${staticLayout ? "tech-marquee-static" : reducedMotion ? "tech-marquee-reduced" : ""} ${className}`}
+      className={`tech-marquee-viewport ${staticLayout ? "tech-marquee-static" : ""} ${className}`}
       role="group"
     >
       <div className="tech-marquee-track flex w-max items-center">
         <ul className="tech-marquee-group flex shrink-0 items-center gap-10 pr-10">
           <TechnologyItems />
         </ul>
-        {!isStatic ? (
+        {!staticLayout ? (
           <ul
             aria-hidden="true"
             className="tech-marquee-group tech-marquee-duplicate flex shrink-0 items-center gap-10 pr-10"

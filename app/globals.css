@@ -1141,26 +1141,6 @@ section[data-tone="raised"] .ui-icon-badge {
   padding-right: 0;
 }
 
-.tech-marquee-reduced {
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-.tech-marquee-reduced::-webkit-scrollbar {
-  display: none;
-}
-
-.tech-marquee-reduced .tech-marquee-track {
-  animation: none;
-}
-
-.tech-marquee-reduced .tech-marquee-duplicate {
-  display: none;
-}
-
 .hero-backdrop-glow {
   background: radial-gradient(ellipse at center, rgb(var(--accent) / 0.08), transparent 68%);
 }
@@ -1298,13 +1278,23 @@ section[data-tone="raised"] .ui-icon-badge {
     animation: none !important;
   }
 
-  .tech-marquee-viewport {
+  .tech-marquee-viewport:not(.tech-marquee-static) {
     overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-mask-image: none;
     mask-image: none;
   }
 
-  .tech-marquee-duplicate {
+  .tech-marquee-viewport:not(.tech-marquee-static)::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tech-marquee-viewport:not(.tech-marquee-static) .tech-marquee-track {
+    animation: none;
+  }
+
+  .tech-marquee-viewport:not(.tech-marquee-static) .tech-marquee-duplicate {
     display: none;
   }
 

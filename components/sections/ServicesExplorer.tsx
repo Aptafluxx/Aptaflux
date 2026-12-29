@@ -14,8 +14,8 @@ import { work } from "@/content/work";
 
 const hashListeners = new Set<() => void>();
 const legacyHubHashes: Record<string, ServiceSlug> = {
-  "conversion-engine": "website-design",
-  "digital-operations": "mobile-web-apps",
+  "conversion-engine": "web-development",
+  "digital-operations": "web-application",
 };
 
 function subscribeToHash(listener: () => void) {
@@ -30,15 +30,18 @@ function subscribeToHash(listener: () => void) {
   };
 }
 
-function getActiveIndexFromHash() {
-  const hash = window.location.hash.slice(1);
+function getCurrentHash() {
+  return window.location.hash.slice(1);
+}
+
+function getActiveIndexFromHash(hash: string) {
   const slug = legacyHubHashes[hash] ?? hash;
   const hashIndex = solutions.findIndex((solution) => solution.slug === slug);
   return hashIndex >= 0 ? hashIndex : 0;
 }
 
-function getServerActiveIndex() {
-  return 0;
+function getServerHash() {
+  return "";
 }
 
 function notifyHashListeners() {
@@ -66,37 +69,43 @@ const solutions = servicesPage.solutions.map((solution) => {
 });
 
 export function ServicesExplorer() {
-  const activeIndex = useSyncExternalStore(
+  const activeHash = useSyncExternalStore(
     subscribeToHash,
-    getActiveIndexFromHash,
-    getServerActiveIndex,
+    getCurrentHash,
+    getServerHash,
   );
+  const activeIndex = getActiveIndexFromHash(activeHash);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const tabStripRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const strip = tabStripRef.current;
-    const tab = tabRefs.current[activeIndex];
+    const ensureActiveTabIsVisible = () => {
+      const strip = tabStripRef.current;
+      const tab = tabRefs.current[activeIndex];
 
-    if (!strip || !tab) {
-      return;
-    }
+      if (!strip || !tab) {
+        return;
+      }
 
-    const stripRect = strip.getBoundingClientRect();
-    const tabRect = tab.getBoundingClientRect();
+      const stripRect = strip.getBoundingClientRect();
+      const tabRect = tab.getBoundingClientRect();
 
-    if (tabRect.left < stripRect.left) {
-      strip.scrollBy({
-        left: tabRect.left - stripRect.left,
-        behavior: "smooth",
-      });
-    } else if (tabRect.right > stripRect.right) {
-      strip.scrollBy({
-        left: tabRect.right - stripRect.right,
-        behavior: "smooth",
-      });
-    }
-  }, [activeIndex]);
+      if (tabRect.left < stripRect.left) {
+        strip.scrollLeft += tabRect.left - stripRect.left;
+      } else if (tabRect.right > stripRect.right) {
+        strip.scrollLeft += tabRect.right - stripRect.right;
+      }
+    };
+
+    ensureActiveTabIsVisible();
+    const frame = requestAnimationFrame(ensureActiveTabIsVisible);
+    window.addEventListener("resize", ensureActiveTabIsVisible);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", ensureActiveTabIsVisible);
+    };
+  }, [activeIndex, activeHash]);
 
   const activateTab = (index: number) => {
     const hash = `#${solutions[index].hubHash}`;

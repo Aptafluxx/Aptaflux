@@ -22,9 +22,10 @@ const FeaturedWork = dynamic(
 );
 
 const serviceArt: Record<ServiceSlug, ComponentType<{ className?: string }>> = {
-  "website-design": ServiceConversion,
+  "web-development": ServiceConversion,
   "business-automation": ServiceAutomation,
-  "mobile-web-apps": ServicePlatform,
+  "mobile-app-development": ServicePlatform,
+  "web-application": ServicePlatform,
 } as const;
 
 export function HomeSections() {
@@ -42,7 +43,7 @@ export function HomeSections() {
         }
         tone="alt"
       >
-        <div className="grid auto-rows-fr items-stretch gap-5 lg:grid-cols-3">
+        <div className="grid auto-rows-fr items-stretch gap-5 sm:grid-cols-2">
           {services.solutions.map((solution, index) => {
             const Illustration = serviceArt[solution.slug];
 

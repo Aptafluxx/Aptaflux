@@ -7,12 +7,12 @@ const nextConfig = {
       { source: "/work/:slug", destination: "/portfolio/:slug", permanent: true },
       {
         source: "/services/conversion-engine",
-        destination: "/services/website-design",
+        destination: "/services/web-development",
         permanent: true,
       },
       {
         source: "/services/digital-platforms",
-        destination: "/services/mobile-web-apps",
+        destination: "/services/web-application",
         permanent: true,
       },
     ];

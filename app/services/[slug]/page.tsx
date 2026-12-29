@@ -6,7 +6,6 @@ import {
   Bell,
   CalendarCheck,
   ClipboardCheck,
-  Gauge,
   LayoutDashboard,
   MousePointerClick,
   Plug,
@@ -42,9 +41,10 @@ type ServicePageProps = {
 };
 
 const deliverableIcons: Record<ServiceSlug, readonly LucideIcon[]> = {
-  "website-design": [MousePointerClick, Search, CalendarCheck, BarChart3],
+  "web-development": [MousePointerClick, Search, CalendarCheck, BarChart3],
   "business-automation": [ClipboardCheck, Plug, BarChart3, Bell],
-  "mobile-web-apps": [Smartphone, LayoutDashboard, Plug, Gauge],
+  "mobile-app-development": [Smartphone, CalendarCheck, MousePointerClick, Plug],
+  "web-application": [LayoutDashboard, MousePointerClick, Search, Plug],
 };
 
 function getSolution(slug: string) {

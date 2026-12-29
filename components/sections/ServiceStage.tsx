@@ -8,9 +8,10 @@ import { ServicePlatform } from "@/components/art/ServicePlatform";
 import type { ServiceSlug } from "@/content/serviceCatalog";
 
 const serviceArt: Record<ServiceSlug, ComponentType<{ className?: string }>> = {
-  "website-design": ServiceConversion,
+  "web-development": ServiceConversion,
   "business-automation": ServiceAutomation,
-  "mobile-web-apps": ServicePlatform,
+  "mobile-app-development": ServicePlatform,
+  "web-application": ServicePlatform,
 };
 
 type ServiceStageProps = {

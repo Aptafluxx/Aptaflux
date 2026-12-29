@@ -7,6 +7,7 @@ import {
   Database,
   Globe,
   Layers3,
+  LayoutDashboard,
   MessageSquareText,
   Smartphone,
   Target,
@@ -36,9 +37,10 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 const serviceIcons: Record<ServiceSlug, LucideIcon> = {
-  "website-design": Globe,
+  "web-development": Globe,
   "business-automation": Workflow,
-  "mobile-web-apps": Smartphone,
+  "mobile-app-development": Smartphone,
+  "web-application": LayoutDashboard,
 };
 
 const glanceIcons = [BriefcaseBusiness, Layers3, Code2] as const;
@@ -153,7 +155,7 @@ export default function AboutPage() {
         title={aboutContent.services.title}
         tone="alt"
       >
-        <div className="grid auto-rows-fr items-stretch gap-5 lg:grid-cols-3">
+        <div className="grid auto-rows-fr items-stretch gap-5 sm:grid-cols-2">
           {servicesContent.services.map((service, index) => {
             const Icon = serviceIcons[service.slug];
 

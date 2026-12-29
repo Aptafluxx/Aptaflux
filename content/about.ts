@@ -25,9 +25,9 @@ export const aboutContent = {
     mobileApp: "mobile app",
     mobileApps: "mobile apps",
     solutions: {
-      value: "3",
+      value: "4",
       label: "Services",
-      sub: "Websites, automation, applications",
+      sub: "Websites, automation, mobile, web",
     },
     toolkit: {
       value: "Flutter · Next.js · Firebase",
@@ -36,7 +36,7 @@ export const aboutContent = {
   },
   services: {
     eyebrow: "What we do",
-    title: "Three ways we help",
+    title: "Four ways we help",
     linkLabel: "Learn more",
   },
   principles: {

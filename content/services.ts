@@ -7,7 +7,7 @@ export const servicesPage = {
     eyebrow: "Services built around your business",
     metaTitle: "Services: websites, automation and apps",
     metaDescription:
-      "Website design and development, business automation, and mobile and web applications. See what each includes and how we work.",
+      "Website development, business automation, mobile app development and web applications. See what each includes and how we work.",
     titlePlain: "Services for",
     titleHighlight: "ambitious businesses",
     subtext:
@@ -21,22 +21,22 @@ export const servicesPage = {
 
   solutions: [
     {
-      ...serviceCatalog["website-design"],
+      ...serviceCatalog["web-development"],
       number: "01",
       metaDescription:
-        "Business websites, landing pages, online stores and booking sites designed to present your business clearly and bring in inquiries.",
+        "Web design and development for business websites, landing pages, online stores and booking sites that present your business and bring in inquiries.",
       headline: "Websites that turn visitors into customers.",
       problem: "Your website doesn't show what you offer or make it easy to get in touch.",
       includes: [
+        "UI/UX and web design for phones and desktops",
         "Business websites, landing pages, and restaurant and hospitality sites",
         "E-commerce, booking and inquiry websites",
-        "UI/UX design and responsive development",
         "Redesigns and custom website integrations",
       ],
       includesTitle: [
-        "Websites and landing pages",
+        "Web design",
+        "Web development",
         "Selling and booking",
-        "Design and development",
         "Redesigns and integrations",
       ],
       bestFor: "Businesses that want a credible website that brings in inquiries or bookings.",
@@ -49,9 +49,9 @@ export const servicesPage = {
         "The site no longer reflects what your business offers today.",
       ],
       includesDetail: [
-        "Sites that build credibility and present what you offer, for businesses including restaurants and hospitality.",
+        "Page structure, user flows, wireframes and interface design for phones and desktops.",
+        "We build the design into a fast, responsive website or landing page.",
         "Online stores, booking requests and inquiry forms shaped around how you sell.",
-        "User flows, wireframes and interface design, built to work on phones and desktops.",
         "We improve an existing site or connect it to the tools you use.",
       ],
       firstStepDetail: {
@@ -194,39 +194,39 @@ export const servicesPage = {
       ],
     },
     {
-      ...serviceCatalog["mobile-web-apps"],
+      ...serviceCatalog["mobile-app-development"],
       number: "03",
       metaDescription:
-        "Android, iOS and web applications for customers and teams: booking, ordering, portals, dashboards and the backend behind them.",
-      headline: "Custom applications built around your business.",
+        "Android and iOS app development for booking, ordering, tracking and companion apps, with UI/UX design, backend and store publishing guidance.",
+      headline: "Mobile apps built around your business.",
       problem:
-        "Your customers or team need to book, order, track or manage things, and off-the-shelf tools don't fit.",
+        "Your customers or team need to book, order or track things from their phones, and off-the-shelf apps don't fit.",
       includes: [
-        "Android and iOS apps and custom web applications",
-        "Customer and employee portals, booking, ordering and tracking apps",
-        "UI/UX design and admin dashboards",
+        "Android and iOS apps",
+        "Booking, ordering, tracking and companion apps",
+        "UI/UX design and prototypes",
         "Backend, APIs and third-party integrations",
       ],
       includesTitle: [
-        "Apps and web applications",
-        "Portals and tools",
-        "Design and dashboards",
+        "Mobile apps",
+        "App features",
+        "App design",
         "Backend and integrations",
       ],
-      bestFor: "Businesses that need an app for customers, staff or their own operations.",
+      bestFor: "Businesses whose customers or staff will use an app often on their phones.",
       firstStep: "A scoping session to map users, features and priorities.",
-      proofSlugs: ["madang", "wristsync", "gymnestic", "leadflow"],
+      proofSlugs: ["madang", "wristsync", "gymnestic"],
       signs: [
-        "Customers have no easy way to book or order.",
-        "Off-the-shelf tools do not fit your process.",
-        "Your tools do not talk to each other.",
-        "Information is spread across spreadsheets and chats.",
+        "Customers have no easy way to book or order from their phone.",
+        "Your team works away from a desk.",
+        "You need phone features such as notifications or Bluetooth.",
+        "Off-the-shelf apps do not fit your process.",
       ],
       includesDetail: [
-        "Mobile apps, web applications or both, shaped around how people use them.",
-        "Booking, ordering, tracking, monitoring and business management.",
-        "User flows, interfaces and prototypes, plus a back office for your team.",
-        "The server, data and APIs behind the product, with agreed support after launch.",
+        "Android and iOS apps installed on your users' phones.",
+        "Booking, ordering, tracking, monitoring and device companion features.",
+        "User flows, wireframes, interface design and prototypes before we build.",
+        "The server, data and APIs behind the app, with agreed support after launch.",
       ],
       firstStepDetail: {
         we: ["Map users, features and priorities in a scoping session."],
@@ -237,8 +237,8 @@ export const servicesPage = {
       },
       faqExtra: [
         {
-          q: "Do I need a mobile app, a web portal, or both?",
-          a: "It depends on who uses it and where. We recommend one in the scoping session.",
+          q: "Do I need a mobile app or a web application?",
+          a: "Choose a mobile app if people will use it often on their phones or need device features. Choose a web application if they should open it in any browser without installing anything. We help you decide before scoping.",
         },
         {
           q: "Can the app go on the App Store and Google Play?",
@@ -253,15 +253,97 @@ export const servicesPage = {
           a: "Yes. UI/UX design is available on its own: user flows, wireframes, interface design, responsive layouts, prototypes and design handoff.",
         },
       ],
+      journeyTitle: "How the app fits together",
+      journey: [
+        {
+          label: "Users",
+          text: "Customers or staff open the app.",
+        },
+        {
+          label: "App",
+          text: "They do what they need on their phone.",
+        },
+        {
+          label: "Backend",
+          text: "Data and integrations run behind the scenes.",
+        },
+        {
+          label: "Updates",
+          text: "Fixes and improvements are released through the stores.",
+        },
+      ],
+      after: [
+        "Customers can book or order in the app.",
+        "Your team can work from their phones.",
+        "The app uses the phone features your product needs.",
+        "It is built around your workflow.",
+      ],
+    },
+    {
+      ...serviceCatalog["web-application"],
+      number: "04",
+      metaDescription:
+        "Custom web applications: customer and employee portals, admin dashboards and business tools that run in the browser.",
+      headline: "Web applications that run your work in the browser.",
+      problem:
+        "Your customers, bookings or daily work are spread across spreadsheets and chats, and off-the-shelf tools don't fit.",
+      includes: [
+        "Custom web applications",
+        "Customer and employee portals",
+        "Admin dashboards and business management tools",
+        "Backend, APIs and third-party integrations",
+      ],
+      includesTitle: [
+        "Web applications",
+        "Portals",
+        "Design and dashboards",
+        "Backend and integrations",
+      ],
+      bestFor: "Businesses that need a portal, dashboard or internal tool.",
+      firstStep: "A scoping session to map users, features and priorities.",
+      proofSlugs: ["leadflow"],
+      signs: [
+        "Information is spread across spreadsheets and chats.",
+        "Off-the-shelf tools do not fit your process.",
+        "Your tools do not talk to each other.",
+        "Customers or staff cannot check status themselves.",
+      ],
+      includesDetail: [
+        "Business tools that run in a browser, with nothing to install.",
+        "A place for customers or staff to sign in and get things done.",
+        "User flows and interface design, plus dashboards to manage your data.",
+        "The server, data and APIs behind the application, with agreed support after launch.",
+      ],
+      firstStepDetail: {
+        we: ["Map users, features and priorities in a scoping session."],
+        get: ["A written scope that says what is in the first version."],
+        need: [
+          "Who will use it, your current process (even if it lives in a spreadsheet), and any systems it must connect to.",
+        ],
+      },
+      faqExtra: [
+        {
+          q: "Do I need a mobile app or a web application?",
+          a: "Choose a mobile app if people will use it often on their phones or need device features. Choose a web application if they should open it in any browser without installing anything. We help you decide before scoping.",
+        },
+        {
+          q: "What happens after launch?",
+          a: "A maintenance plan covers fixes and updates, agreed before launch.",
+        },
+        {
+          q: "Can I hire you for the design only?",
+          a: "Yes. UI/UX design is available on its own: user flows, wireframes, interface design, responsive layouts, prototypes and design handoff.",
+        },
+      ],
       journeyTitle: "How the pieces fit together",
       journey: [
         {
           label: "Users",
-          text: "Customers or staff open the app or portal.",
+          text: "Customers or staff sign in.",
         },
         {
-          label: "App",
-          text: "They do what they need in one place.",
+          label: "Browser",
+          text: "They do what they need on any device.",
         },
         {
           label: "Backend",
@@ -273,10 +355,10 @@ export const servicesPage = {
         },
       ],
       after: [
-        "Customers can book or order in one place.",
-        "Built around your workflow, not a generic tool's.",
-        "Your systems are connected.",
         "Information is managed in one application.",
+        "It is built around your workflow.",
+        "Your systems are connected.",
+        "People can sign in and check for themselves.",
       ],
     },
   ],
@@ -353,7 +435,7 @@ export const servicesPage = {
       {
         q: "Which service should I start with?",
         id: "solution-selection",
-        a: "Start with the problem. For a website that brings inquiries, choose Website Design & Development. To cut manual work, choose Business Automation. For an app or portal, choose Mobile Apps & Web Applications. If you're unsure, tell us your goal.",
+        a: "Start with the problem. For a website, choose Website Development. To cut manual work, choose Business Automation. For a phone app, choose Mobile App Development. For a portal or browser tool, choose Web Application. If you're unsure, tell us your goal.",
       },
       {
         q: "Can I combine services?",

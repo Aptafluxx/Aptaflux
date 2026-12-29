@@ -10,7 +10,10 @@ const filters = [{ slug: "All" as const, name: "All" }, ...serviceCatalogItems];
 type ProjectFilter = "All" | ServiceSlug;
 
 function matchesFilter(filter: ServiceSlug, project: (typeof work)[number]) {
-  return project.solutionSlug === filter;
+  return (
+    project.solutionSlug === filter ||
+    (filter === "web-application" && project.slug === "leadflow")
+  );
 }
 
 export function WorkGrid() {

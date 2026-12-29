@@ -9,9 +9,10 @@ around the way they operate.
 
 ## What we do
 
-- Website Design & Development: websites that turn visitors into customers.
+- Website Development: websites that present your business and bring in inquiries.
 - Business Automation: workflows and integrations that reduce repetitive work, with limited AI integrations.
-- Mobile Apps & Web Applications: custom applications built around your business.
+- Mobile App Development: Android and iOS apps for customers and teams.
+- Web Application: portals, dashboards and business tools in the browser.
 
 UI/UX design is also available on its own.
 

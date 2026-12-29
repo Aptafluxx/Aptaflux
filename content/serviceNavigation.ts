@@ -1,6 +1,7 @@
 import {
   LayoutDashboard,
-  MousePointerClick,
+  Globe,
+  Smartphone,
   Workflow,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -8,13 +9,16 @@ import { serviceCatalogItems } from "@/content/serviceCatalog";
 import type { ServiceSlug } from "@/content/serviceCatalog";
 
 const serviceNavigationDetails: Record<ServiceSlug, { icon: LucideIcon }> = {
-  "website-design": {
-    icon: MousePointerClick,
+  "web-development": {
+    icon: Globe,
   },
   "business-automation": {
     icon: Workflow,
   },
-  "mobile-web-apps": {
+  "mobile-app-development": {
+    icon: Smartphone,
+  },
+  "web-application": {
     icon: LayoutDashboard,
   },
 };

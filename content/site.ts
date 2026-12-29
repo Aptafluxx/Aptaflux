@@ -83,9 +83,10 @@ export const site = {
       honeypot: "Leave this field empty",
     },
     servicesOptions: [
-      "Website Design & Development",
+      "Website Development",
       "Business Automation",
-      "Mobile Apps & Web Applications",
+      "Mobile App Development",
+      "Web Application",
       "UI/UX Design",
       "Not sure yet",
     ],

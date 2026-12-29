@@ -27,7 +27,7 @@ const allPosts: BlogPost[] = [
       "A website, an app, or both? How to choose for a restaurant that wants online ordering or table booking, with Madang as a worked example.",
     category: "Apps",
     date: "2026-12-06",
-    solution: "mobile-web-apps",
+    solution: "mobile-app-development",
     draft: false,
     blocks: [
       {
@@ -100,7 +100,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "Where to go from here" },
       {
         type: "p",
-        text: "If you are weighing a website against an app for your own restaurant or business, tell us what your customers do most and we will talk through a sensible starting point. Our Mobile Apps & Web Applications solution covers apps and portals built around how your business runs.",
+        text: "If you are weighing a website against an app for your own restaurant or business, tell us what your customers do most and we will talk through a sensible starting point. Our Mobile App Development service covers apps built around how your business runs.",
       },
     ],
   },
@@ -111,7 +111,7 @@ const allPosts: BlogPost[] = [
       "A checklist to complete before contacting a web agency: goals, content, examples, budget range and decision makers. Better briefs get better proposals.",
     category: "Process",
     date: "2026-12-06",
-    solution: "website-design",
+    solution: "web-development",
     draft: false,
     blocks: [
       {
@@ -187,7 +187,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "Ready to talk?" },
       {
         type: "p",
-        text: "When you have even half of this ready, get in touch and we will take it from there. Everything in the list above is how we work. To see how an engagement runs, read about our Website Design & Development solution, which is built for businesses that want a website that brings in more inquiries and bookings.",
+        text: "When you have even half of this ready, get in touch and we will take it from there. Everything in the list above is how we work. To see how an engagement runs, read about our Website Development service, which is built for businesses that want a website that brings in more inquiries and bookings.",
       },
     ],
   },
@@ -198,7 +198,7 @@ const allPosts: BlogPost[] = [
       "What moves the price of a business website, from pages and content to integrations, and what to settle before you ask any agency for a quote.",
     category: "Websites",
     date: "2026-12-07",
-    solution: "website-design",
+    solution: "web-development",
     draft: false,
     blocks: [
       {
@@ -275,7 +275,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "How we handle it" },
       {
         type: "p",
-        text: "We start with a written scope, so you know what is included before work begins. Anything outside it is agreed in writing before we do it. You get preview links while we build, and you keep the code and accounts when we hand over. To see how an engagement runs from the first call, read about our Website Design & Development solution.",
+        text: "We start with a written scope, so you know what is included before work begins. Anything outside it is agreed in writing before we do it. You get preview links while we build, and you keep the code and accounts when we hand over. To see how an engagement runs from the first call, read about our Website Development service.",
       },
     ],
   },
@@ -286,7 +286,7 @@ const allPosts: BlogPost[] = [
       "Social media is a good start, but a website gives you something you own. Here is what each one does for a business, and when a simple site is enough.",
     category: "Websites",
     date: "2026-12-09",
-    solution: "website-design",
+    solution: "web-development",
     draft: false,
     blocks: [
       {
@@ -340,7 +340,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "Where to go from here" },
       {
         type: "p",
-        text: "If you are not sure what your first website should include, tell us what you sell and how customers find you today, and we will suggest a starting point. Our Website Design & Development solution is built around turning visitors into inquiries and bookings.",
+        text: "If you are not sure what your first website should include, tell us what you sell and how customers find you today, and we will suggest a starting point. Our Website Development service is built around turning visitors into inquiries and bookings.",
       },
     ],
   },
@@ -351,7 +351,7 @@ const allPosts: BlogPost[] = [
       "Cross-platform or native? A plain-language comparison of Flutter and native iOS and Android apps, and how to choose for a first business app.",
     category: "Apps",
     date: "2026-12-28",
-    solution: "mobile-web-apps",
+    solution: "mobile-app-development",
     draft: false,
     blocks: [
       {
@@ -419,7 +419,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "Where to go from here" },
       {
         type: "p",
-        text: "Publishing to the App Store and Google Play also involves developer accounts and review steps on both platforms. If you are weighing a first app, tell us what it needs to do and we will help you choose a starting approach. Our Mobile Apps & Web Applications solution covers apps and portals built around how your business runs.",
+        text: "Publishing to the App Store and Google Play also involves developer accounts and review steps on both platforms. If you are weighing a first app, tell us what it needs to do and we will help you choose a starting approach. Our Mobile App Development service covers apps built around how your business runs.",
       },
     ],
   },
@@ -430,7 +430,7 @@ const allPosts: BlogPost[] = [
       "WordPress and custom-coded websites both work well in the right situation. Here is how to decide based on your content, your team and your plans.",
     category: "Websites",
     date: "2026-11-30",
-    solution: "website-design",
+    solution: "web-development",
     draft: true,
     blocks: [
       {
@@ -486,7 +486,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "How we think about it" },
       {
         type: "p",
-        text: "We build custom-coded sites, so we are not neutral on this one. But the right answer for you is the one that fits your situation. If a content-heavy site run by a large team is what you need, say so when you contact us and we will tell you honestly whether a custom build makes sense. Our Website Design & Development solution is the one for sites built to bring in inquiries and bookings.",
+        text: "We build custom-coded sites, so we are not neutral on this one. But the right answer for you is the one that fits your situation. If a content-heavy site run by a large team is what you need, say so when you contact us and we will tell you honestly whether a custom build makes sense. Our Website Development service is the one for sites built to bring in inquiries and bookings.",
       },
     ],
   },
@@ -497,7 +497,7 @@ const allPosts: BlogPost[] = [
       "What a domain, hosting and DNS each do, how they fit together, and the one thing every business owner should check: who owns the domain.",
     category: "Websites",
     date: "2026-11-29",
-    solution: "website-design",
+    solution: "web-development",
     draft: true,
     blocks: [
       {
@@ -548,7 +548,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "How we handle it" },
       {
         type: "p",
-        text: "We believe you should own your code and your accounts. When we build a site, we set things up so that the domain and hosting belong to you, and we explain each step as we go. Our Website Design & Development solution describes how a project starts, including what we need from you.",
+        text: "We believe you should own your code and your accounts. When we build a site, we set things up so that the domain and hosting belong to you, and we explain each step as we go. Our Website Development service describes how a project starts, including what we need from you.",
       },
     ],
   },
@@ -559,7 +559,7 @@ const allPosts: BlogPost[] = [
       "A slow website loses visitors. Here are the most common causes, a free way to test your site, and what to fix first.",
     category: "Websites",
     date: "2026-11-28",
-    solution: "website-design",
+    solution: "web-development",
     draft: true,
     blocks: [
       {
@@ -621,7 +621,7 @@ const allPosts: BlogPost[] = [
       { type: "h2", text: "When to rebuild rather than patch" },
       {
         type: "p",
-        text: "Sometimes a site is slow because of how it was built, and patching only goes so far. If you have fixed the obvious problems and it is still slow, it may be time to talk about a rebuild. We treat speed and search basics as part of every build, and our Website Design & Development solution explains how we approach it.",
+        text: "Sometimes a site is slow because of how it was built, and patching only goes so far. If you have fixed the obvious problems and it is still slow, it may be time to talk about a rebuild. We treat speed and search basics as part of every build, and our Website Development service explains how we approach it.",
       },
     ],
   },

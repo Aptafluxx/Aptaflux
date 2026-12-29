@@ -30,7 +30,7 @@ export const homeContent = {
       "Whether you need a website, less manual work or a custom application, we bring strategy, design and technology together.",
     solutions: [
       {
-        ...serviceCatalog["website-design"],
+        ...serviceCatalog["web-development"],
         number: "01 /",
         promise: "Websites that turn visitors into customers.",
         shortDescription: "Professional websites that bring inquiries and bookings.",
@@ -48,13 +48,22 @@ export const homeContent = {
         bestFor: "Teams spending too much time on repetitive work.",
       },
       {
-        ...serviceCatalog["mobile-web-apps"],
+        ...serviceCatalog["mobile-app-development"],
         number: "03 /",
-        promise: "Custom applications built around your business.",
-        shortDescription: "Mobile and web apps for customers and teams.",
+        promise: "Mobile apps built around your business.",
+        shortDescription: "Android and iOS apps for customers and teams.",
         scope:
-          "Android and iOS apps, web applications, portals, dashboards, backend and UI/UX design.",
-        bestFor: "Businesses that need an app for customers or staff.",
+          "Booking, ordering, tracking and companion apps, with UI/UX design and backend.",
+        bestFor: "Businesses that need an app on their users' phones.",
+      },
+      {
+        ...serviceCatalog["web-application"],
+        number: "04 /",
+        promise: "Web applications that run your work in the browser.",
+        shortDescription: "Portals, dashboards and business tools.",
+        scope:
+          "Customer and staff portals, admin dashboards, backend and integrations.",
+        bestFor: "Businesses that need a shared online tool.",
       },
     ],
     bestForLabel: "Best for",

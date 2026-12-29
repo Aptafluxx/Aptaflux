@@ -22,9 +22,9 @@ const FeaturedWork = dynamic(
 );
 
 const serviceArt: Record<ServiceSlug, ComponentType<{ className?: string }>> = {
-  "conversion-engine": ServiceConversion,
+  "website-design": ServiceConversion,
   "business-automation": ServiceAutomation,
-  "digital-platforms": ServicePlatform,
+  "mobile-web-apps": ServicePlatform,
 } as const;
 
 export function HomeSections() {

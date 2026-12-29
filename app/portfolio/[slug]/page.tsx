@@ -29,7 +29,6 @@ import { ProjectCard } from "@/components/work/ProjectCard";
 import { ProjectGallery } from "@/components/work/ProjectGallery";
 import { TechnologyChip } from "@/components/work/ProjectMeta";
 import { work, workPageContent } from "@/content/work";
-import { serviceCatalog } from "@/content/serviceCatalog";
 import { createPageMetadata } from "@/lib/metadata";
 
 type WorkPageProps = {
@@ -222,12 +221,7 @@ export default async function ProjectPage(props: WorkPageProps) {
                   {project.services.map((service) => (
                     <Link
                       className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-2 text-small text-muted transition-colors hover:border-accent hover:text-accent"
-                      href={`/services/${
-                        project.solutionSlug ??
-                        (project.kind === "website"
-                          ? serviceCatalog["conversion-engine"].slug
-                          : serviceCatalog["digital-platforms"].slug)
-                      }`}
+                      href={`/services/${project.solutionSlug}`}
                       key={service}
                     >
                       {service} <ArrowUpRight aria-hidden="true" size={14} />

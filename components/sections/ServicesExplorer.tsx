@@ -8,10 +8,15 @@ import { Button } from "@/components/ui/Button";
 import { ServiceStage } from "@/components/sections/ServiceStage";
 import { servicesPage } from "@/content/services";
 import { serviceCatalog } from "@/content/serviceCatalog";
+import type { ServiceSlug } from "@/content/serviceCatalog";
 import { LinkPreview } from "@/components/ui/LinkPreview";
 import { work } from "@/content/work";
 
 const hashListeners = new Set<() => void>();
+const legacyHubHashes: Record<string, ServiceSlug> = {
+  "conversion-engine": "website-design",
+  "digital-operations": "mobile-web-apps",
+};
 
 function subscribeToHash(listener: () => void) {
   hashListeners.add(listener);
@@ -26,9 +31,9 @@ function subscribeToHash(listener: () => void) {
 }
 
 function getActiveIndexFromHash() {
-  const hashIndex = solutions.findIndex(
-    (solution) => solution.hubHash === window.location.hash.slice(1),
-  );
+  const hash = window.location.hash.slice(1);
+  const slug = legacyHubHashes[hash] ?? hash;
+  const hashIndex = solutions.findIndex((solution) => solution.slug === slug);
   return hashIndex >= 0 ? hashIndex : 0;
 }
 

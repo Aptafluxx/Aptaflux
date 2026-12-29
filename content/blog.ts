@@ -27,7 +27,7 @@ const allPosts: BlogPost[] = [
       "A website, an app, or both? How to choose for a restaurant that wants online ordering or table booking, with Madang as a worked example.",
     category: "Apps",
     date: "2026-12-06",
-    solution: "digital-platforms",
+    solution: "mobile-web-apps",
     draft: false,
     blocks: [
       {
@@ -111,7 +111,7 @@ const allPosts: BlogPost[] = [
       "A checklist to complete before contacting a web agency: goals, content, examples, budget range and decision makers. Better briefs get better proposals.",
     category: "Process",
     date: "2026-12-06",
-    solution: "conversion-engine",
+    solution: "website-design",
     draft: false,
     blocks: [
       {
@@ -198,7 +198,7 @@ const allPosts: BlogPost[] = [
       "What moves the price of a business website, from pages and content to integrations, and what to settle before you ask any agency for a quote.",
     category: "Websites",
     date: "2026-12-07",
-    solution: "conversion-engine",
+    solution: "website-design",
     draft: false,
     blocks: [
       {
@@ -286,7 +286,7 @@ const allPosts: BlogPost[] = [
       "Social media is a good start, but a website gives you something you own. Here is what each one does for a business, and when a simple site is enough.",
     category: "Websites",
     date: "2026-12-09",
-    solution: "conversion-engine",
+    solution: "website-design",
     draft: false,
     blocks: [
       {
@@ -351,7 +351,7 @@ const allPosts: BlogPost[] = [
       "Cross-platform or native? A plain-language comparison of Flutter and native iOS and Android apps, and how to choose for a first business app.",
     category: "Apps",
     date: "2026-12-28",
-    solution: "digital-platforms",
+    solution: "mobile-web-apps",
     draft: false,
     blocks: [
       {
@@ -430,7 +430,7 @@ const allPosts: BlogPost[] = [
       "WordPress and custom-coded websites both work well in the right situation. Here is how to decide based on your content, your team and your plans.",
     category: "Websites",
     date: "2026-11-30",
-    solution: "conversion-engine",
+    solution: "website-design",
     draft: true,
     blocks: [
       {
@@ -497,7 +497,7 @@ const allPosts: BlogPost[] = [
       "What a domain, hosting and DNS each do, how they fit together, and the one thing every business owner should check: who owns the domain.",
     category: "Websites",
     date: "2026-11-29",
-    solution: "conversion-engine",
+    solution: "website-design",
     draft: true,
     blocks: [
       {
@@ -559,7 +559,7 @@ const allPosts: BlogPost[] = [
       "A slow website loses visitors. Here are the most common causes, a free way to test your site, and what to fix first.",
     category: "Websites",
     date: "2026-11-28",
-    solution: "conversion-engine",
+    solution: "website-design",
     draft: true,
     blocks: [
       {

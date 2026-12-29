@@ -1,9 +1,9 @@
 export const serviceCatalog = {
-  "conversion-engine": {
-    slug: "conversion-engine",
+  "website-design": {
+    slug: "website-design",
     name: "Website Design & Development",
     tagline: "Websites that bring inquiries",
-    hubHash: "conversion-engine",
+    hubHash: "website-design",
   },
   "business-automation": {
     slug: "business-automation",
@@ -11,11 +11,11 @@ export const serviceCatalog = {
     tagline: "Less repetitive work",
     hubHash: "business-automation",
   },
-  "digital-platforms": {
-    slug: "digital-platforms",
+  "mobile-web-apps": {
+    slug: "mobile-web-apps",
     name: "Mobile Apps & Web Applications",
     tagline: "Apps built around your business",
-    hubHash: "digital-operations",
+    hubHash: "mobile-web-apps",
   },
 } as const;
 

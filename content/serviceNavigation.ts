@@ -8,13 +8,13 @@ import { serviceCatalogItems } from "@/content/serviceCatalog";
 import type { ServiceSlug } from "@/content/serviceCatalog";
 
 const serviceNavigationDetails: Record<ServiceSlug, { icon: LucideIcon }> = {
-  "conversion-engine": {
+  "website-design": {
     icon: MousePointerClick,
   },
   "business-automation": {
     icon: Workflow,
   },
-  "digital-platforms": {
+  "mobile-web-apps": {
     icon: LayoutDashboard,
   },
 };

@@ -42,9 +42,9 @@ type ServicePageProps = {
 };
 
 const deliverableIcons: Record<ServiceSlug, readonly LucideIcon[]> = {
-  "conversion-engine": [MousePointerClick, Search, CalendarCheck, BarChart3],
+  "website-design": [MousePointerClick, Search, CalendarCheck, BarChart3],
   "business-automation": [ClipboardCheck, Plug, BarChart3, Bell],
-  "digital-platforms": [Smartphone, LayoutDashboard, Plug, Gauge],
+  "mobile-web-apps": [Smartphone, LayoutDashboard, Plug, Gauge],
 };
 
 function getSolution(slug: string) {

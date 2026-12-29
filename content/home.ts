@@ -30,7 +30,7 @@ export const homeContent = {
       "Whether you need a website, less manual work or a custom application, we bring strategy, design and technology together.",
     solutions: [
       {
-        ...serviceCatalog["conversion-engine"],
+        ...serviceCatalog["website-design"],
         number: "01 /",
         promise: "Websites that turn visitors into customers.",
         shortDescription: "Professional websites that bring inquiries and bookings.",
@@ -48,7 +48,7 @@ export const homeContent = {
         bestFor: "Teams spending too much time on repetitive work.",
       },
       {
-        ...serviceCatalog["digital-platforms"],
+        ...serviceCatalog["mobile-web-apps"],
         number: "03 /",
         promise: "Custom applications built around your business.",
         shortDescription: "Mobile and web apps for customers and teams.",

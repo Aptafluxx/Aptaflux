@@ -2,15 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { ProjectCard, SpotlightProjectCard } from "@/components/work/ProjectCard";
+import { serviceCatalogItems } from "@/content/serviceCatalog";
+import type { ServiceSlug } from "@/content/serviceCatalog";
 import { work } from "@/content/work";
 
-const filters = ["All", "Websites", "Mobile apps", "Automation"] as const;
-type ProjectFilter = (typeof filters)[number];
+const filters = [{ slug: "All" as const, name: "All" }, ...serviceCatalogItems];
+type ProjectFilter = "All" | ServiceSlug;
 
-function matchesFilter(filter: Exclude<ProjectFilter, "All">, project: (typeof work)[number]) {
-  if (filter === "Websites") return project.kind === "website";
-  if (filter === "Mobile apps") return project.kind === "mobile";
-  return project.category === filter;
+function matchesFilter(filter: ServiceSlug, project: (typeof work)[number]) {
+  return project.solutionSlug === filter;
 }
 
 export function WorkGrid() {
@@ -28,22 +28,22 @@ export function WorkGrid() {
   return (
     <div className="overflow-x-clip">
       <div aria-label="Filter portfolio projects" className="flex flex-wrap gap-2" role="group">
-        {filters.map((filter) => (
+        {filters.map(({ slug, name }) => (
           <button
-            aria-pressed={activeFilter === filter}
-            className={`min-h-11 rounded-full border px-4 py-2 text-small transition-[color,background-color,border-color,transform] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 ${
-              activeFilter === filter
+            aria-pressed={activeFilter === slug}
+            className={`min-h-11 max-w-full min-w-0 whitespace-normal rounded-full border px-4 py-2 text-left text-small transition-[color,background-color,border-color,transform] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 ${
+              activeFilter === slug
                 ? "border-brand bg-brand text-brand-fg"
                 : "border-fg/30 text-fg/85 hover:border-brand hover:text-fg"
             }`}
-            key={filter}
-            onClick={() => setActiveFilter(filter)}
+            key={slug}
+            onClick={() => setActiveFilter(slug)}
             type="button"
           >
-            {filter}{" "}
-            {filter === "All"
+            {name}{" "}
+            {slug === "All"
               ? work.length
-              : work.filter((project) => matchesFilter(filter, project)).length}
+              : work.filter((project) => matchesFilter(slug, project)).length}
           </button>
         ))}
       </div>

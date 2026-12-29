@@ -35,9 +35,9 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 const serviceIcons: Record<ServiceSlug, LucideIcon> = {
-  "conversion-engine": Globe,
+  "website-design": Globe,
   "business-automation": Workflow,
-  "digital-platforms": Smartphone,
+  "mobile-web-apps": Smartphone,
 };
 
 const glanceIcons = [BriefcaseBusiness, Layers3, Code2] as const;

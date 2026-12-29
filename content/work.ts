@@ -32,7 +32,7 @@ export type WorkProject = {
   facts?: { value: string; label: string }[];
   sidebarFacts?: { value: string; label: string }[];
   kind: "website" | "mobile";
-  solutionSlug?: ServiceSlug;
+  solutionSlug: ServiceSlug;
   liveUrl?: string;
   services: string[];
   stack: string[];
@@ -144,6 +144,7 @@ export const work: WorkProject[] = [
     platform: "Web",
     facts: [{ value: "4", label: "Pages" }],
     kind: "website",
+    solutionSlug: "website-design",
     liveUrl: "https://ember-and-fig.vercel.app/",
     category: "Restaurant website",
     services: ["Web design", "Web development", "Reservation flow"],
@@ -215,6 +216,7 @@ export const work: WorkProject[] = [
     platform: "Android and iOS",
     facts: [{ value: "2", label: "Platforms" }],
     kind: "mobile",
+    solutionSlug: "mobile-web-apps",
     category: "Restaurant ordering app",
     services: ["Mobile design", "Mobile development", "Authentication and data"],
     stack: ["Flutter", "GetX", "Firebase Auth", "Cloud Firestore"],
@@ -327,6 +329,7 @@ export const work: WorkProject[] = [
       { value: "2", label: "Device views" },
     ],
     kind: "mobile",
+    solutionSlug: "mobile-web-apps",
     category: "Smartwatch companion app",
     services: ["Mobile development", "Bluetooth integration"],
     stack: ["Flutter", "GetX", "flutter_blue_plus", "Clean Architecture"],
@@ -440,6 +443,7 @@ export const work: WorkProject[] = [
     platform: "Web",
     facts: [{ value: "4", label: "Service offerings" }],
     kind: "website",
+    solutionSlug: "website-design",
     liveUrl: "https://silver-and-cedar.vercel.app/",
     category: "Barbershop website",
     services: ["Web design", "Web development", "Booking experience"],
@@ -513,6 +517,7 @@ export const work: WorkProject[] = [
       { value: "4", label: "Trip categories" },
     ],
     kind: "website",
+    solutionSlug: "website-design",
     liveUrl: "https://aptaflux-travel.vercel.app/",
     category: "Travel website",
     services: ["Web design", "Web development", "Booking-request flow"],
@@ -587,6 +592,7 @@ export const work: WorkProject[] = [
       { value: "3", label: "Account flows" },
     ],
     kind: "mobile",
+    solutionSlug: "mobile-web-apps",
     category: "Fitness app",
     services: ["Mobile design", "Mobile development", "Authentication and data"],
     stack: ["Flutter", "GetX", "Firebase Auth", "Cloud Firestore", "FL Chart"],

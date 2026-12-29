@@ -21,7 +21,7 @@ export const servicesPage = {
 
   solutions: [
     {
-      ...serviceCatalog["conversion-engine"],
+      ...serviceCatalog["website-design"],
       number: "01",
       metaDescription:
         "Business websites, landing pages, online stores and booking sites designed to present your business clearly and bring in inquiries.",
@@ -194,7 +194,7 @@ export const servicesPage = {
       ],
     },
     {
-      ...serviceCatalog["digital-platforms"],
+      ...serviceCatalog["mobile-web-apps"],
       number: "03",
       metaDescription:
         "Android, iOS and web applications for customers and teams: booking, ordering, portals, dashboards and the backend behind them.",
@@ -215,7 +215,7 @@ export const servicesPage = {
       ],
       bestFor: "Businesses that need an app for customers, staff or their own operations.",
       firstStep: "A scoping session to map users, features and priorities.",
-      proofSlugs: ["madang", "wristsync", "gymnestic"],
+      proofSlugs: ["madang", "wristsync", "gymnestic", "leadflow"],
       signs: [
         "Customers have no easy way to book or order.",
         "Off-the-shelf tools do not fit your process.",

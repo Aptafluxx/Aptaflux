@@ -1,5 +1,5 @@
 export const aboutContent = {
-  metadataTitle: "About Aptaflux: websites and apps agency",
+  metadataTitle: "About Aptaflux: websites, automation and apps",
   metadataDescription:
     "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
   header: {

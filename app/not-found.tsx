@@ -5,10 +5,13 @@ import { Section } from "@/components/ui/Section";
 import { site } from "@/content/site";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
-  title: site.metadata.notFoundTitle,
-  description: site.metadata.notFoundDescription,
-});
+export const metadata = {
+  ...createPageMetadata({
+    title: site.metadata.notFoundTitle,
+    description: site.metadata.notFoundDescription,
+  }),
+  robots: null,
+};
 
 export default function NotFound() {
   return (

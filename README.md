@@ -9,14 +9,11 @@ around the way they operate.
 
 ## What we do
 
-- **Websites that bring in customers** — purposeful websites and landing pages
-  with clear inquiry or booking journeys.
-- **Business automation** — workflow reviews and integrations that reduce
-  repetitive work and connect the tools a team already uses.
-- **Digital operations platforms** — custom mobile apps, web portals, admin
-  dashboards, and connected systems for running business operations.
-- **Product design** — clear, practical experiences shaped around the people
-  who use them.
+- Website Design & Development: websites that turn visitors into customers.
+- Business Automation: workflows and integrations that reduce repetitive work, with limited AI integrations.
+- Mobile Apps & Web Applications: custom applications built around your business.
+
+UI/UX design is also available on its own.
 
 ## How we work
 

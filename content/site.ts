@@ -3,7 +3,7 @@ export const replyTimeText = "We reply within one business day.";
 export const site = {
   brand: "Aptaflux",
   description:
-    "Aptaflux helps businesses turn challenges into websites, mobile apps and connected business systems.",
+    "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
   footerDescription:
     "Building digital solutions for businesses ready to move forward.",
   metadata: {
@@ -31,7 +31,7 @@ export const site = {
   contact: {
     metadataTitle: "Contact: start a project",
     metadataDescription:
-      "Tell us about your website, app or platform project. We reply within one business day.",
+      "Tell us about your website, automation or app project. We reply within one business day.",
     header: {
       badge: "Contact",
       titleLineOne: "Let's talk about",

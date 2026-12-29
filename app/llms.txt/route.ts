@@ -14,7 +14,7 @@ const absoluteUrl = (path: string) => new URL(path, siteUrl).toString();
 
 const llmsContent = [
   "# Aptaflux",
-  "> Aptaflux is a multi-service agency that builds custom-coded websites, mobile apps (Flutter) and business platforms for clients worldwide.",
+  "> Aptaflux designs and builds websites, automations, and applications for businesses worldwide.",
   "",
   `We work from a written scope first, share preview links while building, and clients own their code and accounts. Contact: ${site.email}.`,
   "",

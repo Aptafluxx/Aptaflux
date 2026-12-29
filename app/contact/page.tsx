@@ -10,6 +10,7 @@ export const metadata = createPageMetadata({
   title: site.contact.metadataTitle,
   description: site.contact.metadataDescription,
   path: "/contact",
+  canonical: true,
 });
 
 export default function ContactPage() {

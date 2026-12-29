@@ -2,7 +2,7 @@ export const privacyContent = {
   eyebrow: "LEGAL",
   title: "Privacy policy",
   description: "How Aptaflux handles information submitted through this website.",
-  lastUpdated: "Last updated: November 2026",
+  lastUpdated: "Last updated: December 2026",
   sections: [
     {
       title: "What we collect",
@@ -19,7 +19,7 @@ export const privacyContent = {
     {
       title: "Who processes it",
       paragraphs: [
-        "We use Resend for email delivery and Vercel for website hosting. They process information as needed to provide their services. These providers may process or store information outside Pakistan, including in the United States.",
+        "We use Resend for email delivery, Vercel for website hosting, and Hostinger for our domain and the email mailbox that receives inquiries. They process information as needed to provide their services. These providers may process or store information outside Pakistan, including in the United States.",
       ],
     },
     {
@@ -76,7 +76,7 @@ export const termsContent = {
   eyebrow: "LEGAL",
   title: "Terms of use",
   description: "Terms for using the Aptaflux website.",
-  lastUpdated: "Last updated: November 2026",
+  lastUpdated: "Last updated: December 2026",
   sections: [
     {
       title: "Use of this website",

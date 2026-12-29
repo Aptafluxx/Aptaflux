@@ -7,6 +7,7 @@ export const metadata = createPageMetadata({
   title: privacyContent.title,
   description: privacyContent.description,
   path: "/privacy",
+  canonical: true,
 });
 
 export default function PrivacyPage() {

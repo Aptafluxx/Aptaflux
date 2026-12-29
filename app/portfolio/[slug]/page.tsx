@@ -51,19 +51,19 @@ export async function generateMetadata(
 
   const title = project.metadataTitle ?? project.name;
   const description = project.metadataDescription ?? project.summary;
+  const pageMetadata = createPageMetadata({
+    absoluteTitle: Boolean(project.metadataTitle),
+    title,
+    description,
+    path: `/portfolio/${project.slug}`,
+    canonical: true,
+  });
 
   return {
-    ...createPageMetadata({
-      absoluteTitle: Boolean(project.metadataTitle),
-      title,
-      description,
-      path: `/portfolio/${project.slug}`,
-    }),
+    ...pageMetadata,
     openGraph: {
-      ...createPageMetadata({
-        title: project.openGraphTitle ?? title,
-        description,
-      }).openGraph,
+      ...pageMetadata.openGraph,
+      title: project.openGraphTitle ?? title,
       type: "article",
     },
   };

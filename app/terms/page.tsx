@@ -7,6 +7,7 @@ export const metadata = createPageMetadata({
   title: termsContent.title,
   description: termsContent.description,
   path: "/terms",
+  canonical: true,
 });
 
 export default function TermsPage() {

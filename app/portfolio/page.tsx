@@ -10,6 +10,7 @@ export const metadata: Metadata = createPageMetadata({
   title: workPageContent.metadataTitle,
   description: workPageContent.metadataDescription,
   path: "/portfolio",
+  canonical: true,
 });
 
 export default function WorkPage() {

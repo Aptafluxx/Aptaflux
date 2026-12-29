@@ -32,6 +32,7 @@ export const metadata: Metadata = createPageMetadata({
   title: aboutContent.metadataTitle,
   description: aboutContent.metadataDescription,
   path: "/about",
+  canonical: true,
 });
 
 const serviceIcons: Record<ServiceSlug, LucideIcon> = {

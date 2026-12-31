@@ -25,11 +25,19 @@ export function ProcessSteps({ steps }: { steps: readonly ProcessStep[] }) {
             delay={index * 0.06}
             key={step.number}
           >
-            <p className="font-body text-small font-bold text-brand max-[639px]:col-start-2 max-[639px]:row-start-1">
+            <p className="font-body text-small font-bold text-brand max-[639px]:col-start-2 max-[639px]:row-start-1 lg:w-11 lg:text-center">
               {step.number}
             </p>
-            <div className="relative z-10 mt-3 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg-raised text-brand max-[639px]:col-start-1 max-[639px]:row-span-3 max-[639px]:row-start-1 max-[639px]:mt-0 max-[639px]:justify-self-center">
-              <Icon aria-hidden="true" size={20} />
+            <div className="relative mt-3 max-[639px]:col-start-1 max-[639px]:row-span-3 max-[639px]:row-start-1 max-[639px]:mt-0 max-[639px]:justify-self-center">
+              <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg-raised text-brand">
+                <Icon aria-hidden="true" size={20} />
+              </div>
+              {index < steps.length - 1 ? (
+                <div
+                  aria-hidden="true"
+                  className="absolute left-14 top-1/2 -right-5 hidden h-px bg-line lg:block"
+                />
+              ) : null}
             </div>
             <h3 className="mt-4 font-body text-h3 font-bold tracking-[-0.02em] max-[639px]:col-start-2 max-[639px]:row-start-2">
               {step.title}
@@ -40,10 +48,6 @@ export function ProcessSteps({ steps }: { steps: readonly ProcessStep[] }) {
           </Reveal>
         );
       })}
-      <div
-        aria-hidden="true"
-        className="absolute left-[8%] right-[8%] top-[3.625rem] z-0 hidden h-px bg-line lg:block"
-      />
     </div>
   );
 }

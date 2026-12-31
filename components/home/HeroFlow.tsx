@@ -154,7 +154,9 @@ export function HeroFlow({ services }: { services: readonly HeroFlowItem[] }) {
       const mobile = mobileViewport.matches;
       const centerY = height / 2;
       const scale = height / 340;
-      const tangentX = width * (mobile ? 0.34 : 0.36);
+      const tangentX = mobile
+        ? width * 0.34
+        : Math.max(width * 0.36, Math.min(width * 0.44, width - 440));
       const nodeX = width - (mobile ? 104 : 110);
       const laneEndX = nodeX - 20;
       const lineCount = mobile ? 18 : 28;

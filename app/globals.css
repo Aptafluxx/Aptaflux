@@ -1400,7 +1400,7 @@ section[data-tone="raised"] .ui-icon-badge {
 }
 
 .hero-flow-stage {
-  --hero-flow-kx: 36%;
+  --hero-flow-kx: max(36%, min(44%, 100% - 440px));
   --hero-flow-node-inset: 110px;
 }
 
@@ -1409,6 +1409,15 @@ section[data-tone="raised"] .ui-icon-badge {
     margin-left: -48px;
     width: calc(
       100% + 48px + min(160px, max(0px, (100vw - 1200px) / 2 - 24px))
+    );
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-flow-stage {
+    margin-left: -80px;
+    width: calc(
+      100% + 80px + min(220px, max(0px, (100vw - 1200px) / 2 - 24px))
     );
   }
 }

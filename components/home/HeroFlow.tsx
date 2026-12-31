@@ -95,10 +95,9 @@ export function HeroFlow() {
         const baseOpacity =
           0.45 +
           0.7 * offset * Math.sin((0.8 - K) * 6 - time * 0.6);
-        const opacity = Math.min(
-          0.85,
-          Math.max(0.1, baseOpacity * (lightMode ? 1.15 : 1)),
-        );
+        const opacity =
+          Math.min(0.85, Math.max(0.1, baseOpacity)) *
+          (lightMode ? 1.15 : 1);
 
         context.beginPath();
         for (let step = 0; step <= LINE_STEPS; step += 1) {

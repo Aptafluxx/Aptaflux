@@ -1,25 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import {
-  AppWindow,
-  LayoutDashboard,
-  RefreshCw,
-  Smartphone,
-  type LucideIcon,
-} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { serviceIcons } from "@/components/ui/serviceIcons";
 import type { HeroFlowItem } from "@/content/home";
 
 const LINE_STEPS = 110;
 const SERVICE_DURATION = 3600;
-
-const serviceIcons = {
-  "web-development": AppWindow,
-  "business-automation": RefreshCw,
-  "mobile-app-development": Smartphone,
-  "web-application": LayoutDashboard,
-} satisfies Partial<Record<HeroFlowItem["slug"], LucideIcon>>;
 
 type Interaction = {
   hoveredIndex: number | null;
@@ -71,14 +58,6 @@ function getLaneY(
       Math.sin(Math.PI * progress) *
       Math.cos(progress * 5 - time * 0.8 + lane)
   );
-}
-
-function getServiceIcon(slug: HeroFlowItem["slug"]) {
-  const Icon = serviceIcons[slug];
-  if (!Icon) {
-    throw new Error(`No hero flow icon is configured for "${slug}".`);
-  }
-  return Icon;
 }
 
 export function HeroFlow({ services }: { services: readonly HeroFlowItem[] }) {
@@ -477,7 +456,7 @@ export function HeroFlow({ services }: { services: readonly HeroFlowItem[] }) {
         />
       </div>
       {services.map((service, index) => {
-        const Icon = getServiceIcon(service.slug);
+        const Icon = serviceIcons[service.slug];
         const isActive = index === activeIndex;
         const isNodeActive = isActive && nodeActive;
 

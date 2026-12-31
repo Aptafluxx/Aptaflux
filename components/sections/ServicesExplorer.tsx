@@ -5,7 +5,6 @@ import type { KeyboardEvent } from "react";
 import { Check } from "lucide-react";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { Button } from "@/components/ui/Button";
-import { ServiceStage } from "@/components/sections/ServiceStage";
 import { servicesPage } from "@/content/services";
 import { serviceCatalog } from "@/content/serviceCatalog";
 import type { ServiceSlug } from "@/content/serviceCatalog";
@@ -193,7 +192,7 @@ export function ServicesExplorer() {
               role="tabpanel"
               tabIndex={0}
             >
-              <div className="order-2 min-w-0 lg:order-1">
+              <div className="min-w-0">
                 <p className="text-small font-semibold text-brand">
                   {solution.number} / {solution.name}
                 </p>
@@ -204,9 +203,23 @@ export function ServicesExplorer() {
                   {solution.problem}
                 </p>
 
-                <div className="mt-6">
+                <div className="mt-7">
+                  <ArrowButton
+                    className="whitespace-nowrap"
+                    href={`/services/${solution.slug}`}
+                  >
+                    <span className="md:hidden">Explore service</span>
+                    <span className="hidden md:inline">
+                      Explore {solution.name}
+                    </span>
+                  </ArrowButton>
+                </div>
+              </div>
+
+              <div className="min-w-0">
+                <div>
                   <p className="text-small font-semibold">Includes</p>
-                  <ul className="mt-3 grid min-w-0 grid-cols-1 gap-x-4 gap-y-3 md:grid-cols-2">
+                  <ul className="mt-3 grid min-w-0 grid-cols-1 gap-y-3">
                     {solution.includes.map((item) => (
                       <li
                         className="flex min-w-0 items-start gap-2 text-body leading-relaxed text-fg"
@@ -223,67 +236,45 @@ export function ServicesExplorer() {
                   </ul>
                 </div>
 
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <p className="text-small font-semibold">Best for</p>
-                    <p className="mt-1 text-body leading-relaxed text-fg">
-                      {solution.bestFor}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-small font-semibold">Good first step</p>
-                    <p className="mt-1 text-body leading-relaxed text-fg">
-                      {solution.firstStep}
-                    </p>
-                  </div>
+                <div className="mt-6">
+                  <p className="text-small font-semibold">Best for</p>
+                  <p className="mt-1 text-body leading-relaxed text-fg">
+                    {solution.bestFor}
+                  </p>
                 </div>
 
-                <div className="mt-7">
-                  <ArrowButton
-                    className="whitespace-nowrap"
-                    href={`/services/${solution.slug}`}
-                  >
-                    <span className="md:hidden">Explore service</span>
-                    <span className="hidden md:inline">
-                      Explore {solution.name}
-                    </span>
-                  </ArrowButton>
+                <div className="mt-6">
+                  <p className="text-small font-semibold">Good first step</p>
+                  <p className="mt-1 text-body leading-relaxed text-fg">
+                    {solution.firstStep}
+                  </p>
                 </div>
-              </div>
 
-              <div className="order-1 min-w-0 lg:order-2">
-                <ServiceStage
-                  className="lg:h-full"
-                  footer={
-                    solution.proofProjects.length > 0 ? (
-                      <>
-                        <p className="text-small font-semibold">
-                          {servicesPage.proofLabel}
-                        </p>
-                        <ul className="mt-3 flex flex-wrap gap-2">
-                          {solution.proofProjects.map((project) => (
-                            <li key={project.slug}>
-                              <LinkPreview
-                                image={project.image}
-                                portrait={project.portrait}
-                              >
-                                <Button
-                                  className="!min-h-9 !rounded-full !px-3 !py-1.5"
-                                  href={`/portfolio/${project.slug}`}
-                                  variant="ghost"
-                                >
-                                  {project.title}
-                                </Button>
-                              </LinkPreview>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    ) : null
-                  }
-                  isActive={isActive}
-                  serviceSlug={solution.slug}
-                />
+                {solution.proofProjects.length > 0 ? (
+                  <div className="mt-7 border-t border-line pt-5">
+                    <p className="text-small font-semibold">
+                      {servicesPage.proofLabel}
+                    </p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {solution.proofProjects.map((project) => (
+                        <li key={project.slug}>
+                          <LinkPreview
+                            image={project.image}
+                            portrait={project.portrait}
+                          >
+                            <Button
+                              className="!min-h-9 !rounded-full !px-3 !py-1.5"
+                              href={`/portfolio/${project.slug}`}
+                              variant="ghost"
+                            >
+                              {project.title}
+                            </Button>
+                          </LinkPreview>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
               </div>
             </div>
           );

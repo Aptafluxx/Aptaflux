@@ -1,17 +1,13 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ServiceAutomation } from "@/components/art/ServiceAutomation";
-import { ServiceConversion } from "@/components/art/ServiceConversion";
-import { ServicePlatform } from "@/components/art/ServicePlatform";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { HomeScrollReveal } from "@/components/sections/HomeScrollReveal";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
+import { serviceIcons } from "@/components/ui/serviceIcons";
 import { homeContent } from "@/content/home";
-import type { ComponentType } from "react";
-import type { ServiceSlug } from "@/content/serviceCatalog";
 
 const FeaturedWork = dynamic(
   () =>
@@ -20,13 +16,6 @@ const FeaturedWork = dynamic(
     ),
   { loading: () => <div aria-hidden="true" className="min-h-24 bg-card" /> },
 );
-
-const serviceArt: Record<ServiceSlug, ComponentType<{ className?: string }>> = {
-  "web-development": ServiceConversion,
-  "business-automation": ServiceAutomation,
-  "mobile-app-development": ServicePlatform,
-  "web-application": ServicePlatform,
-} as const;
 
 export function HomeSections() {
   const { services, process, faq } = homeContent;
@@ -45,7 +34,7 @@ export function HomeSections() {
       >
         <div className="grid auto-rows-fr items-stretch gap-5 sm:grid-cols-2">
           {services.solutions.map((solution, index) => {
-            const Illustration = serviceArt[solution.slug];
+            const Icon = serviceIcons[solution.slug];
 
             return (
               <HomeScrollReveal
@@ -58,9 +47,9 @@ export function HomeSections() {
                   className="group block h-full rounded-lg focus-visible:outline-offset-4"
                   href={`/services/${solution.slug}`}
                 >
-                  <Card className="flex h-full flex-col p-5 sm:p-6">
-                    <div className="solution-shape mb-6 flex h-[180px] items-center justify-center overflow-hidden rounded-md bg-bg px-4">
-                      <Illustration className="!h-full max-h-[180px] w-full" />
+                  <Card className="service-card flex h-full flex-col p-5 transition-colors group-hover:border-brand group-hover:bg-brand/5 group-focus-visible:border-brand group-focus-visible:bg-brand/5 sm:p-6">
+                    <div className="mb-5 flex size-12 items-center justify-center rounded-full border border-line text-brand transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-brand-fg group-focus-visible:border-brand group-focus-visible:bg-brand group-focus-visible:text-brand-fg">
+                      <Icon aria-hidden="true" size={22} />
                     </div>
                     <p className="text-small font-semibold text-brand">
                       {solution.number}

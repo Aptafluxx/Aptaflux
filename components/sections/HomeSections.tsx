@@ -1,9 +1,10 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { HomeScrollReveal } from "@/components/sections/HomeScrollReveal";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { serviceIcons } from "@/components/ui/serviceIcons";
@@ -32,7 +33,7 @@ export function HomeSections() {
         }
         tone="alt"
       >
-        <div className="grid auto-rows-fr items-stretch gap-5 sm:grid-cols-2">
+        <div className="grid auto-rows-fr items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {services.solutions.map((solution, index) => {
             const Icon = serviceIcons[solution.slug];
 
@@ -43,31 +44,40 @@ export function HomeSections() {
                 key={solution.slug}
               >
                 <Link
-                  aria-label={`Explore ${solution.name}`}
-                  className="group block h-full rounded-lg focus-visible:outline-offset-4"
+                  aria-label={`Learn more about ${solution.name}`}
+                  className="group block h-full rounded-2xl focus-visible:outline-offset-4"
                   href={`/services/${solution.slug}`}
                 >
-                  <Card className="service-card flex h-full flex-col p-5 transition-colors group-hover:border-brand group-hover:bg-brand/5 group-focus-visible:border-brand group-focus-visible:bg-brand/5 sm:p-6">
-                    <div className="mb-5 flex size-12 items-center justify-center rounded-full border border-line text-brand transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-brand-fg group-focus-visible:border-brand group-focus-visible:bg-brand group-focus-visible:text-brand-fg">
+                  <Card className="service-card flex h-full flex-col rounded-2xl border-line p-5 transition-colors group-hover:border-brand group-focus-visible:border-brand sm:p-6">
+                    <div className="mb-5 flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-fg">
                       <Icon aria-hidden="true" size={22} />
                     </div>
-                    <p className="text-small font-semibold text-brand">
-                      {solution.number}
-                    </p>
-                    <p className="mt-2 text-body font-semibold">
+                    <h3 className="font-body text-xl font-bold tracking-[-0.02em]">
                       {solution.name}
-                    </p>
-                    <h3 className="mt-3 font-body text-h3 font-bold tracking-[-0.02em]">
-                      {solution.promise}
                     </h3>
-                    <p className="mt-3 text-small leading-relaxed text-muted">
+                    <p className="mt-2 text-small leading-relaxed text-muted">
                       {solution.shortDescription}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-6 text-small font-semibold text-brand transition-colors group-hover:text-fg">
-                      Explore {solution.name}
+                    <ul className="mt-4 grid gap-2">
+                      {solution.points.map((point) => (
+                        <li
+                          className="flex items-start gap-2 text-small leading-relaxed"
+                          key={point}
+                        >
+                          <Check
+                            aria-hidden="true"
+                            className="mt-1 shrink-0 text-brand"
+                            size={16}
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-6 text-small font-semibold text-brand">
+                      {services.cardAction}
                       <ArrowRight
                         aria-hidden="true"
-                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                        className="transition-transform duration-200 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5"
                         size={16}
                       />
                     </span>
@@ -77,6 +87,13 @@ export function HomeSections() {
             );
           })}
         </div>
+        <Button
+          className="mt-6 w-full rounded-full sm:w-auto"
+          href="/services"
+          variant="ghost"
+        >
+          {services.allAction}
+        </Button>
       </Section>
 
       <FeaturedWork />

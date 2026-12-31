@@ -56,39 +56,57 @@ export const homeContent = {
     title: "Start with the problem you need solved",
     intro:
       "Whether you need a website, less manual work or a custom application, we bring strategy, design and technology together.",
+    cardAction: "Learn more",
+    allAction: "See all services",
     solutions: [
       {
         ...serviceCatalog["web-development"],
-        number: "01 /",
         promise: "Websites that turn visitors into customers.",
         shortDescription: "Professional websites that bring inquiries and bookings.",
+        points: [
+          "Web design",
+          "Business sites and landing pages",
+          "Booking and e-commerce",
+        ],
         scope:
           "Business sites, landing pages, e-commerce, booking sites, redesigns and UI/UX design.",
         bestFor: "Businesses that want a credible website.",
       },
       {
         ...serviceCatalog["business-automation"],
-        number: "02 /",
         promise: "Automate repetitive work. Save valuable time.",
         shortDescription: "Connect your tools and cut manual tasks.",
+        points: [
+          "Custom workflows",
+          "Follow-ups and reminders",
+          "Tool integrations",
+        ],
         scope:
           "Workflows, inquiry management, email follow-ups, integrations and limited AI features.",
         bestFor: "Teams spending too much time on repetitive work.",
       },
       {
         ...serviceCatalog["mobile-app-development"],
-        number: "03 /",
         promise: "Mobile apps built around your business.",
         shortDescription: "Android and iOS apps for customers and teams.",
+        points: [
+          "Android and iOS apps",
+          "Booking and ordering apps",
+          "UI/UX design",
+        ],
         scope:
           "Booking, ordering, tracking and companion apps, with UI/UX design and backend.",
         bestFor: "Businesses that need an app on their users' phones.",
       },
       {
         ...serviceCatalog["web-application"],
-        number: "04 /",
         promise: "Web applications that run your work in the browser.",
         shortDescription: "Portals, dashboards and business tools.",
+        points: [
+          "Customer and staff portals",
+          "Admin dashboards",
+          "Backend and integrations",
+        ],
         scope:
           "Customer and staff portals, admin dashboards, backend and integrations.",
         bestFor: "Businesses that need a shared online tool.",

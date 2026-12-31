@@ -28,7 +28,9 @@ export function HomeSections() {
         intro={services.intro}
         title={services.title}
         titleContent={
-          <HomeScrollReveal as="span">{services.title}</HomeScrollReveal>
+          <HomeScrollReveal as="span" className="text-balance">
+            {services.title}
+          </HomeScrollReveal>
         }
         tone="alt"
       >
@@ -47,9 +49,14 @@ export function HomeSections() {
                   className="group block h-full rounded-2xl focus-visible:outline-offset-4"
                   href={`/services/${solution.slug}`}
                 >
-                  <Card className="service-card flex h-full flex-col rounded-2xl border-line p-5 transition-colors group-hover:border-brand group-focus-visible:border-brand sm:p-6">
+                  <Card className="service-card flex h-full flex-col rounded-2xl border-line p-5 sm:p-6">
                     <div className="mb-5 flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-fg">
-                      <Icon aria-hidden="true" size={22} />
+                      <Icon
+                        aria-hidden="true"
+                        className="service-card-icon"
+                        data-service-icon={solution.slug}
+                        size={22}
+                      />
                     </div>
                     <h3 className="font-body text-xl font-bold tracking-[-0.02em]">
                       {solution.name}
@@ -76,7 +83,7 @@ export function HomeSections() {
                       {services.cardAction}
                       <ArrowRight
                         aria-hidden="true"
-                        className="transition-transform duration-200 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5"
+                        className="service-card-arrow"
                         size={16}
                       />
                     </span>

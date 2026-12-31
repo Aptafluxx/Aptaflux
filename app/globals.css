@@ -933,6 +933,10 @@ section[data-tone="brand"] {
   background-color: rgb(var(--card));
 }
 
+.ui-card.service-card {
+  border-radius: 1rem;
+}
+
 .faq-accordion-card {
   background-color: rgb(var(--bg-raised));
 }
@@ -1594,6 +1598,75 @@ section[data-tone="raised"] .ui-icon-badge {
   a > .ui-card:not(.service-card):hover {
     transform: translateY(-4px);
     border-color: rgb(var(--brand));
+  }
+
+  .group:hover .service-card {
+    border-color: rgb(var(--brand));
+  }
+}
+
+.group:focus-visible .service-card {
+  border-color: rgb(var(--brand));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-card {
+    transition: transform 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  .service-card-icon {
+    transform-origin: center;
+    transition: transform 400ms ease-out;
+  }
+
+  .service-card-arrow {
+    transition: transform 150ms ease-out;
+  }
+
+  .group:active > .service-card {
+    transform: scale(0.98);
+  }
+
+  .group:focus-visible .service-card-arrow {
+    transform: translateX(4px);
+  }
+
+  .group:focus-visible .service-card-icon[data-service-icon="web-development"] {
+    transform: translateY(-3px);
+  }
+
+  .group:focus-visible .service-card-icon[data-service-icon="business-automation"] {
+    transform: rotate(180deg);
+  }
+
+  .group:focus-visible .service-card-icon[data-service-icon="mobile-app-development"] {
+    transform: rotate(-12deg);
+  }
+
+  .group:focus-visible .service-card-icon[data-service-icon="web-application"] {
+    transform: scale(1.15);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .service-card-arrow {
+    transform: translateX(4px);
+  }
+
+  .group:hover .service-card-icon[data-service-icon="web-development"] {
+    transform: translateY(-3px);
+  }
+
+  .group:hover .service-card-icon[data-service-icon="business-automation"] {
+    transform: rotate(180deg);
+  }
+
+  .group:hover .service-card-icon[data-service-icon="mobile-app-development"] {
+    transform: rotate(-12deg);
+  }
+
+  .group:hover .service-card-icon[data-service-icon="web-application"] {
+    transform: scale(1.15);
   }
 }
 

@@ -4,7 +4,6 @@ import { ArrowRight, Check } from "lucide-react";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { HomeScrollReveal } from "@/components/sections/HomeScrollReveal";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { serviceIcons } from "@/components/ui/serviceIcons";
@@ -87,13 +86,6 @@ export function HomeSections() {
             );
           })}
         </div>
-        <Button
-          className="mt-6 w-full rounded-full sm:w-auto"
-          href="/services"
-          variant="ghost"
-        >
-          {services.allAction}
-        </Button>
       </Section>
 
       <FeaturedWork />

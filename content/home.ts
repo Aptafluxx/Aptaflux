@@ -57,7 +57,6 @@ export const homeContent = {
     intro:
       "Whether you need a website, less manual work or a custom application, we bring strategy, design and technology together.",
     cardAction: "Learn more",
-    allAction: "See all services",
     solutions: [
       {
         ...serviceCatalog["web-development"],

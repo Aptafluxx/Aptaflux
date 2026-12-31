@@ -54,8 +54,6 @@ export const homeContent = {
   services: {
     eyebrow: "SERVICES BUILT AROUND YOUR BUSINESS",
     title: "Start with the problem you need solved",
-    intro:
-      "Whether you need a website, less manual work or a custom application, we bring strategy, design and technology together.",
     cardAction: "Learn more",
     solutions: [
       {

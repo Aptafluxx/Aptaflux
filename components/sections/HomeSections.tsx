@@ -25,7 +25,6 @@ export function HomeSections() {
       <Section
         aria-label={services.eyebrow}
         eyebrow={services.eyebrow}
-        intro={services.intro}
         title={services.title}
         titleContent={
           <HomeScrollReveal as="span" className="text-balance">

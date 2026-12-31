@@ -290,19 +290,27 @@ export function HeroFlow({ services }: { services: readonly HeroFlowItem[] }) {
       const pill = problemPillRef.current;
       if (pill) {
         if (reducedMotion || progress < 0.45) {
-          const pillProgress = reducedMotion ? 0.2 / 0.45 : progress / 0.45;
+          const pillProgress = progress / 0.45;
           const easedProgress = smooth(pillProgress);
+          const half = pill.getBoundingClientRect().width / 2;
+          const startY = height * 0.22;
           const opacity = reducedMotion
             ? 1
-            : clamp(Math.min(pillProgress / 0.12, (1 - pillProgress) / 0.12), 0, 1);
-          pill.style.left = `${tangentX * easedProgress}px`;
+            : clamp(
+                Math.min(pillProgress / 0.12, (1 - pillProgress) / 0.25),
+                0,
+                1,
+              );
+          const endX = Math.max(half, tangentX - half - 32);
+          pill.style.left = `${
+            reducedMotion ? half : half + (endX - half) * easedProgress
+          }px`;
           pill.style.top = `${
-            height * (0.22 + 0.28 * easedProgress)
+            reducedMotion
+              ? startY
+              : startY + (centerY - startY) * easedProgress
           }px`;
           pill.style.opacity = `${opacity}`;
-          pill.style.transform = `translate(-50%, -50%) scale(${
-            1 - 0.6 * easedProgress
-          })`;
         } else {
           pill.style.opacity = "0";
         }
@@ -437,7 +445,7 @@ export function HeroFlow({ services }: { services: readonly HeroFlowItem[] }) {
 
   return (
     <div
-      className="hero-flow-stage relative isolate h-[300px] w-full sm:h-[340px] lg:-ml-8 lg:h-[460px] lg:w-[calc(100%+32px)]"
+      className="hero-flow-stage relative isolate h-[300px] w-full sm:h-[340px] lg:h-[460px]"
       ref={containerRef}
     >
       <canvas
@@ -474,7 +482,7 @@ export function HeroFlow({ services }: { services: readonly HeroFlowItem[] }) {
         return (
           <a
             aria-label={`${service.label}: ${service.problem}`}
-            className="hero-flow-node absolute z-30 flex min-h-11 items-center gap-2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            className="hero-flow-node absolute z-30 flex min-h-11 -translate-y-1/2 items-center gap-2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             href={`/services/${service.slug}`}
             key={service.slug}
             onBlur={() => updateInteraction("focusedIndex", null)}

@@ -1404,6 +1404,15 @@ section[data-tone="raised"] .ui-icon-badge {
   --hero-flow-node-inset: 110px;
 }
 
+@media (min-width: 1024px) {
+  .hero-flow-stage {
+    margin-left: -48px;
+    width: calc(
+      100% + 48px + min(160px, max(0px, (100vw - 1200px) / 2 - 24px))
+    );
+  }
+}
+
 .hero-flow-logo {
   left: var(--hero-flow-kx);
 }

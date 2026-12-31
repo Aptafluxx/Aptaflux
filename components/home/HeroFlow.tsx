@@ -280,7 +280,7 @@ export function HeroFlow({ services }: { services: readonly HeroFlowItem[] }) {
           selectedIndex,
         );
         context.beginPath();
-        context.arc(x, y, 3, 0, Math.PI * 2);
+        context.arc(x, y, 5, 0, Math.PI * 2);
         context.globalAlpha = 1;
         context.fillStyle = `rgb(${brand})`;
         context.fill();

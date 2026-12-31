@@ -27,7 +27,10 @@ export function HomeSections() {
         eyebrow={services.eyebrow}
         title={services.title}
         titleContent={
-          <HomeScrollReveal as="span" className="text-balance">
+          <HomeScrollReveal
+            as="span"
+            className="text-balance xl:whitespace-nowrap"
+          >
             {services.title}
           </HomeScrollReveal>
         }

@@ -1399,13 +1399,23 @@ section[data-tone="raised"] .ui-icon-badge {
   }
 }
 
-.hero-flow-bleed {
-  width: 100%;
+.hero-flow-stage {
+  --hero-flow-kx: 36%;
+  --hero-flow-node-inset: 110px;
 }
 
-@media (min-width: 1024px) {
-  .hero-flow-bleed {
-    width: calc(100% + max(40px, calc((100vw - 1280px) / 2 + 40px)));
+.hero-flow-logo {
+  left: var(--hero-flow-kx);
+}
+
+.hero-flow-node {
+  left: calc(100% - var(--hero-flow-node-inset) - 20px);
+}
+
+@media (max-width: 639px) {
+  .hero-flow-stage {
+    --hero-flow-kx: 34%;
+    --hero-flow-node-inset: 104px;
   }
 }
 

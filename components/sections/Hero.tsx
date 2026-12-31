@@ -12,10 +12,7 @@ export function Hero() {
   );
 
   return (
-    <Section
-      className="!pt-[104px] overflow-x-clip lg:!pt-[120px]"
-      tone="base"
-    >
+    <Section className="!pt-[104px] lg:!pt-[120px]" tone="base">
       <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-12">
         <div className="min-w-0">
           <h1 className="w-full text-balance font-body text-[clamp(2.25rem,4.2vw,3.75rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-fg">
@@ -38,8 +35,8 @@ export function Hero() {
             </Button>
           </div>
         </div>
-        <div className="hero-flow-bleed w-full min-w-0">
-          <HeroFlow />
+        <div className="w-full min-w-0">
+          <HeroFlow services={hero.flow} />
         </div>
         <div className="w-full rounded-3xl border border-line bg-raised px-5 py-4 lg:col-span-2">
           <p className="mb-3 text-center text-small text-muted">

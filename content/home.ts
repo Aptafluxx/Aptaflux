@@ -1,5 +1,11 @@
 import { site } from "@/content/site";
-import { serviceCatalog } from "@/content/serviceCatalog";
+import { serviceCatalog, type ServiceSlug } from "@/content/serviceCatalog";
+
+export type HeroFlowItem = {
+  slug: ServiceSlug;
+  label: string;
+  problem: string;
+};
 
 export const homeContent = {
   positioning: {
@@ -22,6 +28,28 @@ export const homeContent = {
       "Product design",
       "Backend & integrations",
     ],
+    flow: [
+      {
+        slug: "web-development",
+        label: "Websites",
+        problem: "Few inquiries",
+      },
+      {
+        slug: "business-automation",
+        label: "Automation",
+        problem: "Repetitive work",
+      },
+      {
+        slug: "mobile-app-development",
+        label: "Mobile apps",
+        problem: "Customers on the go",
+      },
+      {
+        slug: "web-application",
+        label: "Web apps",
+        problem: "Scattered records",
+      },
+    ] satisfies readonly HeroFlowItem[],
   },
   services: {
     eyebrow: "SERVICES BUILT AROUND YOUR BUSINESS",

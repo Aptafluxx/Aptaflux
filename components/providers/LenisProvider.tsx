@@ -19,7 +19,7 @@ export function LenisProvider({ children }: LenisProviderProps) {
         lenis?.destroy();
         lenis = undefined;
       } else if (!lenis) {
-        lenis = new Lenis({ autoRaf: true });
+        lenis = new Lenis({ autoRaf: true, stopInertiaOnNavigate: true });
       }
     };
 

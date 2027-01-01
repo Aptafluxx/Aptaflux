@@ -11,7 +11,7 @@ export const servicesPage = {
     titlePlain: "Services for",
     titleHighlight: "ambitious businesses",
     subtext:
-      "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
+      "Choose a website, automation, mobile app or web application. Each starts with a clear scope, and you can follow progress on preview links.",
   },
 
   solutionsIntro: {

@@ -1,13 +1,13 @@
 export const aboutContent = {
   metadataTitle: "About Aptaflux: websites, automation and apps",
   metadataDescription:
-    "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
+    "Meet Aptaflux. See how we plan, build and hand over websites, apps and automations, with the code and accounts in your name.",
   header: {
     badge: "About Aptaflux",
     titleLineOne: "Websites and apps for businesses",
     titleLineTwo: "ready to move ahead.",
     introduction:
-      "Aptaflux designs and builds websites, automations, and applications that help businesses attract customers, reduce manual work, and streamline operations.",
+      "We start with the problem your business needs solved, agree the scope in writing and share preview links while we build.",
   },
   story: {
     eyebrow: "Our story",

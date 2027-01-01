@@ -137,6 +137,7 @@ export const work: WorkProject[] = [
   {
     slug: "ember-fig",
     name: "Ember & Fig",
+    metadataTitle: "Ember & Fig: restaurant website",
     type: "portfolio",
     client: "Portfolio project",
     featured: true,
@@ -209,6 +210,9 @@ export const work: WorkProject[] = [
   {
     slug: "madang",
     name: "Madang",
+    metadataTitle: "Madang: restaurant ordering and booking app",
+    metadataDescription:
+      "A restaurant app for ordering food and booking tables. Portfolio project built with Flutter; payment is simulated.",
     type: "portfolio",
     client: "Portfolio project",
     featured: true,
@@ -320,6 +324,7 @@ export const work: WorkProject[] = [
   {
     slug: "wristsync",
     name: "WristSync",
+    metadataTitle: "WristSync: smartwatch companion app",
     type: "portfolio",
     client: "Portfolio project",
     featured: false,
@@ -437,6 +442,7 @@ export const work: WorkProject[] = [
   {
     slug: "silver-cedar",
     name: "Silver & Cedar",
+    metadataTitle: "Silver & Cedar: barbershop website",
     type: "portfolio",
     client: "Portfolio project",
     featured: false,
@@ -508,6 +514,7 @@ export const work: WorkProject[] = [
   {
     slug: "travel",
     name: "Travel",
+    metadataTitle: "Travel: travel booking website",
     type: "portfolio",
     client: "Portfolio project",
     featured: false,
@@ -583,6 +590,9 @@ export const work: WorkProject[] = [
   {
     slug: "gymnestic",
     name: "Gymnestic",
+    metadataTitle: "Gymnestic: fitness app",
+    metadataDescription:
+      "A fitness app that keeps training, goals and progress in one place. Portfolio project built with Flutter.",
     type: "portfolio",
     client: "Portfolio project",
     featured: false,
@@ -789,7 +799,7 @@ export const work: WorkProject[] = [
       "Reminder when an inquiry waits more than 24 hours",
       "Automatic quote follow-up after 3 days",
     ],
-    metadataTitle: "LeadFlow | Aptaflux",
+    metadataTitle: "LeadFlow: inquiry follow-up automation",
     metadataDescription:
       "A business automation system that saves, routes and follows up every customer inquiry.",
     openGraphTitle: "LeadFlow",

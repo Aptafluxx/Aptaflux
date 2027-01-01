@@ -10,6 +10,7 @@ export type BlogBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
   category: BlogCategory;
   date: string;
@@ -23,6 +24,7 @@ const allPosts: BlogPost[] = [
   {
     slug: "restaurant-website-or-app",
     title: "Restaurant website or app: which do you actually need?",
+    seoTitle: "Restaurant website or app: which do you need?",
     description:
       "A website, an app, or both? How to choose for a restaurant that wants online ordering or table booking, with Madang as a worked example.",
     category: "Apps",
@@ -282,6 +284,7 @@ const allPosts: BlogPost[] = [
   {
     slug: "do-i-need-a-website-if-i-have-instagram",
     title: "Do you still need a website if your business is on Instagram?",
+    seoTitle: "Do you need a website if you have Instagram?",
     description:
       "Social media is a good start, but a website gives you something you own. Here is what each one does for a business, and when a simple site is enough.",
     category: "Websites",
@@ -347,6 +350,7 @@ const allPosts: BlogPost[] = [
   {
     slug: "flutter-or-native-for-your-first-app",
     title: "Flutter or native: which should you choose for your first app?",
+    seoTitle: "Flutter or native for your first app?",
     description:
       "Cross-platform or native? A plain-language comparison of Flutter and native iOS and Android apps, and how to choose for a first business app.",
     category: "Apps",

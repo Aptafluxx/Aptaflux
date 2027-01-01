@@ -138,8 +138,9 @@ export async function generateMetadata(
   }
 
   const url = getPostUrl(post.slug);
+  const seoTitle = post.seoTitle ?? post.title;
   const metadata = createPageMetadata({
-    title: post.title,
+    title: seoTitle,
     description: post.description,
     path: url,
   });
@@ -150,7 +151,7 @@ export async function generateMetadata(
       canonical: url,
     },
     openGraph: {
-      title: post.title,
+      title: seoTitle,
       description: post.description,
       type: "article",
       url,
@@ -161,7 +162,7 @@ export async function generateMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: seoTitle,
       description: post.description,
       images: ["/opengraph-image"],
     },
@@ -227,7 +228,7 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
       "@id": postUrl,
     },
     url: postUrl,
-    headline: post.title,
+    headline: post.seoTitle ?? post.title,
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,

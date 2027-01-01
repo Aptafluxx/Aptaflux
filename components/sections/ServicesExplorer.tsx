@@ -183,10 +183,10 @@ export function ServicesExplorer() {
             <div
               aria-hidden={!isActive}
               aria-labelledby={`services-tab-${solution.hubHash}`}
-              className={`min-w-0 gap-6 rounded-2xl border border-line bg-bg-raised p-5 transition-[opacity,visibility] duration-200 motion-reduce:transition-none sm:p-8 lg:p-10 ${
+              className={`min-w-0 gap-6 rounded-2xl border border-line bg-bg-raised p-5 transition-[opacity,visibility] duration-200 motion-reduce:transition-none sm:p-8 lg:grid-cols-2 lg:items-center lg:content-center lg:gap-10 ${
                 isActive
-                  ? "flex flex-col visible opacity-100 md:col-start-1 md:row-start-1"
-                  : "hidden md:col-start-1 md:row-start-1 md:flex md:flex-col md:invisible md:opacity-0"
+                  ? "flex flex-col visible opacity-100 md:col-start-1 md:row-start-1 lg:grid"
+                  : "hidden md:col-start-1 md:row-start-1 md:flex md:flex-col md:invisible md:opacity-0 lg:grid"
               }`}
               id={`services-panel-${solution.hubHash}`}
               inert={!isActive}
@@ -196,12 +196,12 @@ export function ServicesExplorer() {
             >
               <span
                 aria-hidden="true"
-                className="flex size-12 items-center justify-center rounded-xl bg-brand text-brand-fg"
+                className="flex size-12 items-center justify-center rounded-xl bg-brand text-brand-fg lg:col-start-1 lg:row-start-1"
               >
                 <ServiceIcon aria-hidden="true" size={22} />
               </span>
 
-              <div>
+              <div className="lg:col-start-1 lg:row-start-2">
                 <h2 className="mt-5 max-w-[24ch] font-body text-[clamp(1.75rem,2.6vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.02em]">
                   {solution.headline}
                 </h2>
@@ -210,9 +210,9 @@ export function ServicesExplorer() {
                 </p>
               </div>
 
-              <div className="mt-6">
+              <div className="rounded-xl bg-bg-alt p-5 sm:p-6 lg:col-start-2 lg:row-span-3 lg:row-start-1">
                 <p className="text-small font-semibold">Includes</p>
-                <ul className="mt-3 grid min-w-0 grid-cols-1 gap-y-3 md:grid-cols-2 md:gap-x-10">
+                <ul className="mt-3 grid min-w-0 grid-cols-1 gap-3">
                   {solution.includes.map((item) => (
                     <li
                       className="flex min-w-0 items-start gap-2 text-body leading-relaxed text-fg"
@@ -227,30 +227,9 @@ export function ServicesExplorer() {
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-5 border-t border-line pt-5 md:grid-cols-2">
-                <div>
-                  <p className="text-small font-semibold">Best for</p>
-                  <p className="mt-1 text-body leading-relaxed text-fg">
-                    {solution.bestFor}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-small font-semibold">Good first step</p>
-                  <p className="mt-1 text-body leading-relaxed text-fg">
-                    {solution.firstStep}
-                  </p>
-                </div>
-              </div>
-
-              <div
-                className={`mt-auto flex flex-col gap-5 border-t border-line pt-5 md:flex-row md:items-center md:justify-between ${
-                  solution.proofProjects.length === 0 ? "md:justify-end" : ""
-                }`}
-              >
                 {solution.proofProjects.length > 0 ? (
-                  <div className="min-w-0">
+                  <div className="mt-6 min-w-0 border-t border-line pt-5">
                     <p className="text-small font-semibold">
                       {servicesPage.proofLabel}
                     </p>
@@ -274,17 +253,17 @@ export function ServicesExplorer() {
                     </ul>
                   </div>
                 ) : null}
-
-                <ArrowButton
-                  className="w-full whitespace-nowrap md:w-auto"
-                  href={`/services/${solution.slug}`}
-                >
-                  <span className="md:hidden">Explore service</span>
-                  <span className="hidden md:inline">
-                    Explore {solution.name}
-                  </span>
-                </ArrowButton>
               </div>
+
+              <ArrowButton
+                className="w-full whitespace-nowrap lg:col-start-1 lg:row-start-3 lg:mt-6 lg:w-fit"
+                href={`/services/${solution.slug}`}
+              >
+                <span className="md:hidden">Explore service</span>
+                <span className="hidden md:inline">
+                  Explore {solution.name}
+                </span>
+              </ArrowButton>
             </div>
           );
         })}

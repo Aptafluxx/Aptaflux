@@ -26,6 +26,10 @@ export const servicesPage = {
       metaDescription:
         "Web design and development for business websites, landing pages, online stores and booking sites that present your business and bring in inquiries.",
       headline: "Websites that turn visitors into customers.",
+      closing: {
+        title: "Ready to plan your website?",
+        text: "Tell us what you offer and what you want visitors to do.",
+      },
       problem: "Your website doesn't show what you offer or make it easy to get in touch.",
       includes: [
         "UI/UX and web design for phones and desktops",
@@ -111,6 +115,10 @@ export const servicesPage = {
       metaDescription:
         "Workflow automation, inquiry management, email follow-ups and integrations that reduce manual work. See what is included and how we start.",
       headline: "Automate repetitive work. Save valuable time.",
+      closing: {
+        title: "Which task should we take off your hands?",
+        text: "Describe the work your team repeats and the tools you use today.",
+      },
       problem:
         "Your team repeats the same manual steps: copying data between tools, chasing updates and following up from memory.",
       includes: [
@@ -199,6 +207,10 @@ export const servicesPage = {
       metaDescription:
         "Android and iOS app development for booking, ordering, tracking and companion apps, with UI/UX design, backend and store publishing guidance.",
       headline: "Mobile apps built around your business.",
+      closing: {
+        title: "Have an app in mind?",
+        text: "Tell us who will use it and what they need to do.",
+      },
       problem:
         "Your customers or team need to book, order or track things from their phones, and off-the-shelf apps don't fit.",
       includes: [
@@ -285,6 +297,10 @@ export const servicesPage = {
       metaDescription:
         "Custom web applications: customer and employee portals, admin dashboards and business tools that run in the browser.",
       headline: "Web applications that run your work in the browser.",
+      closing: {
+        title: "What should your application handle?",
+        text: "Tell us who will sign in and what they need to get done.",
+      },
       problem:
         "Your customers, bookings or daily work are spread across spreadsheets and chats, and off-the-shelf tools don't fit.",
       includes: [
@@ -466,6 +482,9 @@ export const servicesPage = {
     primary: "Talk to us",
     secondary: "See our portfolio",
   },
+
+  leadFlowSummary:
+    "A password-protected dashboard that tracks inquiries by stage, with a detail page for each.",
 };
 
 const serviceDetails = homeContent.services.solutions.map((service) => {

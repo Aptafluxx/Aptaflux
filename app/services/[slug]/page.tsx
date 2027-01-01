@@ -392,7 +392,12 @@ export default async function ServicePage(props: ServicePageProps) {
               >
                 <ProjectCard
                   index={index}
-                  project={project}
+                  project={
+                    service.slug === "web-application" &&
+                    project.slug === "leadflow"
+                      ? { ...project, summary: servicesPage.leadFlowSummary }
+                      : project
+                  }
                   reveal={false}
                   summaryClamp={false}
                   variant={project.images?.cover ? "feature" : "compact"}
@@ -449,8 +454,8 @@ export default async function ServicePage(props: ServicePageProps) {
           secondaryButtonLabel={servicesPage.closing.secondary}
           secondaryHref="/portfolio"
           stackActionsOnMobile
-          text={servicesPage.closing.subtext}
-          title={servicesPage.closing.title}
+          text={solution.closing.text}
+          title={solution.closing.title}
         />
       </div>
       <StickySolutionCta />

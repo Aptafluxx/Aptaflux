@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { KeyboardEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { Button } from "@/components/ui/Button";
@@ -69,6 +70,7 @@ const solutions = servicesPage.solutions.map((solution) => {
 });
 
 export function ServicesExplorer() {
+  const shouldReduceMotion = useReducedMotion();
   const activeHash = useSyncExternalStore(
     subscribeToHash,
     getCurrentHash,
@@ -138,8 +140,9 @@ export function ServicesExplorer() {
 
   return (
     <>
-      <div
+      <motion.div
         className="-mx-5 mb-6 min-w-0 overflow-x-auto snap-x snap-mandatory px-5 sm:mx-0 sm:flex sm:justify-start sm:px-0 lg:overflow-visible"
+        layoutScroll
         ref={tabStripRef}
       >
         <div
@@ -149,12 +152,12 @@ export function ServicesExplorer() {
           role="tablist"
         >
           {solutions.map((solution, index) => (
-            <button
+            <motion.button
               aria-controls={`services-panel-${solution.hubHash}`}
               aria-selected={activeIndex === index}
-              className={`shrink-0 snap-center whitespace-nowrap rounded-full px-4 py-2.5 text-small font-semibold transition-colors motion-reduce:transition-none md:px-3 ${
+              className={`relative shrink-0 snap-center whitespace-nowrap rounded-full px-4 py-2.5 text-small font-semibold transition-colors motion-reduce:transition-none md:px-3 ${
                 activeIndex === index
-                  ? "bg-brand text-brand-fg"
+                  ? "text-brand-fg"
                   : "text-fg hover:bg-bg"
               }`}
               id={`services-tab-${solution.hubHash}`}
@@ -167,12 +170,31 @@ export function ServicesExplorer() {
               role="tab"
               tabIndex={activeIndex === index ? 0 : -1}
               type="button"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
             >
-              {solution.number} {solution.name}
-            </button>
+              {activeIndex === index ? (
+                <motion.span
+                  className="absolute inset-0 rounded-full bg-brand"
+                  layoutId="services-tab-pill"
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : {
+                          type: "spring",
+                          stiffness: 500,
+                          damping: 40,
+                          mass: 0.6,
+                        }
+                  }
+                />
+              ) : null}
+              <span className="relative z-10">
+                {solution.number} {solution.name}
+              </span>
+            </motion.button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       <div className="grid grid-cols-1">
         {solutions.map((solution, index) => {
@@ -183,10 +205,10 @@ export function ServicesExplorer() {
             <div
               aria-hidden={!isActive}
               aria-labelledby={`services-tab-${solution.hubHash}`}
-              className={`min-w-0 gap-6 rounded-2xl border border-line bg-bg-raised p-5 transition-[opacity,visibility] duration-200 motion-reduce:transition-none sm:p-8 lg:grid-cols-2 lg:items-center lg:content-center lg:gap-10 ${
+              className={`min-w-0 ${
                 isActive
-                  ? "flex flex-col visible opacity-100 md:col-start-1 md:row-start-1 lg:grid"
-                  : "hidden md:col-start-1 md:row-start-1 md:flex md:flex-col md:invisible md:opacity-0 lg:grid"
+                  ? "block visible md:col-start-1 md:row-start-1"
+                  : "hidden md:col-start-1 md:row-start-1 md:block md:invisible"
               }`}
               id={`services-panel-${solution.hubHash}`}
               inert={!isActive}
@@ -194,76 +216,88 @@ export function ServicesExplorer() {
               role="tabpanel"
               tabIndex={0}
             >
-              <span
-                aria-hidden="true"
-                className="flex size-12 items-center justify-center rounded-xl bg-brand text-brand-fg lg:col-start-1 lg:row-start-1"
-              >
-                <ServiceIcon aria-hidden="true" size={22} />
-              </span>
+              <div className="flex h-full min-w-0 flex-col rounded-2xl border border-line bg-bg-raised p-5 sm:p-8">
+                <motion.div
+                  animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                  className="grid min-w-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:content-center lg:gap-x-10 lg:gap-y-0"
+                  initial={false}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.25,
+                    ease: "easeOut",
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex size-12 items-center justify-center rounded-xl bg-brand text-brand-fg lg:col-start-1 lg:row-start-1"
+                  >
+                    <ServiceIcon aria-hidden="true" size={22} />
+                  </span>
 
-              <div className="lg:col-start-1 lg:row-start-2">
-                <h2 className="mt-5 max-w-[24ch] font-body text-[clamp(1.75rem,2.6vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.02em]">
-                  {solution.headline}
-                </h2>
-                <p className="mt-3 max-w-[65ch] text-body font-medium leading-relaxed text-fg">
-                  {solution.problem}
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-bg-alt p-5 sm:p-6 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-                <p className="text-small font-semibold">Includes</p>
-                <ul className="mt-3 grid min-w-0 grid-cols-1 gap-3">
-                  {solution.includes.map((item) => (
-                    <li
-                      className="flex min-w-0 items-start gap-2 text-body leading-relaxed text-fg"
-                      key={item}
-                    >
-                      <Check
-                        aria-hidden="true"
-                        className="mt-1 shrink-0 text-brand"
-                        size={16}
-                      />
-                      <span className="min-w-0">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {solution.proofProjects.length > 0 ? (
-                  <div className="mt-6 min-w-0 border-t border-line pt-5">
-                    <p className="text-small font-semibold">
-                      {servicesPage.proofLabel}
+                  <div className="lg:col-start-1 lg:row-start-2">
+                    <h2 className="mt-5 max-w-[24ch] font-body text-[clamp(1.75rem,2.6vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.02em]">
+                      {solution.headline}
+                    </h2>
+                    <p className="mt-3 max-w-[65ch] text-body font-medium leading-relaxed text-fg">
+                      {solution.problem}
                     </p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {solution.proofProjects.map((project) => (
-                        <li key={project.slug}>
-                          <LinkPreview
-                            image={project.image}
-                            portrait={project.portrait}
-                          >
-                            <Button
-                              className="!min-h-9 !rounded-full !px-3 !py-1.5"
-                              href={`/portfolio/${project.slug}`}
-                              variant="ghost"
-                            >
-                              {project.title}
-                            </Button>
-                          </LinkPreview>
+                  </div>
+
+                  <div className="rounded-xl bg-bg-alt p-5 sm:p-6 lg:col-start-2 lg:row-span-3 lg:row-start-1">
+                    <p className="text-small font-semibold">Includes</p>
+                    <ul className="mt-3 grid min-w-0 grid-cols-1 gap-3">
+                      {solution.includes.map((item) => (
+                        <li
+                          className="flex min-w-0 items-start gap-2 text-body leading-relaxed text-fg"
+                          key={item}
+                        >
+                          <Check
+                            aria-hidden="true"
+                            className="mt-1 shrink-0 text-brand"
+                            size={16}
+                          />
+                          <span className="min-w-0">{item}</span>
                         </li>
                       ))}
                     </ul>
-                  </div>
-                ) : null}
-              </div>
 
-              <ArrowButton
-                className="w-full whitespace-nowrap lg:col-start-1 lg:row-start-3 lg:mt-6 lg:w-fit"
-                href={`/services/${solution.slug}`}
-              >
-                <span className="md:hidden">Explore service</span>
-                <span className="hidden md:inline">
-                  Explore {solution.name}
-                </span>
-              </ArrowButton>
+                    {solution.proofProjects.length > 0 ? (
+                      <div className="mt-6 min-w-0 border-t border-line pt-5">
+                        <p className="text-small font-semibold">
+                          {servicesPage.proofLabel}
+                        </p>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {solution.proofProjects.map((project) => (
+                            <li key={project.slug}>
+                              <LinkPreview
+                                image={project.image}
+                                portrait={project.portrait}
+                              >
+                                <Button
+                                  className="!min-h-9 !rounded-full !px-3 !py-1.5"
+                                  href={`/portfolio/${project.slug}`}
+                                  variant="ghost"
+                                >
+                                  {project.title}
+                                </Button>
+                              </LinkPreview>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+                  </div>
+
+                  <ArrowButton
+                    className="w-full whitespace-nowrap lg:col-start-1 lg:row-start-3 lg:mt-6 lg:w-fit"
+                    href={`/services/${solution.slug}`}
+                  >
+                    <span className="md:hidden">Explore service</span>
+                    <span className="hidden md:inline">
+                      Explore {solution.name}
+                    </span>
+                  </ArrowButton>
+                </motion.div>
+              </div>
             </div>
           );
         })}

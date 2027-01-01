@@ -20,6 +20,7 @@ type ProjectCardProps = {
   project: WorkProject;
   summaryClamp?: boolean;
   variant?: "default" | "compact" | "feature";
+  layout?: "horizontal";
 };
 
 function ProjectCover({
@@ -100,7 +101,28 @@ export function ProjectCard({
   reveal = true,
   summaryClamp = true,
   variant = "default",
+  layout,
 }: ProjectCardProps) {
+  const horizontalFeature = layout === "horizontal" && variant === "feature";
+  const featureTitleClassName = horizontalFeature
+    ? "mt-5 font-body text-h2 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand lg:mt-0"
+    : "mt-5 font-body text-h2 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand";
+  const featureContent = (
+    <>
+      <h2 className={featureTitleClassName}>{project.name}</h2>
+      <p
+        className={`mt-2 text-body leading-relaxed text-muted ${
+          summaryClamp ? "line-clamp-1" : ""
+        }`}
+      >
+        {project.summary}
+      </p>
+      <span className="mt-auto flex items-center gap-2 pt-5 text-small font-semibold text-brand">
+        Explore project
+        <ArrowUpRight aria-hidden="true" size={16} />
+      </span>
+    </>
+  );
   const card = (
     <Link
       aria-label={`${
@@ -110,7 +132,13 @@ export function ProjectCard({
       href={`/portfolio/${project.slug}`}
       prefetch={false}
     >
-      <Card className="flex h-full flex-col p-5 sm:p-6">
+      <Card
+        className={
+          horizontalFeature
+            ? "grid h-full grid-cols-1 gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-8 lg:p-8"
+            : "flex h-full flex-col p-5 sm:p-6"
+        }
+      >
         {variant !== "compact" ? (
           <ProjectCover
             hover={hover}
@@ -119,22 +147,11 @@ export function ProjectCard({
           />
         ) : null}
         {variant === "feature" ? (
-          <>
-            <h2 className="mt-5 font-body text-h2 font-bold tracking-[-0.02em] transition-colors group-hover:text-brand">
-              {project.name}
-            </h2>
-            <p
-              className={`mt-2 text-body leading-relaxed text-muted ${
-                summaryClamp ? "line-clamp-1" : ""
-              }`}
-            >
-              {project.summary}
-            </p>
-            <span className="mt-auto flex items-center gap-2 pt-5 text-small font-semibold text-brand">
-              Explore project
-              <ArrowUpRight aria-hidden="true" size={16} />
-            </span>
-          </>
+          horizontalFeature ? (
+            <div className="flex flex-col">{featureContent}</div>
+          ) : (
+            featureContent
+          )
         ) : (
           <>
             <div

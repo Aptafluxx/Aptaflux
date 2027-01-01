@@ -133,7 +133,6 @@ export default async function ServicePage(props: ServicePageProps) {
     const post = getPost(slug);
     return post && !post.draft ? [post] : [];
   });
-  const [accentWord, ...titleWords] = solution.name.split(" ");
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -179,47 +178,44 @@ export default async function ServicePage(props: ServicePageProps) {
         >
           <HeroBackdrop />
         </div>
-        <div className="relative z-10">
+        <div className="relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.4fr)] lg:items-center">
           <div>
             <Breadcrumbs
               current={solution.name}
               parent="Services"
               parentHref="/services"
             />
-          </div>
-          <h1 className="mt-5 max-w-[18ch] font-body text-[clamp(3rem,7vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
-            <span className="text-highlight">{accentWord}</span>
-            {titleWords.length > 0 ? ` ${titleWords.join(" ")}` : null}
-          </h1>
-          <p className="mt-5 max-w-[60ch] text-[18px] leading-relaxed text-muted md:text-[20px]">
-            {solution.headline}
-          </p>
-          <div className="mt-6 flex flex-col gap-3 md:flex-row">
-            <Button className="w-full !rounded-full md:w-auto" href="/contact">
-              {site.callToAction}
-            </Button>
-            <Button
-              className="w-full !rounded-full md:w-auto"
-              href="/services"
-              variant="ghost"
-            >
-              All services
-            </Button>
-          </div>
-          <div className="mt-8 border-y border-line">
-            <div className="py-4">
-              <p className="text-[14px] font-semibold text-muted">Best for</p>
-              <p className="mt-1 text-[18px] leading-relaxed text-fg">
-                {solution.bestFor}
-              </p>
+            <h1 className="mt-5 max-w-[18ch] font-body text-[clamp(3rem,7vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-fg">
+              {solution.name}
+            </h1>
+            <p className="mt-5 max-w-[60ch] text-[18px] leading-relaxed text-muted md:text-[20px]">
+              {solution.headline}
+            </p>
+            <div className="mt-6 flex flex-col gap-3 md:flex-row">
+              <Button className="w-full !rounded-full md:w-auto" href="/contact">
+                {site.callToAction}
+              </Button>
+              <Button
+                className="w-full !rounded-full md:w-auto"
+                href="/services"
+                variant="ghost"
+              >
+                All services
+              </Button>
             </div>
+          </div>
+          <div className="rounded-2xl border border-line bg-bg-raised p-5 sm:p-6 lg:max-w-sm lg:justify-self-end">
+            <p className="text-[14px] font-semibold text-muted">Best for</p>
+            <p className="mt-1 text-[18px] leading-relaxed text-fg">
+              {solution.bestFor}
+            </p>
           </div>
         </div>
       </Section>
 
       <Section
         aria-label={solution.problemTitle}
-        className="!pb-6 md:!pb-8"
+        className="!pt-10 !pb-6 md:!pt-12 md:!pb-8"
         tone="base"
       >
         <h2 className="max-w-[30ch] font-body text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight tracking-[-0.03em]">
@@ -238,7 +234,7 @@ export default async function ServicePage(props: ServicePageProps) {
                     icon={X}
                     iconSize={16}
                   />
-                  <span className="pt-1 text-body leading-relaxed text-muted">
+                  <span className="pt-1 text-body leading-relaxed text-fg">
                     {sign}
                   </span>
                 </li>
@@ -247,6 +243,51 @@ export default async function ServicePage(props: ServicePageProps) {
           </div>
         </div>
       </Section>
+
+      {proofProjects.length > 0 ? (
+        <Section
+          aria-label={servicesPage.proofLabel}
+          className={proofProjects.length === 1 ? "!py-8 md:!py-10" : ""}
+          tone="alt"
+        >
+          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
+              {servicesPage.proofLabel}
+            </h2>
+            <Link
+              className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-offset-4"
+              href="/portfolio"
+            >
+              View all projects
+              <ArrowUpRight aria-hidden="true" size={18} />
+            </Link>
+          </div>
+          <div
+            className={
+              proofProjects.length === 3
+                ? "grid gap-4 lg:grid-cols-3"
+                : "grid gap-4"
+            }
+          >
+            {proofProjects.map((project, index) => (
+              <ProjectCard
+                index={index}
+                key={project.slug}
+                layout={proofProjects.length === 1 ? "horizontal" : undefined}
+                project={
+                  service.slug === "web-application" &&
+                  project.slug === "leadflow"
+                    ? { ...project, summary: servicesPage.leadFlowSummary }
+                    : project
+                }
+                reveal={false}
+                summaryClamp={false}
+                variant="feature"
+              />
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       <Section aria-label="How it works" tone="base">
         <div
@@ -307,10 +348,12 @@ export default async function ServicePage(props: ServicePageProps) {
 
       <Section aria-label="How we start" tone="base">
         <Card className="border border-line bg-card p-6 hover:!translate-y-0 hover:!border-line [[data-theme=dark]_&]:bg-bg-raised md:p-10">
-          <p className="text-small font-semibold text-muted">How we start</p>
-          <h2 className="mt-3 font-body text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-[-0.02em] text-fg">
-            {solution.firstStep}
+          <h2 className="font-body text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-[-0.02em] text-fg">
+            How we start
           </h2>
+          <p className="mt-3 text-body leading-relaxed text-muted">
+            {solution.firstStep}
+          </p>
           <div className="mt-7 grid grid-cols-1 items-start gap-0 md:grid-cols-2">
             {(
               [
@@ -347,53 +390,6 @@ export default async function ServicePage(props: ServicePageProps) {
         </Card>
       </Section>
 
-      {proofProjects.length > 0 ? (
-        <Section
-          aria-label={servicesPage.proofLabel}
-          className={proofProjects.length === 1 ? "!py-8 md:!py-10" : ""}
-          tone="alt"
-        >
-          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 className="font-body text-h2 font-bold tracking-[-0.02em]">
-              {servicesPage.proofLabel}
-            </h2>
-            <Link
-              className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-offset-4"
-              href="/portfolio"
-            >
-              View all projects
-              <ArrowUpRight aria-hidden="true" size={18} />
-            </Link>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            {proofProjects.map((project, index) => (
-              <div
-                className={
-                  proofProjects.length === 1 ||
-                  (proofProjects.length === 3 && index === 0)
-                    ? "md:col-span-2"
-                    : ""
-                }
-                key={project.slug}
-              >
-                <ProjectCard
-                  index={index}
-                  project={
-                    service.slug === "web-application" &&
-                    project.slug === "leadflow"
-                      ? { ...project, summary: servicesPage.leadFlowSummary }
-                      : project
-                  }
-                  reveal={false}
-                  summaryClamp={false}
-                  variant={project.images?.cover ? "feature" : "compact"}
-                />
-              </div>
-            ))}
-          </div>
-        </Section>
-      ) : null}
-
       {relatedPosts.length > 0 ? (
         <Section aria-label="Related reading" tone="alt">
           <h2 className="mb-4 font-body text-[28px] font-bold tracking-[-0.02em]">
@@ -417,12 +413,10 @@ export default async function ServicePage(props: ServicePageProps) {
         title="Related services"
         tone="base"
       >
-        <div className="overflow-hidden rounded-lg border border-line bg-bg-raised">
-          {relatedServices.map((related, index) => (
+        <div className="grid gap-4 md:grid-cols-3">
+          {relatedServices.map((related) => (
             <Link
-              className={`group flex items-center justify-between gap-5 p-5 transition-colors hover:bg-bg-alt focus-visible:outline-offset-4 sm:p-6 ${
-                index > 0 ? "border-t border-line" : ""
-              }`}
+              className="group flex h-full items-start justify-between gap-5 rounded-2xl border border-line bg-bg-raised p-5 transition-colors hover:bg-bg-alt focus-visible:outline-offset-4 sm:p-6"
               href={`/services/${related.slug}`}
               key={related.slug}
             >
@@ -436,7 +430,7 @@ export default async function ServicePage(props: ServicePageProps) {
               </div>
               <ArrowUpRight
                 aria-hidden="true"
-                className="shrink-0 text-brand transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                className="mt-1 shrink-0 text-brand transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
                 size={22}
               />
             </Link>

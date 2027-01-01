@@ -23,6 +23,7 @@ export const servicesPage = {
     {
       ...serviceCatalog["web-development"],
       number: "01",
+      metaTitle: "Web design and development for businesses",
       metaDescription:
         "Web design and development for business websites, landing pages, online stores and booking sites that present your business and bring in inquiries.",
       headline: "Websites that turn visitors into customers.",
@@ -30,7 +31,8 @@ export const servicesPage = {
         title: "Ready to plan your website?",
         text: "Tell us what you offer and what you want visitors to do.",
       },
-      problem: "Your website doesn't show what you offer or make it easy to get in touch.",
+      problem: "Visitors to your website can't easily see what you offer or how to contact you.",
+      problemTitle: "Is your website losing inquiries?",
       includes: [
         "UI/UX and web design for phones and desktops",
         "Business websites, landing pages, and restaurant and hospitality sites",
@@ -46,6 +48,10 @@ export const servicesPage = {
       bestFor: "Businesses that want a credible website that brings in inquiries or bookings.",
       firstStep: "A discovery call and a review of your current website.",
       proofSlugs: ["ember-fig", "silver-cedar", "travel"],
+      relatedPostSlugs: [
+        "what-affects-the-cost-of-a-business-website",
+        "do-i-need-a-website-if-i-have-instagram",
+      ],
       signs: [
         "Visitors browse but few send an inquiry or booking request.",
         "Your contact form or booking link is hard to find.",
@@ -112,15 +118,17 @@ export const servicesPage = {
     {
       ...serviceCatalog["business-automation"],
       number: "02",
+      metaTitle: "Business automation for repetitive work",
       metaDescription:
         "Workflow automation, inquiry management, email follow-ups and integrations that reduce manual work. See what is included and how we start.",
-      headline: "Automate repetitive work. Save valuable time.",
+      headline: "Business automation for the tasks your team repeats.",
       closing: {
         title: "Which task should we take off your hands?",
         text: "Describe the work your team repeats and the tools you use today.",
       },
       problem:
-        "Your team repeats the same manual steps: copying data between tools, chasing updates and following up from memory.",
+        "Your team loses time retyping data between tools, chasing updates and remembering who to follow up with.",
+      problemTitle: "Too much time on repeat work?",
       includes: [
         "Workflow automation and custom business workflows",
         "Lead and inquiry management, email notifications, follow-ups and reminders",
@@ -136,6 +144,7 @@ export const servicesPage = {
       bestFor: "Teams spending too much time on repetitive work.",
       firstStep: "A workflow review to find the tasks worth automating.",
       proofSlugs: ["leadflow"],
+      relatedPostSlugs: ["what-to-prepare-before-you-hire-a-web-agency"],
       signs: [
         "Someone copies the same data between tools every week.",
         "New inquiries sit unanswered or get lost.",
@@ -204,6 +213,7 @@ export const servicesPage = {
     {
       ...serviceCatalog["mobile-app-development"],
       number: "03",
+      metaTitle: "Mobile app development for Android and iOS",
       metaDescription:
         "Android and iOS app development for booking, ordering, tracking and companion apps, with UI/UX design, backend and store publishing guidance.",
       headline: "Mobile apps built around your business.",
@@ -212,7 +222,8 @@ export const servicesPage = {
         text: "Tell us who will use it and what they need to do.",
       },
       problem:
-        "Your customers or team need to book, order or track things from their phones, and off-the-shelf apps don't fit.",
+        "Your customers or team need to book, order or track things on their phones, and ready-made apps don't do what you need.",
+      problemTitle: "When ready-made apps don't fit",
       includes: [
         "Android and iOS apps",
         "Booking, ordering, tracking and companion apps",
@@ -228,6 +239,10 @@ export const servicesPage = {
       bestFor: "Businesses whose customers or staff will use an app often on their phones.",
       firstStep: "A scoping session to map users, features and priorities.",
       proofSlugs: ["madang", "wristsync", "gymnestic"],
+      relatedPostSlugs: [
+        "flutter-or-native-for-your-first-app",
+        "restaurant-website-or-app",
+      ],
       signs: [
         "Customers have no easy way to book or order from their phone.",
         "Your team works away from a desk.",
@@ -294,6 +309,7 @@ export const servicesPage = {
     {
       ...serviceCatalog["web-application"],
       number: "04",
+      metaTitle: "Custom web applications and portals",
       metaDescription:
         "Custom web applications: customer and employee portals, admin dashboards and business tools that run in the browser.",
       headline: "Web applications that run your work in the browser.",
@@ -302,7 +318,8 @@ export const servicesPage = {
         text: "Tell us who will sign in and what they need to get done.",
       },
       problem:
-        "Your customers, bookings or daily work are spread across spreadsheets and chats, and off-the-shelf tools don't fit.",
+        "Customer details, bookings and daily tasks are scattered across spreadsheets and chats, and ready-made software doesn't suit the way you work.",
+      problemTitle: "Work scattered across too many tools?",
       includes: [
         "Custom web applications",
         "Customer and employee portals",
@@ -318,6 +335,7 @@ export const servicesPage = {
       bestFor: "Businesses that need a portal, dashboard or internal tool.",
       firstStep: "A scoping session to map users, features and priorities.",
       proofSlugs: ["leadflow"],
+      relatedPostSlugs: ["what-to-prepare-before-you-hire-a-web-agency"],
       signs: [
         "Information is spread across spreadsheets and chats.",
         "Off-the-shelf tools do not fit your process.",

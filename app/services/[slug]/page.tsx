@@ -11,12 +11,12 @@ import {
   Plug,
   Search,
   Smartphone,
-  Check,
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import { HeroBackdrop } from "@/components/art/HeroBackdrop";
+import { PostRow } from "@/components/blog/PostRow";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { SolutionJourney } from "@/components/sections/SolutionJourney";
@@ -29,6 +29,7 @@ import { IconBadge } from "@/components/ui/IconBadge";
 import { Section } from "@/components/ui/Section";
 import { servicesContent, servicesPage } from "@/content/services";
 import type { ServiceSlug } from "@/content/serviceCatalog";
+import { getPost } from "@/content/blog";
 import { site } from "@/content/site";
 import { serviceNavigation } from "@/content/serviceNavigation";
 import { work } from "@/content/work";
@@ -74,7 +75,7 @@ export async function generateMetadata(
   const solution = getSolution(service.slug);
 
   return createPageMetadata({
-    title: solution.name,
+    title: solution.metaTitle,
     description: solution.metaDescription,
     path: `/services/${service.slug}`,
     canonical: true,
@@ -116,12 +117,22 @@ export default async function ServicePage(props: ServicePageProps) {
       answer: a,
     })),
     ...servicesPage.faq.items
+      .filter(({ id }) => id === "project-timeline")
+      .map(({ q, a }) => ({
+        question: q,
+        answer: a,
+      })),
+    ...servicesPage.faq.items
       .filter(({ id }) => id === "project-pricing" || id === "code-ownership")
       .map(({ q, a }) => ({
         question: q,
         answer: a,
       })),
   ];
+  const relatedPosts = solution.relatedPostSlugs.flatMap((slug) => {
+    const post = getPost(slug);
+    return post && !post.draft ? [post] : [];
+  });
   const [accentWord, ...titleWords] = solution.name.split(" ");
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -195,36 +206,31 @@ export default async function ServicePage(props: ServicePageProps) {
               All services
             </Button>
           </div>
-          <div className="mt-8 grid border-y border-line md:grid-cols-2">
-            <div className="border-b border-line py-4 md:border-b-0 md:border-r md:pr-8">
+          <div className="mt-8 border-y border-line">
+            <div className="py-4">
               <p className="text-[14px] font-semibold text-muted">Best for</p>
               <p className="mt-1 text-[18px] leading-relaxed text-fg">
                 {solution.bestFor}
-              </p>
-            </div>
-            <div className="py-4 md:pl-8">
-              <p className="text-[14px] font-semibold text-muted">
-                Starts with
-              </p>
-              <p className="mt-1 text-[18px] leading-relaxed text-fg">
-                {solution.firstStep}
               </p>
             </div>
           </div>
         </div>
       </Section>
 
-      <Section aria-label="The problem" className="!pb-6 md:!pb-8" tone="base">
-        <p className="text-small font-semibold text-brand">The problem</p>
-        <h2 className="mt-4 max-w-[30ch] font-body text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight tracking-[-0.03em]">
-          {solution.problem}
+      <Section
+        aria-label={solution.problemTitle}
+        className="!pb-6 md:!pb-8"
+        tone="base"
+      >
+        <h2 className="max-w-[30ch] font-body text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight tracking-[-0.03em]">
+          {solution.problemTitle}
         </h2>
-        <div className="mt-8 grid gap-4 rounded-lg border border-line bg-bg-raised p-4 sm:p-6 md:grid-cols-2">
+        <div className="mt-8 rounded-lg border border-line bg-bg-raised p-4 sm:p-6">
           <div className="p-2 sm:p-3">
             <h3 className="font-body text-h3 font-bold tracking-[-0.02em]">
               Today
             </h3>
-            <ul className="mt-5 space-y-4">
+            <ul className="mt-5 grid gap-y-4 md:grid-cols-2 md:gap-x-8">
               {solution.signs.map((sign) => (
                 <li className="flex items-start gap-3" key={sign}>
                   <IconBadge
@@ -234,25 +240,6 @@ export default async function ServicePage(props: ServicePageProps) {
                   />
                   <span className="pt-1 text-body leading-relaxed text-muted">
                     {sign}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-lg border border-brand bg-card p-5 sm:p-6">
-            <h3 className="font-body text-h3 font-bold tracking-[-0.02em]">
-              With {solution.name}
-            </h3>
-            <ul className="mt-5 space-y-4">
-              {solution.after.map((item) => (
-                <li className="flex items-start gap-3" key={item}>
-                  <IconBadge
-                    className="!h-8 !w-8 !rounded-full !text-brand"
-                    icon={Check}
-                    iconSize={16}
-                  />
-                  <span className="pt-1 text-body leading-relaxed text-brand">
-                    {item}
                   </span>
                 </li>
               ))}
@@ -324,10 +311,9 @@ export default async function ServicePage(props: ServicePageProps) {
           <h2 className="mt-3 font-body text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-[-0.02em] text-fg">
             {solution.firstStep}
           </h2>
-          <div className="mt-7 grid grid-cols-1 items-start gap-0 md:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 items-start gap-0 md:grid-cols-2">
             {(
               [
-                ["We do", solution.firstStepDetail.we],
                 ["You get", solution.firstStepDetail.get],
                 ["We need from you", solution.firstStepDetail.need],
               ] as const
@@ -405,6 +391,24 @@ export default async function ServicePage(props: ServicePageProps) {
               </div>
             ))}
           </div>
+        </Section>
+      ) : null}
+
+      {relatedPosts.length > 0 ? (
+        <Section aria-label="Related reading" tone="alt">
+          <h2 className="mb-4 font-body text-[28px] font-bold tracking-[-0.02em]">
+            Related reading
+          </h2>
+          <ul>
+            {relatedPosts.map((post) => (
+              <li
+                className="last:border-b last:border-line"
+                key={post.slug}
+              >
+                <PostRow post={post} />
+              </li>
+            ))}
+          </ul>
         </Section>
       ) : null}
 

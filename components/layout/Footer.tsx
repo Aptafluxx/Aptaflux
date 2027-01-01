@@ -148,7 +148,7 @@ export function Footer() {
 
         <div className="mt-8 border-t border-band-fg/14 pt-5 text-[15px] text-band-fg/78">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <p>© 2026 Aptaflux. All rights reserved.</p>
+            <p>© 2027 Aptaflux. All rights reserved.</p>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
               <nav aria-label={footer.legalNavigation}>
                 <ul className="flex flex-wrap gap-x-5 gap-y-2">

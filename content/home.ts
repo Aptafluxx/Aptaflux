@@ -198,6 +198,6 @@ export const homeContent = {
       { label: "Terms of use", href: "/terms" },
     ],
     legalNavigation: "Legal",
-    copyright: "© 2026 Aptaflux. All rights reserved.",
+    copyright: "© 2027 Aptaflux. All rights reserved.",
   },
 } as const;

@@ -38,6 +38,7 @@ Our portfolio includes projects such as:
 - **Silver & Cedar** — barbershop website and booking experience.
 - **Travel** — travel website.
 - **Gymnestic** — fitness app.
+- **LeadFlow** — business automation web app
 
 These are portfolio projects that demonstrate our approach; they are not
 presented as client results.
